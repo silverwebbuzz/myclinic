@@ -114,6 +114,9 @@ $presenceSub = $presenceSub ?? 'Find doctors & clinics across these cities';
 
 <footer class="foot">
     <div class="wrap">
+        <?php // Grouped by who the link is for. .foot-grid is laid out for SIX .foot-col
+              // blocks (the brand has its own row): change the column count in
+              // styles.css if you add or remove a group. Keep link text + URLs stable. ?>
         <div class="foot-grid">
             <div class="foot-brand">
                 <a href="/" class="logo" aria-label="eClinicPro home">
@@ -124,28 +127,39 @@ $presenceSub = $presenceSub ?? 'Find doctors & clinics across these cities';
             <div class="foot-col">
                 <h5>For patients</h5>
                 <ul>
-                    <li><a href="/for-patients">Why eClinicPro</a></li>
-                    <li><a href="/patient">Sign in / Register</a></li>
                     <li><a href="/find-a-doctor">Find a doctor</a></li>
+                    <li><a href="/patient">Sign in / Register</a></li>
+                    <li><a href="/for-patients">Why eClinicPro</a></li>
                     <li><a href="/for-patients#family">Family profiles</a></li>
                     <li><a href="/for-patients#rx">E-prescriptions</a></li>
-                    <li><a href="/wellness">Wellness Hub</a></li>
-                    <li><a href="/wellness/camps">Free health camps</a></li>
-                    <li><a href="/wellness/recipes">Healthy recipes</a></li>
-                </ul>
-            </div>
-            <div class="foot-col">
-                <h5>Product</h5>
-                <ul>
-                    <li><a href="/find-a-doctor">Find a doctor</a></li>
                     <?php // Lab Tests link hidden — /lab is the legacy storefront blueprint.
                           // Kept, not deleted: restore this line if /lab goes live again. ?>
                     <?php /* <li><a href="/lab">Lab Tests</a></li> */ ?>
                     <li><a href="/health-insurance">Health Insurance</a></li>
+                    <li><a href="/cervical-cancer">Cervical Cancer Awareness</a></li>
+                </ul>
+            </div>
+            <div class="foot-col">
+                <h5>Wellness</h5>
+                <ul>
+                    <li><a href="/wellness">Wellness Hub</a></li>
+                    <li><a href="/wellness/camps">Free health camps</a></li>
+                    <li><a href="/wellness/events">Health events</a></li>
+                    <li><a href="/wellness/recipes">Healthy recipes</a></li>
+                    <li><a href="/wellness/exercises">Exercises</a></li>
+                    <li><a href="/wellness/tips">Quick tips</a></li>
+                    <li><a href="/wellness/videos">Videos</a></li>
+                </ul>
+            </div>
+            <div class="foot-col">
+                <h5>For business</h5>
+                <ul>
                     <li><a href="/clinic-management-software">For doctors</a></li>
                     <li><a href="/corporate">For companies</a></li>
                     <li><a href="/product-tour">Product tour</a></li>
                     <li><a href="/pricing">Pricing</a></li>
+                    <li><a href="/book-a-demo">Book a demo</a></li>
+                    <li><a href="/customer-stories">Customer stories</a></li>
                 </ul>
             </div>
             <div class="foot-col">
@@ -160,26 +174,23 @@ $presenceSub = $presenceSub ?? 'Find doctors & clinics across these cities';
                 </ul>
             </div>
             <div class="foot-col">
-                <h5>Trust</h5>
+                <h5>Work with us</h5>
                 <ul>
-                    <li><a href="/security">Security</a></li>
-                    <li><a href="/customer-stories">Customer stories</a></li>
-                    <li><a href="/security#compliance">HIPAA / GDPR</a></li>
-                    <li><a href="/cervical-cancer">Cervical Cancer Awareness</a></li>
-                    <li><a href="/find-a-doctor">Find a doctor</a></li>
-                    <li><a href="/book-a-demo">Book a demo</a></li>
+                    <li><a href="/become-a-partner">Become a partner</a></li>
+                    <li><a href="/sell-on-eclinicpro">Sell on eClinicPro</a></li>
+                    <li><a href="<?= e(ecp_portal_url('/creator/login')) ?>">Become a Health Creator</a></li>
                 </ul>
             </div>
             <div class="foot-col">
                 <h5>Company</h5>
                 <ul>
-                    <li><a href="/become-a-partner">Become a partner</a></li>
-                    <li><a href="/sell-on-eclinicpro">Sell on eClinicPro</a></li>
-                    <li><a href="#">About</a></li>
-                    <li><a href="#">Careers</a></li>
-                    <li><a href="#">Press kit</a></li>
-                    <li><a href="/affiliate-disclosure">Affiliate Disclosure</a></li>
+                    <li><a href="/about">About</a></li>
+                    <?php // Careers and Press kit hidden (2026-11-30): no pages yet, the links went
+                          // nowhere. Add them back here once /careers and /press-kit exist. ?>
                     <li><a href="/contact">Contact</a></li>
+                    <li><a href="/security">Security</a></li>
+                    <li><a href="/security#compliance">HIPAA / GDPR</a></li>
+                    <li><a href="/affiliate-disclosure">Affiliate Disclosure</a></li>
                 </ul>
             </div>
         </div>

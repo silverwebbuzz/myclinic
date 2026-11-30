@@ -26,6 +26,7 @@ City pages follow the pattern https://eclinicpro.com/find-a-doctor/{city} (for e
 
 ## Company
 
+- [About eClinicPro](https://eclinicpro.com/about): who we are, what we do and how we work.
 - [Contact](https://eclinicpro.com/contact)
 - [Security](https://eclinicpro.com/security)
 - [Terms of service](https://eclinicpro.com/terms)

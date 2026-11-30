@@ -1688,11 +1688,34 @@ footer.foot {
   border-top: 0.5px solid rgba(255, 255, 255, 0.06);
 }
 
+/* Brand on its own row, then SIX link groups (partials/footer.php). */
 .foot-grid {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
-  gap: 40px;
-  padding: 64px 0 48px;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 40px 28px;
+  padding: 56px 0 48px;
+}
+
+.foot-grid .foot-brand {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 32px;
+  padding-bottom: 28px;
+  border-bottom: 0.5px solid rgba(255, 255, 255, 0.08);
+}
+
+.foot-grid .foot-brand p {
+  margin: 0;
+  max-width: 520px;
+}
+
+@media (max-width: 1100px) {
+  .foot-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
 }
 
 .foot-col h5 {
@@ -1748,7 +1771,14 @@ footer.foot {
 
 .foot-bottom .links {
   display: flex;
-  gap: 24px;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+}
+
+@media (max-width: 900px) {
+  .foot-bottom .links {
+    justify-content: center;
+  }
 }
 
 .foot-bottom .links a:hover {
@@ -2521,8 +2551,8 @@ footer.foot {
 
   /* ---- footer ---- */
   .foot-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 28px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px 24px;
     padding: 48px 0 32px;
   }
 
@@ -2628,9 +2658,10 @@ footer.foot {
     grid-template-columns: 1fr;
   }
 
+  /* Two columns on phones too: six groups in one column is a very long scroll. */
   .foot-grid {
-    grid-template-columns: 1fr;
-    gap: 24px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
   }
 
   /* ---- pricing card padding + responsive price headline ---- */
