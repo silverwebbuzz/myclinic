@@ -6,6 +6,7 @@ namespace App\Services\Store;
 
 use App\Core\Database;
 use App\Core\QueryBuilder;
+use App\Services\AppPush;
 use App\Services\MessagingConsent;
 use App\Services\NotificationService;
 use App\Services\SmtpMailService;
@@ -30,6 +31,9 @@ use App\Support\MessagingSettings;
  * is optional at checkout, the phone is not): see whatsapp(). Those are queued
  * into the platform notifications table and sent by NotificationProcessor with
  * approved templates from wa_templates (StoreWhatsAppTemplates lists them).
+ *
+ * The patient app gets the main updates as push notifications: AppPush::order(),
+ * wording in partials/app_push.php. Queued first, so an email problem can't stop them.
  */
 final class StoreNotifier
 {
@@ -44,6 +48,7 @@ final class StoreNotifier
             if ($o === null) {
                 return;
             }
+            AppPush::order($o, 'paid', 'paid-' . $orderId);
             $a = $o['ship_address'];
             $total = self::rs((int) $o['grand_total_paise']);
 
@@ -158,6 +163,7 @@ final class StoreNotifier
             if ($o === null) {
                 return;
             }
+            AppPush::order($o, 'expired', 'expired-' . $orderId);
             self::send('customer_payment_expired', (string) $o['contact_email'],
                 ['name' => self::first((string) $o['contact_name']), 'order_no' => (string) $o['order_no'], 'amount' => self::rs((int) $o['grand_total_paise'])], [
                     'facts' => [['Order number', (string) $o['order_no']], ['Amount', self::rs((int) $o['grand_total_paise'])], ['Charged', 'Nothing']],
@@ -197,6 +203,7 @@ final class StoreNotifier
             if ($o === null) {
                 return;
             }
+            AppPush::order($o, 'refund', $refundNo);
             $amt = self::rs($amount);
             $who = match ($actorType) {
                 'customer' => 'as you requested',
@@ -301,6 +308,9 @@ final class StoreNotifier
             $from = (string) ($vendor['display_name'] ?? 'the seller');
             $awb = (string) ($s['awb_code'] ?? '');
 
+            if (in_array($event, ['shipped', 'out_for_delivery', 'delivered'], true)) {
+                AppPush::order($o, $event, 'shipment-' . $shipmentId);   // once per package
+            }
             if (in_array($event, ['shipped', 'delivered'], true)) {
                 $facts = [['Order number', (string) $o['order_no']], ['Sold by', $from]];
                 if (!empty($s['courier_name'])) {
@@ -386,6 +396,11 @@ final class StoreNotifier
             $custVars = ['name' => self::first((string) $r['contact_name']), 'return_no' => (string) $r['return_no'], 'order_no' => (string) $r['order_no']];
             $orderUrl = self::orderUrl((string) $r['order_no']);
             $refund = self::rs((int) $r['refund_amount_paise']);
+            $push = ['approved' => 'return_approved', 'pickup_scheduled' => 'return_approved',
+                'rejected' => 'return_rejected', 'refunded' => 'return_refunded'][$event] ?? null;
+            if ($push !== null) {
+                AppPush::order($o ?? [], $push, 'return-' . $returnId);
+            }
 
             switch ($event) {
                 case 'requested':

@@ -98,6 +98,18 @@ function ecp_sms_send_otp(string $phone, string $code): array {
 }
 
 /**
+ * True only on a developer's own machine. An OTP may be returned in the response
+ * only then. A missing APP_ENV counts as live, and eclinicpro.com is always live,
+ * so a wrong .env value can't put sign-in codes in public responses.
+ */
+function ecp_is_local_env(): bool {
+    $host = strtolower(explode(':', (string) ($_SERVER['HTTP_HOST'] ?? ''))[0]);
+
+    return strtolower(ecp_env('APP_ENV', 'production')) === 'local'
+        && preg_match('/(^|\.)eclinicpro\.com$/', $host) !== 1;
+}
+
+/**
  * Send OTP over WhatsApp Cloud API using an approved template.
  * Settings come from platform_settings to match admin/messaging controls.
  *
@@ -125,7 +137,7 @@ function ecp_whatsapp_send_otp(string $phone, string $code): array {
         $templateKey = 'authentication';
     }
 
-    $isLocal = strtolower(ecp_env('APP_ENV', 'local')) === 'local';
+    $isLocal = ecp_is_local_env();
     if (!$enabled || $token === '' || $phoneId === '') {
         return [
             'ok' => $isLocal,

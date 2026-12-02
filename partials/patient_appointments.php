@@ -8,8 +8,8 @@
 //      global identity).
 //
 //   2) directory_leads — booking requests sent to UNCLAIMED clinics.
-//      These are "pending" — we sent the clinic an SMS but they haven't
-//      confirmed (and probably never will until they claim).
+//      Most are "pending": the clinic hasn't confirmed. If the doctor confirms,
+//      the request stays in the list as 'confirmed' until its date has passed.
 //
 // Returns one flat list sorted by date desc, with a `kind` field telling
 // the UI which source it came from. The shape is what /api/patient_bookings
@@ -77,7 +77,7 @@ function ecp_patient_bookings(int $identityId): array {
     $stmt = $db->prepare(
         'SELECT
             dl.id, dl.preferred_date, dl.preferred_time, dl.reason,
-            dl.sms_status, dl.created_at, dl.doctor_viewed_at,
+            dl.sms_status, dl.created_at, dl.doctor_viewed_at, dl.type,
             dd.id   AS doctor_directory_id,
             dd.name AS clinic_name,
             dd.doctor_name AS doctor_name,
@@ -88,7 +88,9 @@ function ecp_patient_bookings(int $identityId): array {
          FROM directory_leads dl
          JOIN directory_doctors dd ON dd.id = dl.directory_doctor_id
          WHERE dl.patient_identity_id = :iid
-           AND dl.type = "book_submitted"
+           AND (dl.type = "book_submitted"
+                OR (dl.type = "book_confirmed"
+                    AND COALESCE(dl.preferred_date, DATE_ADD(DATE(dl.confirmed_at), INTERVAL 30 DAY)) >= CURDATE()))
          ORDER BY dl.created_at DESC
          LIMIT 100'
     );
@@ -140,7 +142,8 @@ function _patient_shape_lead(array $l): array {
         'when_time'         => $timePretty,
         // 'pending' = SMS dispatched OK and waiting on the doctor.
         // 'awaiting_clinic' = SMS suppressed (quota/quiet) — clinic hasn't seen it yet.
-        'status'            => match ($l['sms_status']) {
+        // 'confirmed' = the doctor confirmed the request.
+        'status'            => ($l['type'] ?? '') === 'book_confirmed' ? 'confirmed' : match ($l['sms_status']) {
             'sent'              => $l['doctor_viewed_at'] ? 'clinic_viewed' : 'awaiting_clinic',
             'suppressed_quota',
             'suppressed_quiet',

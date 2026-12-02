@@ -362,29 +362,52 @@ final class PatientIdentityAuthService
         return '';
     }
 
+    /**
+     * Every digits-only form of the SAME number. Indian numbers also match without
+     * the country code (how clinics type them); other countries must match in full,
+     * because +1 9374249829 and +91 9374249829 are different people.
+     * Keep in step with ecp_phone_match_forms() in partials/patient_auth.php.
+     *
+     * @return list<string>
+     */
+    public static function phoneForms(string $normalizedPhone): array
+    {
+        $digits = preg_replace('/\D/', '', $normalizedPhone) ?? '';
+        if (strlen($digits) < 10) {
+            return [];
+        }
+        if (strlen($digits) === 12 && str_starts_with($digits, '91')) {
+            $local = substr($digits, 2);
+
+            return [$digits, $local, '0' . $local, '00' . $digits];
+        }
+
+        return [$digits, '00' . $digits];
+    }
+
     private static function backfillClinicCharts(int $identityId, string $normalizedPhone): void
     {
         if ($identityId <= 0 || $normalizedPhone === '') {
             return;
         }
 
-        $digits = preg_replace('/\D/', '', $normalizedPhone) ?? '';
-        if (strlen($digits) < 10) {
+        $forms = self::phoneForms($normalizedPhone);
+        if ($forms === []) {
             return;
         }
-        $last10 = substr($digits, -10);
+        $params = ['iid' => $identityId];
+        foreach ($forms as $n => $f) {
+            $params['f' . $n] = $f;
+        }
 
         try {
             Database::connection()->prepare(
                 'UPDATE patients
                  SET identity_id = :iid
                  WHERE identity_id IS NULL
-                   AND RIGHT(
-                     REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(phone, " ", ""), "-", ""), "+", ""), "(", ""), ")", ""),
-                     10
-                   ) COLLATE utf8mb4_unicode_ci
-                 = CAST(:l10 AS CHAR(10) CHARACTER SET utf8mb4) COLLATE utf8mb4_unicode_ci'
-            )->execute(['iid' => $identityId, 'l10' => $last10]);
+                   AND REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(phone, " ", ""), "-", ""), "+", ""), "(", ""), ")", "")
+                       COLLATE utf8mb4_unicode_ci IN (:f' . implode(', :f', array_keys($forms)) . ')'
+            )->execute($params);
         } catch (\Throwable) {
             // best-effort
         }

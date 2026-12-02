@@ -7,6 +7,7 @@
 //   - patient (greeting)
 //   - next_appointment (soonest upcoming, from the same booking source)
 //   - counts (upcoming, pending requests, saved doctors)
+//   - work_health (show the Work health screen? + how many links need an answer)
 //
 // Deliberately does NOT proxy blogs/tips here: those live on a SEPARATE
 // WordPress server (see document 10). The app fetches the blog list and
@@ -20,6 +21,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/_bootstrap.php';
 require_once __DIR__ . '/../../../partials/patient_appointments.php';
+require_once __DIR__ . '/../../../partials/work_health.php';
 
 ecp_m_require_method('GET');
 $me = ecp_m_require_patient();
@@ -38,13 +40,19 @@ if ($db) {
     $savedCount = (int) $stmt->fetchColumn();
 }
 
+$work = ecp_wh_list($identityId);
+
 ecp_m_ok([
     'patient'          => ecp_m_shape_patient($me),
     'next_appointment' => $nextAppointment,
     'counts'           => [
         'upcoming'         => count($bookings['upcoming']),
-        'pending_requests' => count($bookings['pending_leads']),
+        'pending_requests' => count(array_filter($bookings['pending_leads'], static fn (array $l): bool => $l['status'] !== 'confirmed')),
         'saved_doctors'    => $savedCount,
+    ],
+    'work_health' => [
+        'show_tab' => $work !== [],
+        'pending'  => count(array_filter($work, static fn (array $w): bool => $w['link_status'] === 'pending')),
     ],
     // Hints for the app; content itself is fetched from the WP REST API.
     'content_sources'  => [

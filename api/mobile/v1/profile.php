@@ -13,10 +13,9 @@
 // lifestyle and a photo. Every field is optional except `name`, which may
 // be updated but never blanked.
 //
-// PRIMARY PHONE IS READ-ONLY here. It is the verified, unique account key;
-// changing it runs through the OTP flow (check_phone → send_phone_otp →
-// verify_phone_otp on the WEB endpoint), which the app does not expose in
-// v1. Sending `phone` to ?action=save is ignored, not an error.
+// PRIMARY PHONE can't be changed by ?action=save (it's ignored there): it is
+// the verified sign-in key. Use phone_send_otp, then phone_verify. The OTP goes
+// to the NEW number by WhatsApp. Other devices are signed out afterwards.
 //
 // PARTIAL SAVE: only keys actually present in the body are written, so the
 // app can PATCH a single field without resending the whole form.
@@ -33,6 +32,8 @@
 //   POST ?action=photo                     (Bearer) multipart: file → { has_photo }
 //   GET  ?action=photo                     (Bearer) → raw image bytes
 //   POST ?action=photo_remove              (Bearer) → clear the avatar
+//   POST ?action=phone_send_otp { phone }        (Bearer) → { ok }
+//   POST ?action=phone_verify   { phone, code }  (Bearer) → { profile }
 // =====================================================================
 
 declare(strict_types=1);
@@ -115,6 +116,7 @@ switch ($action) {
     case 'photo': {
         ecp_m_require_method('POST');   // GET was handled above
         $me  = ecp_m_require_patient();
+        ecp_m_limit('photo', 20, 3600, $me);
         $res = ecp_profile_save_photo((int) $me['id'], $_FILES['file'] ?? null);
         if (!$res['ok']) {
             $status = match ($res['error'] ?? '') {
@@ -141,6 +143,47 @@ switch ($action) {
             // Cache-buster the app can append so a replaced avatar refreshes.
             'photo_tag'  => substr(hash('sha256', (string) ($res['path'] ?? '')), 0, 12),
         ]);
+        break;
+    }
+
+    // ----- change the sign-in number (OTP to the new number) ---------------
+    case 'phone_send_otp': {
+        ecp_m_require_method('POST');
+        $me = ecp_m_require_patient();
+        if (!ecp_auth_rate_ok('send')) ecp_m_err('otp_locked', 429, ['retry_after' => 600]);
+        ecp_m_limit('phone_change', 5, 3600, $me);
+        $res = ecp_profile_send_phone_otp((int) $me['id'], (string) (ecp_m_input()['phone'] ?? ''));
+        if (!$res['ok']) {
+            $err = (string) ($res['error'] ?? 'send_failed');
+            ecp_m_err($err, match ($err) {
+                'invalid_phone', 'not_whatsapp'  => 400,
+                'phone_in_use'                   => 409,
+                'resend_too_soon', 'otp_locked'  => 429,
+                default                          => 503,
+            }, ['retry_after' => $res['retry_after'] ?? null]);
+        }
+        ecp_m_ok(['dev_code' => $res['dev_code'] ?? null]);
+        break;
+    }
+
+    case 'phone_verify': {
+        ecp_m_require_method('POST');
+        $me = ecp_m_require_patient();
+        if (!ecp_auth_rate_ok('verify')) ecp_m_err('too_many_attempts', 429);
+        $in  = ecp_m_input();
+        $res = ecp_profile_verify_phone_otp((int) $me['id'], (string) ($in['phone'] ?? ''), (string) ($in['code'] ?? ''));
+        if (!$res['ok']) {
+            $err = (string) ($res['error'] ?? 'verify_failed');
+            ecp_m_err($err, match ($err) {
+                'phone_in_use'              => 409,
+                'expired', 'no_code_issued' => 410,
+                'too_many_attempts'         => 429,
+                'db_unavailable'            => 503,
+                default                     => 400,
+            });
+        }
+        $profile = ecp_profile_get((int) $me['id']);
+        ecp_m_ok(['profile' => $profile ? ecp_m_shape_profile($profile) : null]);
         break;
     }
 
@@ -180,8 +223,9 @@ function ecp_m_shape_profile(array $p): array {
     $out['email_verified'] = !empty($p['email_verified']);
     $out['has_photo']      = $hasPhoto;
     $out['photo_url']      = $hasPhoto ? 'api/mobile/v1/profile.php?action=photo' : null;
-    // Signals to the app that the field is display-only (OTP flow owns it).
+    // false = not editable through ?action=save. Use phone_send_otp + phone_verify.
     $out['phone_editable'] = false;
+    $out['phone_change_available'] = true;
     // "WhatsApp reminders" switch (messaging opt-out ledger, keyed by phone).
     $out['wa_opt_in']      = ecp_wa_opt_in((string) ($p['phone'] ?? ''));
 

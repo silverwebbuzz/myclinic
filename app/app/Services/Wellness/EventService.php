@@ -582,9 +582,10 @@ final class EventService
     public static function reports(string $status): array
     {
         $st = Database::connection()->prepare(
-            "SELECT r.*, e.title, e.slug, e.kind, e.status AS event_status, pi.phone AS reporter_phone
+            "SELECT r.*, COALESCE(e.title, t.title) AS title, COALESCE(e.status, t.status) AS event_status, pi.phone AS reporter_phone
              FROM wh_item_reports r
              LEFT JOIN wh_events e ON r.item_type = 'event' AND e.id = r.item_id
+             LEFT JOIN health_tips t ON r.item_type = 'tip' AND t.id = r.item_id
              LEFT JOIN patient_identities pi ON pi.id = r.identity_id
              WHERE r.status = :s ORDER BY r.id DESC LIMIT 300"
         );

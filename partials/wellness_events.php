@@ -13,6 +13,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/helpers.php';
+require_once __DIR__ . '/request_guard.php';
 
 const ECP_WE_PER_PAGE = 24;
 const ECP_WE_KINDS = [
@@ -23,6 +24,12 @@ const ECP_WE_AUDIENCE = ['all' => 'Everyone', 'women' => 'Women', 'children' => 
 const ECP_WE_REPORT_REASONS = [
     'fake' => 'Looks fake or spam', 'hidden_fees' => 'It charges money', 'medical_claim' => 'Makes medical claims',
     'wrong_details' => 'Wrong date / place / details', 'copyright' => 'Uses my content without permission', 'other' => 'Something else',
+];
+
+/** Reasons offered for a recipe / exercise / tip / video. Keys must exist in the list above. */
+const ECP_WE_POST_REPORT_REASONS = [
+    'medical_claim' => 'Harmful or false medical advice', 'fake' => 'Spam or misleading', 'wrong_details' => 'Offensive or inappropriate',
+    'copyright' => 'Uses my content without permission', 'other' => 'Something else',
 ];
 
 /** kind from a URL path word (camps / camp / events / event). */
@@ -329,33 +336,36 @@ function ecp_we_json_ld(array $e): array
 // ---------------------------------------------------------------------
 
 /** @return array{ok:bool,error?:string} */
-function ecp_we_report(int $eventId, string $reason, string $details, ?int $identityId, string $ip): array
+function ecp_we_report(int $itemId, string $reason, string $details, ?int $identityId, string $ip, string $itemType = 'event'): array
 {
     $db = ecp_db();
     if (!$db) {
         return ['ok' => false, 'error' => 'server_error'];
     }
-    if (!isset(ECP_WE_REPORT_REASONS[$reason])) {
+    $reasons = $itemType === 'tip' ? ECP_WE_POST_REPORT_REASONS : ECP_WE_REPORT_REASONS;
+    if (!isset($reasons[$reason])) {
         return ['ok' => false, 'error' => 'bad_reason'];
     }
     try {
-        $st = $db->prepare("SELECT id FROM wh_events WHERE id = :id AND status IN ('published','cancelled') AND is_deleted = 0 LIMIT 1");
-        $st->execute(['id' => $eventId]);
+        $st = $db->prepare($itemType === 'tip'
+            ? "SELECT id FROM health_tips WHERE id = :id AND status = 'published' AND is_deleted = 0 LIMIT 1"
+            : "SELECT id FROM wh_events WHERE id = :id AND status IN ('published','cancelled') AND is_deleted = 0 LIMIT 1");
+        $st->execute(['id' => $itemId]);
         if ($st->fetchColumn() === false) {
             return ['ok' => false, 'error' => 'not_found'];
         }
         // At most 5 reports an hour from one address.
         $st = $db->prepare('SELECT COUNT(*) FROM wh_item_reports WHERE ip = :ip AND created_at > DATE_SUB(NOW(), INTERVAL 1 HOUR)');
         $st->execute(['ip' => $ip]);
-        if ((int) $st->fetchColumn() >= 5) {
+        if ($ip !== '' && (int) $st->fetchColumn() >= 5) {
             return ['ok' => false, 'error' => 'too_many'];
         }
         $details = trim(preg_replace('/[^\P{C}\n]+/u', '', $details) ?? '');
         $db->prepare(
-            "INSERT INTO wh_item_reports (item_type, item_id, identity_id, reason, details, ip) VALUES ('event', :id, :iid, :r, :d, :ip)"
+            "INSERT INTO wh_item_reports (item_type, item_id, identity_id, reason, details, ip) VALUES (:t, :id, :iid, :r, :d, :ip)"
         )->execute([
-            'id' => $eventId, 'iid' => $identityId, 'r' => $reason,
-            'd' => $details !== '' ? mb_substr($details, 0, 1000) : null, 'ip' => $ip,
+            't' => $itemType === 'tip' ? 'tip' : 'event', 'id' => $itemId, 'iid' => $identityId, 'r' => $reason,
+            'd' => $details !== '' ? mb_substr($details, 0, 1000) : null, 'ip' => $ip !== '' ? $ip : null,
         ]);
         return ['ok' => true];
     } catch (Throwable $e) {
@@ -491,4 +501,23 @@ function ecp_we_card(array $r, array $categories = []): void
       </div>
     </a>
     <?php
+}
+
+/** Tell the team about a new report (website and app). Best effort: never blocks the visitor. */
+function ecp_we_report_mail(string $itemType, int $itemId, string $reason, string $details): void
+{
+    try {
+        require_once __DIR__ . '/mailer.php';
+        $isTip = $itemType === 'tip';
+        $label = ($isTip ? ECP_WE_POST_REPORT_REASONS : ECP_WE_REPORT_REASONS)[$reason] ?? '';
+        $what = $isTip ? 'post' : 'listing';
+        $to = ecp_env('HEALTHTIPS_ADMIN_EMAIL') ?: (ecp_env('SMTP_TO_EMAIL') ?: 'wecare@eclinicpro.com');
+        $details = trim($details);
+        ecp_send_mail($to, 'Wellness Hub: a ' . $what . ' was reported',
+            ecp_email_template('A ' . $what . ' was reported', '<p>Reason: <strong>' . e($label) . '</strong></p>'
+                . ($details !== '' ? '<p>' . nl2br(e(mb_substr($details, 0, 1000))) . '</p>' : '')
+                . '<p><a href="' . e(ecp_portal_url(($isTip ? '/admin/health-tips/' : '/admin/wellness/events/') . $itemId)) . '">Open it in admin</a></p>'));
+    } catch (Throwable $e) {
+        error_log('[wellness report mail] ' . $e->getMessage());
+    }
 }

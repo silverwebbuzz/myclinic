@@ -54,6 +54,7 @@ $marketing = [
     ['/store/',            0.6, 'weekly'],
     ['/become-a-partner',  0.5, 'monthly'],
     ['/privacy-policy',    0.3, 'yearly'],
+    ['/delete-account',    0.2, 'yearly'],
     ['/terms',             0.3, 'yearly'],
     ['/refund-policy',     0.3, 'yearly'],
     ['/affiliate-disclosure', 0.3, 'yearly'],

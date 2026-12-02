@@ -71,6 +71,7 @@ switch ($action) {
     case 'add': {
         ecp_m_require_method('POST');
         $me = ecp_m_require_patient();
+        ecp_m_limit('upload', 40, 3600, $me);
         // Text fields arrive as multipart form fields alongside the file, so
         // read $_POST here rather than ecp_m_input() (which prefers JSON).
         $fields = $_POST ?: ecp_m_input();
@@ -170,7 +171,7 @@ function ecp_m_stream_rx_file(int $ownerId, int $id): void {
 
     $real = realpath(__DIR__ . '/../../../' . ltrim((string) $row['file_path'], '/')) ?: '';
     $base = realpath(__DIR__ . '/../../../storage/patient_rx') ?: '';
-    if ($real === '' || $base === '' || !str_starts_with($real, $base) || !is_file($real)) {
+    if ($real === '' || $base === '' || !str_starts_with($real, $base . DIRECTORY_SEPARATOR) || !is_file($real)) {
         http_response_code(404);
         exit;
     }

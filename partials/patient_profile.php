@@ -285,7 +285,7 @@ function ecp_profile_stream_photo(int $ownerId): void
 
     $real = realpath(__DIR__ . '/../' . ltrim($rel, '/')) ?: '';
     $base = realpath(__DIR__ . '/../storage/patient_photos') ?: '';
-    if ($real === '' || $base === '' || !str_starts_with($real, $base) || !is_file($real)) {
+    if ($real === '' || $base === '' || !str_starts_with($real, $base . DIRECTORY_SEPARATOR) || !is_file($real)) {
         http_response_code(404);
         return;
     }
@@ -364,7 +364,7 @@ function ecp_profile_send_phone_otp(int $ownerId, string $rawPhone): array
         return ['ok' => false, 'error' => 'phone_in_use'];
     }
 
-    $sent = ecp_patient_send_otp($phone, 'profile_change');
+    $sent = ecp_patient_send_otp($phone, 'profile_change', $ownerId);
     if (!$sent['ok']) {
         return [
             'ok' => false,
@@ -372,12 +372,6 @@ function ecp_profile_send_phone_otp(int $ownerId, string $rawPhone): array
             'retry_after' => isset($sent['retry_after']) ? (int) $sent['retry_after'] : null,
         ];
     }
-
-    if (session_status() !== PHP_SESSION_ACTIVE) @session_start();
-    $_SESSION['profile_phone_change'][$ownerId] = [
-        'phone' => $phone,
-        'at' => time(),
-    ];
 
     return ['ok' => true, 'dev_code' => $sent['dev_code'] ?? null];
 }
@@ -398,12 +392,6 @@ function ecp_profile_verify_phone_otp(int $ownerId, string $rawPhone, string $co
         return ['ok' => false, 'error' => 'invalid_input'];
     }
 
-    if (session_status() !== PHP_SESSION_ACTIVE) @session_start();
-    $pending = $_SESSION['profile_phone_change'][$ownerId] ?? null;
-    if (!is_array($pending) || (string) ($pending['phone'] ?? '') !== $phone) {
-        return ['ok' => false, 'error' => 'no_code_issued'];
-    }
-
     // Ensure still unique before applying.
     $dup = $db->prepare('SELECT id FROM patient_identities WHERE phone = :p AND id <> :id LIMIT 1');
     $dup->execute(['p' => $phone, 'id' => $ownerId]);
@@ -411,27 +399,14 @@ function ecp_profile_verify_phone_otp(int $ownerId, string $rawPhone, string $co
         return ['ok' => false, 'error' => 'phone_in_use'];
     }
 
-    $stmt = $db->prepare(
-        'SELECT id, code_hash, expires_at, attempts
-         FROM patient_otp_codes
-         WHERE handle = :h AND consumed_at IS NULL
-         ORDER BY id DESC LIMIT 1'
-    );
-    $stmt->execute(['h' => $phone]);
-    $row = $stmt->fetch(PDO::FETCH_ASSOC);
-    if (!$row) return ['ok' => false, 'error' => 'no_code_issued'];
-    if (strtotime((string) $row['expires_at']) < time()) return ['ok' => false, 'error' => 'expired'];
-    if ((int) $row['attempts'] >= ECP_PAT_OTP_MAX_ATTEMPTS) return ['ok' => false, 'error' => 'too_many_attempts'];
+    // The code belongs to this account + this new number, so it works in the app too
+    // (the app has no PHP session).
+    $used = ecp_patient_otp_consume($db, ecp_patient_otp_handle($phone, 'profile_change', $ownerId), $code);
+    if (!$used['ok']) return $used;
 
-    $db->prepare('UPDATE patient_otp_codes SET attempts = attempts + 1 WHERE id = :id')->execute(['id' => $row['id']]);
-    if (!hash_equals((string) $row['code_hash'], hash('sha256', $code))) {
-        return ['ok' => false, 'error' => 'invalid_code'];
-    }
-
-    $db->prepare('UPDATE patient_otp_codes SET consumed_at = NOW() WHERE id = :id')->execute(['id' => $row['id']]);
     $db->prepare('UPDATE patient_identities SET phone = :p, phone_verified_at = NOW() WHERE id = :id AND is_active = 1')
        ->execute(['p' => $phone, 'id' => $ownerId]);
-    unset($_SESSION['profile_phone_change'][$ownerId]);
+    ecp_patient_end_other_sessions($ownerId);   // new number = sign out other devices
 
     return ['ok' => true];
 }

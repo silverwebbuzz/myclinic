@@ -259,7 +259,11 @@ function wh_c_thread(PDO $db, string $itemType, int $itemId, ?int $viewerId): ar
     $st->execute(['t' => $itemType, 'i' => $itemId, 'v' => $viewerId ?? 0]);
     $top = [];
     $replies = [];
+    $blocked = $viewerId ? wh_c_blocked_ids($db, $viewerId) : [];
     foreach ($st->fetchAll(PDO::FETCH_ASSOC) as $r) {
+        if (isset($blocked[(int) $r['identity_id']])) {
+            continue;   // the viewer blocked this person
+        }
         $r['author'] = wh_c_author($r);
         $r['replies'] = [];
         if ($r['parent_id']) {
@@ -351,4 +355,86 @@ function wh_c_hide_by_owner(PDO $db, int $commentId, int $ownerIdentityId): bool
     $db->prepare("UPDATE wh_comments SET status = 'hidden', hidden_by = 'creator' WHERE id = :id AND status IN ('visible','held')")
        ->execute(['id' => $commentId]);
     return true;
+}
+
+// ---------------------------------------------------------------------
+// "Block this person": their comments are hidden from you only, on the
+// website and in the app. Table: 2026_12_02_mobile_api_accounts.sql
+// ---------------------------------------------------------------------
+
+/** @return array<int,true> identity ids this viewer blocked */
+function wh_c_blocked_ids(PDO $db, int $identityId): array
+{
+    try {
+        $st = $db->prepare('SELECT blocked_identity_id FROM wh_user_blocks WHERE identity_id = :i');
+        $st->execute(['i' => $identityId]);
+
+        return array_fill_keys(array_map('intval', $st->fetchAll(PDO::FETCH_COLUMN)), true);
+    } catch (Throwable $e) {
+        return [];   // patch not run yet
+    }
+}
+
+/** Block the author of a comment. @return array{ok:bool,error?:string} */
+function wh_c_block_author(PDO $db, int $commentId, int $identityId): array
+{
+    $st = $db->prepare("SELECT identity_id FROM wh_comments WHERE id = :id AND status IN ('visible','held') LIMIT 1");
+    $st->execute(['id' => $commentId]);
+    $author = (int) $st->fetchColumn();
+    if ($author <= 0) {
+        return ['ok' => false, 'error' => 'not_found'];
+    }
+    if ($author === $identityId) {
+        return ['ok' => false, 'error' => 'cannot_block_self'];
+    }
+    try {
+        $db->prepare('INSERT IGNORE INTO wh_user_blocks (identity_id, blocked_identity_id) VALUES (:i, :b)')
+           ->execute(['i' => $identityId, 'b' => $author]);
+    } catch (Throwable $e) {
+        error_log('[wh_c_block_author] ' . $e->getMessage());
+
+        return ['ok' => false, 'error' => 'not_available'];
+    }
+
+    return ['ok' => true];
+}
+
+/** A code for "unblock" that doesn't reveal the other person's account id. */
+function wh_c_block_key(int $identityId, int $blockedId): string
+{
+    return substr(hash('sha256', 'wh_block:' . $identityId . ':' . $blockedId), 0, 24);
+}
+
+/** People this viewer blocked, with the same names shown on comments. @return list<array{key:string,name:string}> */
+function wh_c_blocked_list(PDO $db, int $identityId): array
+{
+    $ids = array_keys(wh_c_blocked_ids($db, $identityId));
+    if (!$ids) {
+        return [];
+    }
+    $rows = $db->query(
+        "SELECT pi.id, pi.name AS p_name, pi.first_name AS p_first, pi.last_name AS p_last,
+                w.display_name AS cr_name, w.creator_type AS cr_type, w.verify_status AS cr_verify, w.slug AS cr_slug
+         FROM patient_identities pi LEFT JOIN wh_creators w ON w.identity_id = pi.id AND w.status = 'active'
+         WHERE pi.id IN (" . implode(',', $ids) . ')'
+    )->fetchAll(PDO::FETCH_ASSOC);   // ids are integers read from our own table
+
+    return array_map(static fn ($p) => [
+        'key' => wh_c_block_key($identityId, (int) $p['id']),
+        'name' => wh_c_author($p)['name'],
+    ], $rows);
+}
+
+function wh_c_unblock(PDO $db, int $identityId, string $key): bool
+{
+    foreach (array_keys(wh_c_blocked_ids($db, $identityId)) as $blockedId) {
+        if (hash_equals(wh_c_block_key($identityId, $blockedId), $key)) {
+            $db->prepare('DELETE FROM wh_user_blocks WHERE identity_id = :i AND blocked_identity_id = :b')
+               ->execute(['i' => $identityId, 'b' => $blockedId]);
+
+            return true;
+        }
+    }
+
+    return false;
 }

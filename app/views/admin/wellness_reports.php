@@ -15,7 +15,7 @@ $reasons = ['fake' => 'Looks fake / spam', 'hidden_fees' => 'Hidden fees', 'medi
 
     <main class="mx-auto max-w-6xl px-6 py-6">
         <h1 class="text-xl font-semibold">Wellness Hub — reports</h1>
-        <p class="text-sm text-slate-500">Visitors use “Report this listing” on camp and event pages. Open the listing to unpublish it if the report is right.</p>
+        <p class="text-sm text-slate-500">Visitors can report camps and events on the website, and posts too in the app. Open the item to unpublish it if the report is right.</p>
         <div class="mt-4 flex gap-2">
             <?php foreach (['open' => 'Open', 'resolved' => 'Resolved', 'dismissed' => 'Dismissed'] as $k => $l): ?>
                 <a href="/admin/wellness/reports?status=<?= $k ?>" class="rounded-full px-3 py-1.5 text-xs font-semibold <?= $status === $k ? 'bg-slate-800 text-white' : 'bg-white text-slate-700 ring-1 ring-slate-200' ?>"><?= $l ?></a>
@@ -31,14 +31,14 @@ $reasons = ['fake' => 'Looks fake / spam', 'hidden_fees' => 'Hidden fees', 'medi
                     <?php foreach ($rows as $r): ?>
                         <tr class="align-top">
                             <td class="px-4 py-3">
-                                <?php if ($r['item_type'] === 'event' && $r['title']): ?>
-                                    <a href="/admin/wellness/events/<?= (int) $r['item_id'] ?>" class="font-medium text-sky-700 hover:underline"><?= $h($r['title']) ?></a>
+                                <?php if ($r['title']): ?>
+                                    <a href="/admin/<?= $r['item_type'] === 'tip' ? 'health-tips' : 'wellness/events' ?>/<?= (int) $r['item_id'] ?>" class="font-medium text-sky-700 hover:underline"><?= $h($r['title']) ?></a>
                                     <div class="text-xs text-slate-500">status: <?= $h($r['event_status']) ?></div>
                                 <?php else: ?>
                                     <?= $h($r['item_type']) ?> #<?= (int) $r['item_id'] ?>
                                 <?php endif; ?>
                             </td>
-                            <td class="px-4 py-3"><strong><?= $h($reasons[$r['reason']] ?? $r['reason']) ?></strong><?php if ($r['details']): ?><div class="text-xs text-slate-700"><?= $h($r['details']) ?></div><?php endif; ?>
+                            <td class="px-4 py-3"><strong><?= $h($r['item_type'] === 'tip' && $r['reason'] === 'wrong_details' ? 'Offensive or inappropriate' : ($reasons[$r['reason']] ?? $r['reason'])) ?></strong><?php if ($r['details']): ?><div class="text-xs text-slate-700"><?= $h($r['details']) ?></div><?php endif; ?>
                                 <?php if ($r['admin_note']): ?><div class="mt-1 text-xs text-slate-500">Note: <?= $h($r['admin_note']) ?></div><?php endif; ?></td>
                             <td class="px-4 py-3 text-xs text-slate-600"><?= $r['reporter_phone'] ? $h($r['reporter_phone']) : 'Not signed in' ?></td>
                             <td class="px-4 py-3 text-xs text-slate-500"><?= $h(date('d M Y, h:i A', strtotime((string) $r['created_at']))) ?></td>

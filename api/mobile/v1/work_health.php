@@ -36,6 +36,7 @@ switch ($action) {
         // POST multipart ?action=upload_report: case_id, file, lab_name?, report_date?, note? (Bearer)
         ecp_m_require_method('POST');
         $me = ecp_m_require_patient();
+        ecp_m_limit('upload', 40, 3600, $me);
         $res = ecp_wh_report_upload((int) $me['id'], (int) ($_POST['case_id'] ?? 0), $_POST, $_FILES['file'] ?? null);
         if (!$res['ok']) {
             ecp_m_err('upload_failed', 422, ['message' => (string) ($res['error'] ?? 'Upload failed.')]);

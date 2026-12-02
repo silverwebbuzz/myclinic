@@ -20,11 +20,10 @@
 //
 // AUTH MODEL (v1):
 //   The web already issues a 64-char session token (patient_sessions.id)
-//   and stores it in the httpOnly ecp_pid cookie. For mobile we accept
-//   that SAME token via `Authorization: Bearer <token>`. No JWT, no
-//   refresh machinery — the 30-day rolling session is enough for v1.
-//   ecp_m_current() checks the Bearer header FIRST, then falls back to the
-//   cookie (so the same facade also works from a webview if ever needed).
+//   in the httpOnly ecp_pid cookie. The app sends that SAME kind of token as
+//   `Authorization: Bearer <token>`. The browser cookie is NOT accepted here,
+//   so another website can't make a signed-in visitor's browser call this API.
+//   A session lasts 30 days from the last use, and 1 year at most.
 // =====================================================================
 
 declare(strict_types=1);
@@ -117,25 +116,45 @@ function ecp_m_bearer_token(): string {
 }
 
 /**
- * Current logged-in patient identity for a mobile request.
+ * Current logged-in patient for a mobile request, or null.
  *
- * Order of resolution:
- *   1. Authorization: Bearer <token>  — the mobile path.
- *   2. ecp_pid cookie                  — fallback (webview / browser).
- *
- * Returns the same identity array ecp_patient_current() returns, or null.
- * Delegates the actual token->identity lookup to the shared web function
- * so session validation/expiry stays in one place.
+ * Only `Authorization: Bearer` counts. The token goes through the website's
+ * own session lookup (ecp_patient_current() and the portal's booking code
+ * both read it from $_COOKIE), so validation and expiry stay in one place.
  */
 function ecp_m_current(): ?array {
+    static $extended = false;
     $token = ecp_m_bearer_token();
-    if ($token !== '') {
-        // Reuse the web session lookup by priming the cookie superglobal so
-        // ecp_patient_current() validates it against patient_sessions exactly
-        // as it does for the website. No duplicate SQL, one source of truth.
+    if ($token === '') {
+        unset($_COOKIE[ECP_PAT_COOKIE]);
+    } else {
         $_COOKIE[ECP_PAT_COOKIE] = $token;
     }
-    return ecp_patient_current();
+    $me = ecp_patient_current();
+
+    // Keep active app users signed in: renew in the last 23 days of the 30.
+    if ($me && !$extended) {
+        $extended = true;
+        try {
+            ecp_db()?->prepare(
+                'UPDATE patient_sessions
+                 SET expires_at = LEAST(DATE_ADD(NOW(), INTERVAL ' . ECP_PAT_SESSION_DAYS . ' DAY), DATE_ADD(created_at, INTERVAL 365 DAY))
+                 WHERE id = :id AND expires_at < DATE_ADD(NOW(), INTERVAL 23 DAY)
+                   AND expires_at < DATE_ADD(created_at, INTERVAL 365 DAY)'
+            )->execute(['id' => $token]);
+        } catch (Throwable $e) {
+            error_log('[api/mobile/v1] session renew: ' . $e->getMessage());
+        }
+    }
+
+    return $me;
+}
+
+/** Per-account limit for actions that cost storage or alert a clinic, else 429. */
+function ecp_m_limit(string $bucket, int $max, int $windowSec, array $me): void {
+    if (!ecp_rate_limit('m_' . $bucket, $max, $windowSec, 'identity:' . (int) $me['id'])) {
+        ecp_m_err('too_many_requests', 429, ['message' => 'Too many attempts. Please try again a little later.', 'retry_after' => $windowSec]);
+    }
 }
 
 /** Require a logged-in patient or 401. Returns the identity array. */

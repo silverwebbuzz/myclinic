@@ -744,6 +744,7 @@ function ecpAuthModal() {
                                     : 'Too many OTP requests. Please try again later.';
         case 'invalid_code':      return 'That code is incorrect. Try again.';
         case 'expired':           return 'Code expired. Tap Resend.';
+        case 'account_disabled':  return 'This account is closed. Please email hello@eclinicpro.com for help.';
         case 'too_many_attempts': return 'Too many attempts. Request a new code.';
         case 'no_code_issued':    return 'No active code. Tap Resend.';
         case 'db_unavailable':    return 'Database is unreachable. Check /app/.env credentials.';

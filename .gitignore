@@ -1,6 +1,10 @@
 .claude/settings.local.json
 .claude/settings.json
 
+# Firebase server key (secret) — never commit
+*firebase*adminsdk*.json
+firebase.json
+
 # macOS Finder junk
 .DS_Store
 

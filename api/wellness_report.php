@@ -37,25 +37,12 @@ if (!is_array($body)) {
     $fail(400, 'bad_request');
 }
 $me = ecp_patient_current();
-$ip = substr((string) ($_SERVER['REMOTE_ADDR'] ?? ''), 0, 45);
+$ip = ecp_client_ip();
 $res = ecp_we_report((int) ($body['id'] ?? 0), (string) ($body['reason'] ?? ''), (string) ($body['details'] ?? ''), $me ? (int) $me['id'] : null, $ip);
 if (!$res['ok']) {
     $fail(match ($res['error'] ?? '') { 'not_found' => 404, 'too_many' => 429, 'bad_reason' => 400, default => 500 }, (string) $res['error']);
 }
 
-// Let the team know (best effort; never blocks the visitor).
-try {
-    require_once __DIR__ . '/../partials/mailer.php';
-    if (function_exists('ecp_send_mail') && function_exists('ecp_email_template')) {
-        $to = ecp_env('HEALTHTIPS_ADMIN_EMAIL') ?: (ecp_env('SMTP_TO_EMAIL') ?: 'wecare@eclinicpro.com');
-        $url = ecp_portal_url('/admin/wellness/events/' . (int) $body['id']);
-        ecp_send_mail($to, 'Wellness Hub: a listing was reported',
-            ecp_email_template('A listing was reported', '<p>Reason: <strong>' . e(ECP_WE_REPORT_REASONS[(string) $body['reason']] ?? '') . '</strong></p>'
-                . ($body['details'] ?? '' ? '<p>' . nl2br(e(mb_substr((string) $body['details'], 0, 1000))) . '</p>' : '')
-                . '<p><a href="' . e($url) . '">Open it in admin</a></p>'));
-    }
-} catch (Throwable $e) {
-    error_log('[api/wellness_report mail] ' . $e->getMessage());
-}
+ecp_we_report_mail('event', (int) $body['id'], (string) $body['reason'], (string) ($body['details'] ?? ''));
 
 echo json_encode(['ok' => true]);

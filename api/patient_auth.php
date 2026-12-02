@@ -59,7 +59,6 @@ set_exception_handler(function (Throwable $e) {
     echo json_encode([
         'ok'    => false,
         'error' => 'server_error',
-        'hint'  => $e->getMessage(),  // safe to expose in dev; remove for prod if you prefer
     ]);
     exit;
 });
@@ -97,20 +96,22 @@ switch ($action) {
         $intent = (string) ($in['intent'] ?? '');
         if ($phone === '') ecp_api_out(400, ['ok' => false, 'error' => 'phone_required']);
 
+        if (!ecp_auth_rate_ok('send')) {
+            ecp_api_out(429, ['ok' => false, 'error' => 'otp_locked', 'retry_after' => 600]);
+        }
+
         // Look up identity BEFORE sending so we can reject mismatched intent.
         $normalized = ecp_normalize_phone($phone);
         $exists = false;
-        $existingName = null;
         if ($normalized !== '') {
             $db = ecp_db();
             if ($db) {
                 $stmt = $db->prepare(
-                    'SELECT id, name, first_name FROM patient_identities WHERE phone = :p LIMIT 1'
+                    'SELECT id FROM patient_identities WHERE phone = :p LIMIT 1'
                 );
                 $stmt->execute(['p' => $normalized]);
-                if ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
+                if ($stmt->fetchColumn() !== false) {
                     $exists = true;
-                    $existingName = $row['first_name'] ?: explode(' ', (string) $row['name'])[0];
                 }
             }
         }
@@ -150,7 +151,7 @@ switch ($action) {
             'phone'    => $res['phone'],
             'mode'     => $res['mode'],
             'exists'   => $exists,         // tells the modal whether to ask for name
-            'name_hint' => $existingName,  // first name to greet returning users
+            'name_hint' => null,           // never: a name must not be shown for a typed-in number
             // dev_code is null in live mode. The modal shows it when present
             // so testers don't need to tail a log file.
             'dev_code' => $res['dev_code'],
@@ -179,9 +180,13 @@ switch ($action) {
             ecp_api_out(400, ['ok' => false, 'error' => 'captcha_failed']);
         }
 
+        if (!ecp_auth_rate_ok('verify')) {
+            ecp_api_out(429, ['ok' => false, 'error' => 'too_many_attempts']);
+        }
         $res = ecp_patient_verify_otp($phone, $code, $name);
         if (!$res['ok']) {
             $status = match ($res['error']) {
+                'account_disabled'              => 403,
                 'invalid_code', 'invalid_input' => 400,
                 'expired', 'no_code_issued'     => 410,
                 'too_many_attempts'             => 429,

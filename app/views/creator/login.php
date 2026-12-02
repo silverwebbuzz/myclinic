@@ -106,6 +106,7 @@ function creatorLogin(cfg) {
         invalid_code: 'That code is not right. Please check and try again.',
         expired: 'This code has expired. Tap “Resend code”.',
         no_code_issued: 'Please ask for a new code.',
+        account_disabled: 'This account is closed. Please email hello@eclinicpro.com for help.',
         too_many_attempts: 'Too many wrong tries. Tap “Resend code” for a new one.',
     };
     return {

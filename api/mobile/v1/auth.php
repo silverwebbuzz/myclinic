@@ -10,7 +10,7 @@
 //   POST /api/mobile/v1/auth.php?action=send_otp
 //        { phone, intent? }               intent: signin|signup|''
 //   POST /api/mobile/v1/auth.php?action=verify_otp
-//        { phone, code, name? }           → { token, patient, is_new }
+//        { phone, code, name?, referral_code?, signup_source? } → { token, patient, is_new, deletion_cancelled }
 //   GET  /api/mobile/v1/auth.php?action=me            (Bearer)
 //   POST /api/mobile/v1/auth.php?action=logout        (Bearer)
 // =====================================================================
@@ -30,20 +30,18 @@ switch ($action) {
         $phone  = (string) ($in['phone'] ?? '');
         $intent = (string) ($in['intent'] ?? '');
         if ($phone === '') ecp_m_err('phone_required', 400);
+        if (!in_array($intent, ['signin', 'signup'], true)) $intent = '';
+        if (!ecp_auth_rate_ok('send')) ecp_m_err('otp_locked', 429, ['retry_after' => 600]);
 
         // Same pre-check the web modal does: reject mismatched intent.
         $normalized   = ecp_normalize_phone($phone);
         $exists       = false;
-        $existingName = null;
         if ($normalized !== '') {
             $db = ecp_db();
             if ($db) {
-                $stmt = $db->prepare('SELECT id, name, first_name FROM patient_identities WHERE phone = :p LIMIT 1');
+                $stmt = $db->prepare('SELECT id FROM patient_identities WHERE phone = :p LIMIT 1');
                 $stmt->execute(['p' => $normalized]);
-                if ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-                    $exists = true;
-                    $existingName = $row['first_name'] ?: explode(' ', (string) $row['name'])[0];
-                }
+                $exists = $stmt->fetchColumn() !== false;
             }
         }
         if ($intent === 'signin' && !$exists) ecp_m_err('account_not_found', 404);
@@ -65,7 +63,7 @@ switch ($action) {
             'phone'     => $res['phone'],
             'mode'      => $res['mode'],           // 'dev' | 'live'
             'exists'    => $exists,                // whether to ask for name
-            'name_hint' => $existingName,
+            'name_hint' => null,                   // kept for older builds; never reveal a name for a typed-in number
             'dev_code'  => $res['dev_code'],       // null in live mode
         ]);
         break;
@@ -80,12 +78,15 @@ switch ($action) {
         $name  = isset($in['name']) ? (string) $in['name'] : null;
         if ($phone === '' || $code === '') ecp_m_err('phone_and_code_required', 400);
 
+        if (!ecp_auth_rate_ok('verify')) ecp_m_err('too_many_attempts', 429);
+
         // Same shared verify: consumes the code, links clinic charts, and
         // starts a patient_sessions row (also sets the cookie — harmless).
         $res = ecp_patient_verify_otp($phone, $code, $name);
         if (!$res['ok']) {
             $status = match ($res['error']) {
                 'invalid_code', 'invalid_input' => 400,
+                'account_disabled'              => 403,
                 'expired', 'no_code_issued'     => 410,
                 'too_many_attempts'             => 429,
                 'db_unavailable'                => 503,
@@ -94,23 +95,28 @@ switch ($action) {
             ecp_m_err($res['error'], $status);
         }
 
-        // Hand the app the raw session token so it can auth via Bearer.
-        // verify_otp already created the session; read back the freshest
-        // one for this identity rather than change the shared function's
-        // return signature (keeps the web path byte-for-byte unchanged).
         $identityId = (int) $res['identity']['id'];
         if ($res['is_new']) {
             // Refer & Earn: the app sends the code the person typed / opened the app with.
             require_once __DIR__ . '/../../../store/_app.php';
             store_referral_capture($identityId, isset($in['referral_code']) ? (string) $in['referral_code'] : null);
+            $src = strtolower((string) ($in['signup_source'] ?? 'app'));
+            try {
+                ecp_db()?->prepare('UPDATE patient_identities SET signup_source = :s WHERE id = :id AND signup_source IS NULL')
+                    ->execute(['s' => preg_match('/^[a-z_]{2,40}$/', $src) ? $src : 'app', 'id' => $identityId]);
+            } catch (Throwable $e) {
+                // column not added yet (Wellness Phase 3 patch): ignore
+            }
         }
-        $token = ecp_m_latest_session_token($identityId);
+        $token = (string) $res['token'];   // exactly the session this sign-in created
         if ($token === '') ecp_m_err('session_start_failed', 500);
 
         ecp_m_ok([
             'token'   => $token,               // → app secure storage
             'is_new'  => $res['is_new'],
             'patient' => ecp_m_shape_patient($res['identity']),
+            // true = the account was waiting to be deleted and signing in kept it. Tell the user.
+            'deletion_cancelled' => $res['restored'],
         ]);
         break;
     }
@@ -142,22 +148,4 @@ switch ($action) {
     // -----------------------------------------------------------------
     default:
         ecp_m_err('unknown_action', 400);
-}
-
-/**
- * The most recent, still-valid session token for an identity.
- * Used right after ecp_patient_verify_otp() (which just created one) to
- * return it to the mobile client. Scoped to non-expired rows only.
- */
-function ecp_m_latest_session_token(int $identityId): string {
-    $db = ecp_db();
-    if (!$db) return '';
-    $stmt = $db->prepare(
-        'SELECT id FROM patient_sessions
-         WHERE identity_id = :iid AND expires_at > NOW()
-         ORDER BY created_at DESC, id DESC LIMIT 1'
-    );
-    $stmt->execute(['iid' => $identityId]);
-    $id = $stmt->fetchColumn();
-    return is_string($id) ? $id : '';
 }

@@ -59,6 +59,7 @@ final class LeadFlowService
                     doctor_contacted_patient = 1
               WHERE id = :id"
         )->execute([':id' => $lead['id']]);
+        AppPush::requestConfirmed((int) $lead['id']);
 
         // Tell the patient (WhatsApp-first, SMS fallback handled by processor).
         if (!empty($lead['patient_phone'])) {

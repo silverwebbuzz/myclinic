@@ -19,10 +19,15 @@
 //   GET  ?action=saved                               Bearer — saved posts + camps / events + alerts
 //   POST ?action=toggle_save_event { id }            Bearer
 //   POST ?action=report_event { id, reason, details? }
+//   POST ?action=report_post  { id, reason, details? }       a recipe / exercise / tip / video
 //   GET  ?action=comments&item_type=tip|event&item_id=
 //   POST ?action=comment { item_type, item_id, kind:comment|question, body, parent_id? }   Bearer
 //   POST ?action=comment_report { id, reason }       Bearer
 //   POST ?action=comment_delete { id }               Bearer (own)
+//   POST ?action=comment_hide   { id }               Bearer (on your own post: can_hide = true)
+//   POST ?action=comment_block  { id }               Bearer — hide everything this person writes, from me only
+//   GET  ?action=blocked                             Bearer — people I blocked: [{key, name}]
+//   POST ?action=unblock        { key }              Bearer
 //   GET  ?action=alerts                              Bearer
 //   POST ?action=alert_subscribe { kind, city, email? }   Bearer (email only)
 //   POST ?action=alert_unsubscribe { id }            Bearer
@@ -233,14 +238,22 @@ switch ($action) {
         break;
     }
 
-    case 'report_event': {
+    case 'report_event':
+    case 'report_post': {
         ecp_m_require_method('POST');
         $in = ecp_m_input();
         $me = ecp_m_current();
-        $res = ecp_we_report((int) ($in['id'] ?? 0), (string) ($in['reason'] ?? ''), (string) ($in['details'] ?? ''), $me ? (int) $me['id'] : null, substr((string) ($_SERVER['REMOTE_ADDR'] ?? ''), 0, 45));
+        if (!ecp_rate_limit('m_wellness_report', 10, 3600, $me ? 'identity:' . (int) $me['id'] : null)) {
+            ecp_m_err('too_many', 429);
+        }
+        $itemType = $action === 'report_post' ? 'tip' : 'event';
+        $reason = (string) ($in['reason'] ?? '');
+        $details = (string) ($in['details'] ?? '');
+        $res = ecp_we_report((int) ($in['id'] ?? 0), $reason, $details, $me ? (int) $me['id'] : null, ecp_client_ip(), $itemType);
         if (!$res['ok']) {
             ecp_m_err((string) $res['error'], match ($res['error']) { 'not_found' => 404, 'too_many' => 429, 'bad_reason' => 400, default => 500 });
         }
+        ecp_we_report_mail($itemType, (int) $in['id'], $reason, $details);
         ecp_m_ok();
         break;
     }
@@ -253,8 +266,13 @@ switch ($action) {
         }
         $me = ecp_m_current();
         $id = (int) ($_GET['item_id'] ?? 0);
+        $item = wh_c_item($db, $type, $id);
+        if ($item === null || !$item['public']) {
+            ecp_m_err('not_found', 404);   // never show comments on an unpublished post
+        }
         $thread = wh_c_thread($db, $type, $id, $me ? (int) $me['id'] : null);
         ecp_m_ok([
+            'can_hide' => $me !== null && $item['owner_identity_id'] === (int) $me['id'],   // "Hide" on other people's comments
             'enabled' => wh_c_enabled($db),
             'count' => wh_c_count($db, $type, $id),
             'items' => array_map(static fn ($c) => ecp_mw_comment($c, $me) + ['replies' => array_map(static fn ($r) => ecp_mw_comment($r, $me), $c['replies'])], $thread),
@@ -296,6 +314,35 @@ switch ($action) {
         ecp_m_require_method('POST');
         $me = ecp_m_require_patient();
         wh_c_delete_own($db, (int) (ecp_m_input()['id'] ?? 0), (int) $me['id']) ? ecp_m_ok() : ecp_m_err('not_found', 404);
+        break;
+    }
+
+    case 'comment_hide': {
+        ecp_m_require_method('POST');
+        $me = ecp_m_require_patient();
+        wh_c_hide_by_owner($db, (int) (ecp_m_input()['id'] ?? 0), (int) $me['id']) ? ecp_m_ok() : ecp_m_err('not_found', 404);
+        break;
+    }
+
+    case 'comment_block': {
+        ecp_m_require_method('POST');
+        $me = ecp_m_require_patient();
+        $res = wh_c_block_author($db, (int) (ecp_m_input()['id'] ?? 0), (int) $me['id']);
+        $res['ok'] ? ecp_m_ok() : ecp_m_err((string) $res['error'], match ($res['error']) { 'not_found' => 404, 'cannot_block_self' => 400, default => 503 });
+        break;
+    }
+
+    case 'blocked': {
+        ecp_m_require_method('GET');
+        $me = ecp_m_require_patient();
+        ecp_m_ok(['blocked' => wh_c_blocked_list($db, (int) $me['id'])]);
+        break;
+    }
+
+    case 'unblock': {
+        ecp_m_require_method('POST');
+        $me = ecp_m_require_patient();
+        wh_c_unblock($db, (int) $me['id'], (string) (ecp_m_input()['key'] ?? '')) ? ecp_m_ok() : ecp_m_err('not_found', 404);
         break;
     }
 

@@ -364,10 +364,11 @@ return static function (RouteRegistrar $router): void {
     });
 
     $router->group(['middleware' => ['tenant', 'rate']], static function (GroupedRouteRegistrar $publicApi): void {
-        // Patient identity OTP — shared with marketing site (ecp_pid cookie).
+        // Patient identity session (ecp_pid cookie, shared with the main site).
+        // send-otp / verify-otp were removed on 2026-11-30: nothing used them, and they
+        // skipped the lockout rules. Sign-in happens only through
+        // eclinicpro.com/api/patient_auth.php (web) and api/mobile/v1/auth.php (app).
         $publicApi->get('/api/patient-auth/me', [PatientAuthController::class, 'me']);
-        $publicApi->post('/api/patient-auth/send-otp', [PatientAuthController::class, 'sendOtp']);
-        $publicApi->post('/api/patient-auth/verify-otp', [PatientAuthController::class, 'verifyOtp']);
         $publicApi->post('/api/patient-auth/logout', [PatientAuthController::class, 'logout']);
     });
 

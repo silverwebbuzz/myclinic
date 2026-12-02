@@ -31,6 +31,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/helpers.php';
 require_once __DIR__ . '/sms.php';
+require_once __DIR__ . '/request_guard.php';
 
 // ---------------------------------------------------------------------
 // Settings
@@ -62,6 +63,36 @@ function _lead_settings_fallback(): array {
         'quiet_hours_start' => '21:00:00', 'quiet_hours_end' => '08:00:00',
         'lead_landing_base' => ecp_site_url('/L/'),
     ];
+}
+
+// ---------------------------------------------------------------------
+// Date rules (shared by api/lead.php and the mobile API)
+// ---------------------------------------------------------------------
+
+/**
+ * Why a preferred date can't be requested (null = fine).
+ * Doctors who haven't joined: weekdays only, from tomorrow, up to 14 days ahead.
+ * Joined doctors: today up to 7 days ahead.
+ */
+function ecp_lead_date_error(int $doctorId, string $date): ?string {
+    $d = DateTime::createFromFormat('!Y-m-d', $date);
+    if (!$d || $d->format('Y-m-d') !== $date) return 'invalid_date';
+
+    $isClaimed = false;
+    $db = ecp_db();
+    if ($db) {
+        $st = $db->prepare('SELECT is_claimed FROM directory_doctors WHERE id = :id LIMIT 1');
+        $st->execute(['id' => $doctorId]);
+        $isClaimed = (bool) $st->fetchColumn();
+    }
+    $today = strtotime(date('Y-m-d'));
+    $picked = strtotime($date);
+    if ($picked < $today) return 'date_in_past';
+    if ($isClaimed) return $picked > $today + 7 * 86400 ? 'date_out_of_window' : null;
+    if ($picked === $today) return 'today_not_allowed';
+    if (in_array((int) date('w', $picked), [0, 6], true)) return 'weekend_not_allowed';
+
+    return $picked > $today + 14 * 86400 ? 'date_out_of_window' : null;
 }
 
 // ---------------------------------------------------------------------
@@ -104,8 +135,7 @@ function ecp_lead_create(int $doctorId, ?array $patientIdentity, string $type, a
     $token = ($type === 'book_submitted') ? bin2hex(random_bytes(8)) : null;
 
     $identityId = $patientIdentity['id'] ?? null;
-    $ip = $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? null;
-    $ip = $ip ? substr(explode(',', (string) $ip)[0], 0, 45) : null;
+    $ip = ecp_client_ip() ?: null;
     $ua = substr((string) ($_SERVER['HTTP_USER_AGENT'] ?? ''), 0, 255);
 
     // Whether SMS is even applicable for this lead.
@@ -547,6 +577,6 @@ function ecp_lead_pause_doctor(int $doctorId, string $reason = 'doctor_request')
     $db->prepare(
         'INSERT INTO directory_sms_quotas (directory_doctor_id, is_paused, paused_at, pause_reason)
          VALUES (:id, 1, NOW(), :r)
-         ON DUPLICATE KEY UPDATE is_paused = 1, paused_at = NOW(), pause_reason = :r'
+         ON DUPLICATE KEY UPDATE is_paused = 1, paused_at = NOW(), pause_reason = VALUES(pause_reason)'
     )->execute(['id' => $doctorId, 'r' => $reason]);
 }

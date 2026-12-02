@@ -18,6 +18,7 @@ declare(strict_types=1);
 
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/sms.php';
+require_once __DIR__ . '/request_guard.php';
 
 const ECP_PAT_COOKIE          = 'ecp_pid';
 const ECP_PAT_SESSION_DAYS    = 30;
@@ -108,14 +109,18 @@ function ecp_recaptcha_verify(?string $token, ?string $remoteIp = null): bool
  *
  *   ['ok' => bool, 'phone' => '+91...', 'mode' => 'dev'|'live',
  *    'dev_code' => string|null, 'error' => string|null]
+ *
+ * profile_change / account_delete codes are tied to $ownerId (see
+ * ecp_patient_otp_handle()), so they can't be used to sign in, or by anyone else.
  */
-function ecp_patient_send_otp(string $rawPhone, string $intent = 'signin'): array {
+function ecp_patient_send_otp(string $rawPhone, string $intent = 'signin', int $ownerId = 0): array {
     $phone = ecp_normalize_phone($rawPhone);
     if ($phone === '' || strlen($phone) < 8) {
         return ['ok' => false, 'phone' => $phone, 'mode' => 'n/a',
                 'dev_code' => null, 'error' => 'invalid_phone'];
     }
-    $intent = in_array($intent, ['signin', 'signup', 'profile_change'], true) ? $intent : 'signin';
+    $intent = in_array($intent, ['signin', 'signup', 'profile_change', 'account_delete'], true) ? $intent : 'signin';
+    $handle = ecp_patient_otp_handle($phone, $intent, $ownerId);
 
     $db = ecp_db();
     if (!$db) {
@@ -137,7 +142,7 @@ function ecp_patient_send_otp(string $rawPhone, string $intent = 'signin'): arra
          WHERE handle = :h AND consumed_at IS NULL
          ORDER BY id DESC LIMIT 1'
     );
-    $stmt->execute(['h' => $phone]);
+    $stmt->execute(['h' => $handle]);
     $last = $stmt->fetchColumn();
     if ($last) {
         $age = time() - strtotime((string) $last);
@@ -157,7 +162,7 @@ function ecp_patient_send_otp(string $rawPhone, string $intent = 'signin'): arra
          VALUES (:h, "whatsapp", :hash, DATE_ADD(NOW(), INTERVAL :ttl SECOND))'
     );
     $ins->execute([
-        'h'    => $phone,
+        'h'    => $handle,
         'hash' => $hash,
         'ttl'  => ECP_PAT_OTP_TTL_SECONDS,
     ]);
@@ -339,9 +344,67 @@ function ecp_patient_otp_limits_enabled(PDO $db): bool
 // ---------------------------------------------------------------------
 
 /**
+ * What an OTP is for. Sign-in codes are stored against the phone; codes that
+ * change or delete an account are stored against purpose + account + phone.
+ */
+function ecp_patient_otp_handle(string $phone, string $intent = 'signin', int $ownerId = 0): string {
+    return in_array($intent, ['profile_change', 'account_delete'], true)
+        ? $intent . ':' . $ownerId . ':' . $phone
+        : $phone;
+}
+
+/**
+ * Check a code and use it up. The attempt is counted in one atomic UPDATE, so
+ * sending many guesses at the same moment can't beat the limit. A correct code
+ * also cancels every older code for the same handle.
+ *
+ * @return array{ok:bool, error?:string}
+ */
+function ecp_patient_otp_consume(PDO $db, string $handle, string $code): array {
+    $stmt = $db->prepare(
+        'SELECT id, code_hash, expires_at
+         FROM patient_otp_codes
+         WHERE handle = :h AND consumed_at IS NULL
+         ORDER BY id DESC LIMIT 1'
+    );
+    $stmt->execute(['h' => $handle]);
+    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+    if (!$row) {
+        return ['ok' => false, 'error' => 'no_code_issued'];
+    }
+    if (strtotime((string) $row['expires_at']) < time()) {
+        return ['ok' => false, 'error' => 'expired'];
+    }
+
+    $try = $db->prepare(
+        'UPDATE patient_otp_codes SET attempts = attempts + 1
+         WHERE id = :id AND consumed_at IS NULL AND attempts < ' . ECP_PAT_OTP_MAX_ATTEMPTS
+    );
+    $try->execute(['id' => $row['id']]);
+    if ($try->rowCount() !== 1) {
+        return ['ok' => false, 'error' => 'too_many_attempts'];
+    }
+    if (!hash_equals((string) $row['code_hash'], hash('sha256', $code))) {
+        return ['ok' => false, 'error' => 'invalid_code'];
+    }
+
+    $use = $db->prepare('UPDATE patient_otp_codes SET consumed_at = NOW() WHERE id = :id AND consumed_at IS NULL');
+    $use->execute(['id' => $row['id']]);
+    if ($use->rowCount() !== 1) {
+        return ['ok' => false, 'error' => 'no_code_issued'];   // the same code was used a moment ago
+    }
+    $db->prepare('UPDATE patient_otp_codes SET consumed_at = NOW() WHERE handle = :h AND consumed_at IS NULL AND id < :id')
+       ->execute(['h' => $handle, 'id' => $row['id']]);
+
+    return ['ok' => true];
+}
+
+/**
  * Verify a code, create/load the identity, start a session.
  *
- * On success returns ['ok' => true, 'identity' => array, 'is_new' => bool]
+ * On success returns ['ok' => true, 'identity' => array, 'is_new' => bool,
+ *                     'token' => string, 'restored' => bool]
+ * restored = signing in cancelled a pending account deletion.
  * On failure returns ['ok' => false, 'error' => 'invalid_code'|'expired'|...]
  *
  * $name is only used when creating a brand-new identity (first sign-in for
@@ -361,38 +424,10 @@ function ecp_patient_verify_otp(string $rawPhone, string $code, ?string $name = 
         return ['ok' => false, 'error' => 'db_unavailable'];
     }
 
-    // Find the newest unconsumed code for this handle.
-    $stmt = $db->prepare(
-        'SELECT id, code_hash, expires_at, attempts
-         FROM patient_otp_codes
-         WHERE handle = :h AND consumed_at IS NULL
-         ORDER BY id DESC LIMIT 1'
-    );
-    $stmt->execute(['h' => $phone]);
-    $row = $stmt->fetch(PDO::FETCH_ASSOC);
-
-    if (!$row) {
-        return ['ok' => false, 'error' => 'no_code_issued'];
+    $used = ecp_patient_otp_consume($db, $phone, $code);
+    if (!$used['ok']) {
+        return $used;
     }
-    if (strtotime((string) $row['expires_at']) < time()) {
-        return ['ok' => false, 'error' => 'expired'];
-    }
-    if ((int) $row['attempts'] >= ECP_PAT_OTP_MAX_ATTEMPTS) {
-        return ['ok' => false, 'error' => 'too_many_attempts'];
-    }
-
-    // Bump attempts FIRST so brute force is rate-limited even on success
-    // races (we always pay the write).
-    $db->prepare('UPDATE patient_otp_codes SET attempts = attempts + 1 WHERE id = :id')
-       ->execute(['id' => $row['id']]);
-
-    if (!hash_equals((string) $row['code_hash'], hash('sha256', $code))) {
-        return ['ok' => false, 'error' => 'invalid_code'];
-    }
-
-    // Mark consumed.
-    $db->prepare('UPDATE patient_otp_codes SET consumed_at = NOW() WHERE id = :id')
-       ->execute(['id' => $row['id']]);
 
     // Get-or-create identity.
     // (Family members live in family_member_identities, never here, so a member
@@ -401,9 +436,22 @@ function ecp_patient_verify_otp(string $rawPhone, string $code, ?string $name = 
     $find->execute(['p' => $phone]);
     $identity = $find->fetch(PDO::FETCH_ASSOC);
     $isNew = false;
+    $restored = false;
+
+    if ($identity && (int) $identity['is_active'] !== 1) {
+        // Closed account. The owner's own deletion request can still be cancelled by
+        // signing in during the waiting period; an account closed by admin can't.
+        require_once __DIR__ . '/patient_account.php';
+        if (!ecp_acc_cancel_deletion((int) $identity['id'])) {
+            return ['ok' => false, 'error' => 'account_disabled'];
+        }
+        $find->execute(['p' => $phone]);
+        $identity = $find->fetch(PDO::FETCH_ASSOC);
+        $restored = true;
+    }
 
     if (!$identity) {
-        $displayName = trim((string) $name);
+        $displayName = mb_substr(trim((string) $name), 0, 120);
         if ($displayName === '') $displayName = 'Patient';
         $ins = $db->prepare(
             'INSERT INTO patient_identities (phone, name, source, phone_verified_at)
@@ -439,9 +487,9 @@ function ecp_patient_verify_otp(string $rawPhone, string $code, ?string $name = 
     ecp_patient_backfill_clinic_charts((int) $identity['id'], $phone);
 
     // Start session.
-    ecp_patient_session_start((int) $identity['id']);
+    $token = ecp_patient_session_start((int) $identity['id']);
 
-    return ['ok' => true, 'identity' => $identity, 'is_new' => $isNew];
+    return ['ok' => true, 'identity' => $identity, 'is_new' => $isNew, 'token' => $token, 'restored' => $restored];
 }
 
 /**
@@ -453,19 +501,15 @@ function ecp_patient_backfill_clinic_charts(int $identityId, string $normalizedP
     $db = ecp_db();
     if (!$db) return;
 
-    // Phones are stored in DIFFERENT shapes across the system:
-    //   - patient_identities: E.164 from ecp_normalize_phone (e.g. +919374249829)
-    //   - patients (clinic chart): PatientService::normalizePhone keeps whatever
-    //     was typed (e.g. 9374249829, or 91 9374... or +91...).
-    // Exact matching therefore misses the same person. The only reliable key both
-    // sides share is the LAST 10 DIGITS, so we compare on that symmetrically.
-    $last10 = ecp_phone_last10($normalizedPhone);
-    if ($last10 === '') return;
+    // Clinics type phones in different shapes (9374249829, 0 9374…, +91 9374…), so
+    // compare digits against every form this number can take. Never match on "the
+    // last 10 digits" alone: +1 9374249829 is a different person from
+    // +91 9374249829, and would be shown the other person's clinic records.
+    $forms = ecp_phone_match_forms($normalizedPhone);
+    if ($forms === []) return;
+    $params = ['iid' => $identityId];
+    foreach ($forms as $n => $f) $params['f' . $n] = $f;
 
-    // RIGHT(digits_only(phone), 10) on the chart side == our identity's last 10.
-    // Use nested REPLACE() (works on MySQL 5.7/8 and MariaDB) to strip the common
-    // separators before taking the last 10 chars. Phones never contain letters,
-    // so stripping + - ( ) space yields a digits-only string.
     // COLLATE pins the bound literal so a mixed server/column collation default
     // never raises "#1267 Illegal mix of collations".
     try {
@@ -473,19 +517,30 @@ function ecp_patient_backfill_clinic_charts(int $identityId, string $normalizedP
             'UPDATE patients
              SET identity_id = :iid
              WHERE identity_id IS NULL
-               AND RIGHT(
-                     REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(phone, " ", ""), "-", ""), "+", ""), "(", ""), ")", ""),
-                     10
-                   ) COLLATE utf8mb4_unicode_ci
-                 = CAST(:l10 AS CHAR(10) CHARACTER SET utf8mb4) COLLATE utf8mb4_unicode_ci'
+               AND REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(phone, " ", ""), "-", ""), "+", ""), "(", ""), ")", "")
+                   COLLATE utf8mb4_unicode_ci IN (:f' . implode(', :f', array_keys($forms)) . ')'
         );
-        $stmt->execute([
-            'iid' => $identityId,
-            'l10' => $last10,
-        ]);
+        $stmt->execute($params);
     } catch (\Throwable $e) {
         error_log('[ecp_patient_backfill_clinic_charts] ' . $e->getMessage());
     }
+}
+
+/**
+ * Every digits-only form of the SAME number. Indian numbers also match without the
+ * country code (how clinics type them); other countries must match in full.
+ * Keep in step with App\Services\PatientIdentityAuthService::phoneForms().
+ *
+ * @return list<string>
+ */
+function ecp_phone_match_forms(string $normalizedPhone): array {
+    $digits = preg_replace('/\D/', '', $normalizedPhone) ?? '';
+    if (strlen($digits) < 10) return [];
+    if (strlen($digits) === 12 && str_starts_with($digits, '91')) {
+        $local = substr($digits, 2);
+        return [$digits, $local, '0' . $local, '00' . $digits];
+    }
+    return [$digits, '00' . $digits];
 }
 
 /**
@@ -509,8 +564,7 @@ function ecp_patient_session_start(int $identityId): string {
 
     $token = bin2hex(random_bytes(32));   // 64 chars, fits CHAR(64)
     $ua = substr($_SERVER['HTTP_USER_AGENT'] ?? '', 0, 255);
-    $ip = $_SERVER['HTTP_X_FORWARDED_FOR'] ?? $_SERVER['REMOTE_ADDR'] ?? null;
-    $ip = $ip ? substr(explode(',', (string) $ip)[0], 0, 45) : null;
+    $ip = ecp_client_ip() ?: null;
 
     $stmt = $db->prepare(
         'INSERT INTO patient_sessions (id, identity_id, user_agent, ip, expires_at)
@@ -679,6 +733,15 @@ function ecp_patient_current(): ?array {
        ->execute(['id' => $token]);
 
     return $cached = $row;
+}
+
+/** Sign this account out everywhere except the current device. Returns how many sessions ended. */
+function ecp_patient_end_other_sessions(int $identityId): int {
+    $db = ecp_db();
+    if (!$db || $identityId <= 0) return 0;
+    $stmt = $db->prepare('DELETE FROM patient_sessions WHERE identity_id = :iid AND id <> :cur');
+    $stmt->execute(['iid' => $identityId, 'cur' => (string) ($_COOKIE[ECP_PAT_COOKIE] ?? '')]);
+    return $stmt->rowCount();
 }
 
 function ecp_patient_logout(): void {

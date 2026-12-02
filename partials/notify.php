@@ -185,6 +185,8 @@ function ecp_lead_confirm(int $leadId): bool {
             SET type = 'book_confirmed', confirmed_at = NOW(), doctor_contacted_patient = 1
           WHERE id = :id"
     )->execute(['id' => $leadId]);
+    require_once __DIR__ . '/app_push.php';
+    ecp_push_request($db, $leadId, 'confirmed');
 
     // Notify the patient (WhatsApp-first; processor handles SMS fallback).
     if (!empty($lead['patient_phone'])) {

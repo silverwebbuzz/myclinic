@@ -8,7 +8,8 @@
 //
 //   GET  ?action=search   q,country,state,city,area,spec,min_rating,
 //                         sort,lat,lng,max_km,page,per_page
-//   GET  ?action=detail&id=123
+//   GET  ?action=detail&id=123          (booking_mode → see appointments.php)
+//   GET  ?action=locations&q=ban        area / city / state autocomplete
 //   GET  ?action=saved                         (Bearer)
 //   POST ?action=save     { doctor_id, note? } (Bearer)
 //   POST ?action=unsave   { doctor_id }        (Bearer)
@@ -17,7 +18,8 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/_bootstrap.php';
-require_once __DIR__ . '/../../../partials/find_doctor_search.php';
+require_once __DIR__ . '/_booking.php';
+require_once __DIR__ . '/../../../partials/location_search.php';
 
 $action = $_GET['action'] ?? 'search';
 
@@ -69,6 +71,15 @@ switch ($action) {
         break;
     }
 
+    // ----- location autocomplete (same as the website's search box) -----
+    case 'locations': {
+        ecp_m_require_method('GET');
+        $db = ecp_db();
+        if (!$db) ecp_m_err('db_unavailable', 503);
+        ecp_m_ok(['items' => ecp_location_suggest($db, (string) ($_GET['q'] ?? ''), (string) ($_GET['country'] ?? 'IN'))]);
+        break;
+    }
+
     // ----- saved doctors (wishlist) list --------------------------------
     case 'saved': {
         $me = ecp_m_require_patient();
@@ -108,16 +119,9 @@ switch ($action) {
 // ---------------------------------------------------------------------
 
 function ecp_m_doctor_detail(int $id): ?array {
-    $db = ecp_db();
-    if (!$db) ecp_m_err('db_unavailable', 503);
-
-    $stmt = $db->prepare(
-        'SELECT * FROM directory_doctors
-         WHERE id = :id AND is_active = 1 AND status = "OPERATIONAL" LIMIT 1'
-    );
-    $stmt->execute(['id' => $id]);
-    $r = $stmt->fetch(PDO::FETCH_ASSOC);
+    $r = ecp_mb_listing($id);
     if (!$r) return null;
+    $extra = ecp_m_doctor_profile($r);
 
     $avatar     = ecp_directory_avatar($r);
     $clinicName = (string) ($r['name'] ?? '');
@@ -143,18 +147,48 @@ function ecp_m_doctor_detail(int $id): ?array {
         'country'     => $country,
         'fee'         => isset($r['consultation_fee']) && $r['consultation_fee'] !== null ? (float) $r['consultation_fee'] : 0,
         'currency'    => $r['consultation_fee_currency'] ?? ($country === 'IN' ? '₹' : '$'),
-        'phone'       => $r['phone']     ?? null,
+        'phone'       => ($r['phone'] ?? '') ?: ($r['tenant_phone'] ?? null),
         'website'     => $r['website']   ?? null,
         'gmaps_url'   => $r['gmaps_url'] ?? null,
         'lat'         => isset($r['lat']) ? (float) $r['lat'] : null,
         'lng'         => isset($r['lng']) ? (float) $r['lng'] : null,
-        'address'     => $r['address']   ?? null,
+        'address'     => ($r['address'] ?? '') ?: ($r['tenant_address'] ?? null),
         'photo_url'   => $avatar['url'],
         'initials'    => $avatar['initials'],
         'avatar_gradient' => $avatar['gradient'],
-        // What the app should offer as the booking action. Both paths go
-        // through appointments.php?action=book (the lead flow) in v1.
-        'can_request_appointment' => true,
+        // "slots" | "request" → appointments.php?action=booking_options
+        'booking_mode' => ecp_mb_uses_slots($r) ? 'slots' : 'request',
+        'can_request_appointment' => !ecp_mb_uses_slots($r),
+    ] + $extra;
+}
+
+/** The extra sections on the website's profile page. @return array<string,mixed> */
+function ecp_m_doctor_profile(array $r): array {
+    $db = ecp_db();
+    $decode = static function ($json): ?array {
+        $v = is_string($json) && $json !== '' ? json_decode($json, true) : null;
+        return is_array($v) && $v ? $v : null;
+    };
+    // Same order as the website: the clinic's own hours first, then the directory's.
+    $hours = !empty($r['claimed_tenant_id']) ? ecp_profile_owner_working_hours($db, (int) $r['claimed_tenant_id']) : null;
+    $hours ??= $decode($r['tenant_hours'] ?? null) ?? $decode($r['opening_hours'] ?? null);
+
+    $services = ecp_directory_services_from_row($r);
+    $photos = [];
+    foreach (array_slice(ecp_directory_photo_refs($r), 0, 8) as $ref) {
+        $url = ecp_doctor_photo_url($ref, 800);
+        if ($url !== null) $photos[] = $url;
+    }
+
+    return [
+        'bio'             => trim((string) ($r['bio'] ?? '')) ?: null,
+        'languages'       => array_values(array_map('strval', $decode($r['languages'] ?? null) ?? ['English'])),
+        'services'        => $services ?: ecp_directory_treatments_for_specialty($r['specialty'] ?? null)['items'],
+        // false = common treatments for this specialty, not confirmed by the doctor.
+        'services_listed_by_clinic' => $services !== [],
+        'opening_hours'   => ecp_profile_hours_table_rows($hours),   // [{day, morning, evening}]
+        'photos'          => $photos,
+        'web_url'         => ecp_site_url(ecp_directory_profile_url($r)),
     ];
 }
 

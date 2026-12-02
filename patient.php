@@ -635,10 +635,10 @@ require __DIR__ . '/partials/header.php';
             <template x-if="!bookings.loading && bookings.pending.length > 0">
               <div style="margin-top: 18px;">
                 <div class="pt-section-head">
-                  <h3>Pending requests</h3>
+                  <h3>Booking requests</h3>
                 </div>
                 <p class="pt-section-note">
-                  We've notified these clinics. They'll call you to confirm.
+                  For requests that aren't confirmed yet, the clinic will call you.
                 </p>
                 <div class="pt-list">
                   <template x-for="b in bookings.pending" :key="'lead-' + b.id">
@@ -664,7 +664,7 @@ require __DIR__ . '/partials/header.php';
                         <template x-if="b.clinic_phone">
                           <a :href="'tel:' + b.clinic_phone" class="btn-mini">📞 Call</a>
                         </template>
-                        <span class="pt-status pt-status-pending" x-text="prettyLeadStatus(b.status)"></span>
+                        <span class="pt-status" :class="b.status === 'confirmed' ? 'pt-status-confirmed' : 'pt-status-pending'" x-text="prettyLeadStatus(b.status)"></span>
                       </div>
                     </div>
                   </template>
@@ -4309,6 +4309,8 @@ require __DIR__ . '/partials/header.php';
             return retryAfter ? `Please wait ${retryAfter}s before requesting another code.` : 'Please wait a moment before requesting another code.';
           case 'otp_locked':
             return retryAfter ? `Too many OTP requests. Try again in ${Math.ceil(retryAfter / 60)} minute(s).` : 'Too many OTP requests. Please try again later.';
+          case 'account_disabled':
+            return 'This account is closed. Please email hello@eclinicpro.com for help.';
           case 'invalid_code':
             return 'That code is incorrect. Try again.';
           case 'expired':
@@ -4344,7 +4346,7 @@ require __DIR__ . '/partials/header.php';
       labFrameReady: false,
       // Partner booking portal. One constant so the pageId (which identifies
       // our account to the lab) lives in exactly one place.
-      labBookUrl: 'https://booking.thyrocare.com/landing-page?pageId=52bfad4a63ca45569c449d2571789471178618152e8b59bbd8476b98df109713',
+      labBookUrl: <?= json_encode(ECP_LAB_BOOKING_URL, JSON_UNESCAPED_SLASHES) ?>,
       wishlist: [],
       loading: false,
       // Hero avatar photo state — seeded from the server, updated live on upload.
@@ -5301,6 +5303,7 @@ require __DIR__ . '/partials/header.php';
           awaiting_clinic: 'Awaiting clinic',
           clinic_viewed: 'Clinic saw your request',
           delivery_failed: 'Could not reach clinic',
+          confirmed: 'Confirmed',
         })[s] || 'Pending';
       },
 

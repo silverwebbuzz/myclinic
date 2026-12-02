@@ -37,7 +37,7 @@ require_once __DIR__ . '/../partials/directory_leads.php';
 set_exception_handler(function (Throwable $e) {
     error_log('[api/lead] ' . $e->getMessage() . "\n" . $e->getTraceAsString());
     http_response_code(500);
-    echo json_encode(['ok' => false, 'error' => 'server_error', 'hint' => $e->getMessage()]);
+    echo json_encode(['ok' => false, 'error' => 'server_error']);
     exit;
 });
 
@@ -69,6 +69,7 @@ if ($action === 'track') {
     if (!in_array($type, ['view', 'call'], true)) {
         out(400, ['ok' => false, 'error' => 'invalid_type']);
     }
+    if (!ecp_rate_limit('lead_track', 120, 600)) out(200, ['ok' => true]);   // quietly ignore floods
     $me  = ecp_patient_current();   // may be null — that's fine for 'view'
     $res = ecp_lead_create($doctorId, $me, $type, []);
     out(200, $res);
@@ -89,36 +90,11 @@ if ($action === 'submit') {
     if ($preferredDate === '') out(400, ['ok' => false, 'error' => 'date_required']);
     if ($preferredTime === '') out(400, ['ok' => false, 'error' => 'time_required']);
 
-    // Enforce booking window. Unclaimed (non-joined) doctors: no today, no weekends.
-    $now    = strtotime(date('Y-m-d'));
-    $picked = strtotime($preferredDate);
-    if ($picked === false || $picked < $now) {
-        out(400, ['ok' => false, 'error' => 'date_in_past']);
-    }
+    // Booking window: one rule for the website and the app (partials/directory_leads.php).
+    $dateError = ecp_lead_date_error($doctorId, $preferredDate);
+    if ($dateError !== null) out(400, ['ok' => false, 'error' => $dateError]);
 
     $db = ecp_db();
-    $isClaimed = false;
-    if ($db) {
-        $claimStmt = $db->prepare('SELECT is_claimed FROM directory_doctors WHERE id = :id LIMIT 1');
-        $claimStmt->execute(['id' => $doctorId]);
-        $isClaimed = (bool) $claimStmt->fetchColumn();
-    }
-
-    if (!$isClaimed) {
-        if ($picked === $now) {
-            out(400, ['ok' => false, 'error' => 'today_not_allowed']);
-        }
-        $dow = (int) date('w', $picked); // 0 = Sun, 6 = Sat
-        if ($dow === 0 || $dow === 6) {
-            out(400, ['ok' => false, 'error' => 'weekend_not_allowed']);
-        }
-        // Up to ~2 weeks ahead so patients still get several weekday options.
-        if ($picked > $now + (14 * 86400)) {
-            out(400, ['ok' => false, 'error' => 'date_out_of_window']);
-        }
-    } elseif ($picked > $now + (7 * 86400)) {
-        out(400, ['ok' => false, 'error' => 'date_out_of_window']);
-    }
 
     // Spam guard — same identity can't submit > 5 book_submitted in last hour.
     if ($db) {

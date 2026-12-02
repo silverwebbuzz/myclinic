@@ -156,6 +156,7 @@ final class AppointmentService
             ], 'appointments', $id);
 
             TelemedicineService::applyToAppointment($clinicId, $appointment);
+            AppPush::appointment((int) $id, 'booked');
         }
 
         return $appointment ?? [];
@@ -234,6 +235,14 @@ final class AppointmentService
             if (($existing['source'] ?? '') === 'corporate') {
                 \App\Services\Corporate\BookingService::safeSyncFromAppointment($id);   // new time / doctor / status reaches the company
             }
+
+            // Patient app: only a real change (the edit form can send the same time in another format).
+            if (($update['status'] ?? '') === 'cancelled' && $existing['status'] !== 'cancelled') {
+                AppPush::appointment($id, 'cancelled');
+            } elseif (isset($update['scheduled_at'])
+                && strtotime((string) $update['scheduled_at']) !== strtotime((string) $existing['scheduled_at'])) {
+                AppPush::appointment($id, 'moved');
+            }
         }
 
         return self::findDetailed($clinicId, $id) ?? [];
@@ -261,6 +270,7 @@ final class AppointmentService
         }
 
         EventBus::fire('appointment.cancelled', ['appointment_id' => $id], 'appointments', $id);
+        AppPush::appointment($id, 'cancelled');
         if (($existing['source'] ?? '') === 'corporate') {
             \App\Services\Corporate\BookingService::safeSyncFromAppointment($id);   // Workforce Health booking follows
         }
@@ -328,6 +338,10 @@ final class AppointmentService
             } catch (\Throwable $e) {
                 error_log('[appt.complete->visit] ' . $e->getMessage());
             }
+        }
+
+        if ($status === 'cancelled' && $existing['status'] !== 'cancelled') {
+            AppPush::appointment($id, 'cancelled');
         }
 
         DashboardService::invalidateStats($clinicId);

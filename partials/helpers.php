@@ -5,6 +5,9 @@
 
 declare(strict_types=1);
 
+/** Thyrocare's booking page: the website's "Book lab test" tab and the app both use it. */
+const ECP_LAB_BOOKING_URL = 'https://booking.thyrocare.com/landing-page?pageId=52bfad4a63ca45569c449d2571789471178618152e8b59bbd8476b98df109713';
+
 require_once __DIR__ . '/db.php';
 
 /**

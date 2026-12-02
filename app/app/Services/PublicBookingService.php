@@ -420,29 +420,28 @@ final class PublicBookingService
     {
         if ($normalizedPhone === '') return null;
 
-        // patient_identities stores E.164 (+91…) while booking normalizes to a
-        // looser form, so an exact match misses the same person. Match on the
-        // last 10 digits — the only key both layers reliably share.
-        $digits = preg_replace('/\D/', '', $normalizedPhone) ?? '';
-        if (strlen($digits) < 10) {
+        // patient_identities stores E.164 (+91…) while booking normalizes to a looser
+        // form, so compare every form of the SAME number (never just the last 10 digits:
+        // a foreign number can share them).
+        $forms = PatientIdentityAuthService::phoneForms(self::toE164($normalizedPhone));
+        if ($forms === []) {
             return null;
         }
-        $last10 = substr($digits, -10);
+        $params = [];
+        foreach ($forms as $n => $f) {
+            $params['f' . $n] = $f;
+        }
 
         $pdo = \App\Core\Database::connection();
-        // COLLATE pins the bound literal's collation to the column's so a mixed
-        // server/column default never raises "#1267 Illegal mix of collations".
+        // COLLATE avoids "#1267 Illegal mix of collations" on mixed server defaults.
         $stmt = $pdo->prepare(
             'SELECT id FROM patient_identities
-             WHERE RIGHT(
-                 REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(phone, " ", ""), "-", ""), "+", ""), "(", ""), ")", ""),
-                 10
-             ) COLLATE utf8mb4_unicode_ci
-             = CAST(:l10 AS CHAR(10) CHARACTER SET utf8mb4) COLLATE utf8mb4_unicode_ci
+             WHERE REPLACE(REPLACE(REPLACE(REPLACE(REPLACE(phone, " ", ""), "-", ""), "+", ""), "(", ""), ")", "")
+                   COLLATE utf8mb4_unicode_ci IN (:f' . implode(', :f', array_keys($forms)) . ')
              ORDER BY id ASC
              LIMIT 1'
         );
-        $stmt->execute(['l10' => $last10]);
+        $stmt->execute($params);
         $row = $stmt->fetch();
         return $row ? (int) $row['id'] : null;
     }

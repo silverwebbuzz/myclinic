@@ -12,7 +12,7 @@ require_once __DIR__ . '/partials/helpers.php';
 $pageTitle  = 'Privacy Policy — eClinicPro';
 $metaDesc   = 'How eClinicPro (a brand of Silver Webbuzz Pvt Ltd) collects, uses, stores and protects personal and health data — DPDP, GDPR and HIPAA aligned.';
 $activePage = 'legal';
-$lastUpdated = 'October 29, 2026';
+$lastUpdated = 'November 30, 2026';
 
 require __DIR__ . '/partials/header.php';
 ?>
@@ -89,7 +89,7 @@ require __DIR__ . '/partials/header.php';
         <p>We share personal data only as needed and with appropriate safeguards:</p>
         <ul>
             <li><strong>With the clinic:</strong> patient data is accessible to the authorised staff of the clinic that created it, based on their role-based permissions.</li>
-            <li><strong>With sub-processors:</strong> vetted vendors who help us run the Services (hosting, messaging via Meta WhatsApp / MSG91, email, and payments via Razorpay), under contract and only on a need-to-know basis.</li>
+            <li><strong>With sub-processors:</strong> vetted vendors who help us run the Services (hosting, messaging via Meta WhatsApp / MSG91, app notifications via Google Firebase and, on iPhones, Apple, email, and payments via Razorpay), under contract and only on a need-to-know basis.</li>
             <li><strong>For legal reasons:</strong> where required by law, court order, or a valid request from a competent authority, or to protect rights, safety and the integrity of the Services.</li>
             <li><strong>Business transfers:</strong> in connection with a merger, acquisition or reorganisation, subject to this policy.</li>
         </ul>
@@ -120,7 +120,7 @@ require __DIR__ . '/partials/header.php';
         </p>
         <ul>
             <li>access, correct, or update your personal data;</li>
-            <li>request deletion / erasure of your personal data;</li>
+            <li>request deletion / erasure of your personal data (patients: see <a href="/delete-account">how to delete your account</a>);</li>
             <li>withdraw consent (this won't affect prior lawful processing);</li>
             <li>request a portable copy of your data;</li>
             <li>nominate, where DPDP allows, another person to exercise your rights; and</li>
