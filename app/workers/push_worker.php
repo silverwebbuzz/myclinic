@@ -71,7 +71,8 @@ $signIn = static function () use ($post, $fail): array {
     if ($real === false || !is_readable($real)) {
         $fail('the Firebase key file was not found or cannot be read');
     }
-    if (str_starts_with($real, realpath(dirname(__DIR__, 2)) . DIRECTORY_SEPARATOR)) {
+    if (str_starts_with($real, realpath(dirname(__DIR__, 2)) . DIRECTORY_SEPARATOR)
+        || preg_match('#/(public_html|www|htdocs)/#', $real) === 1) {
         $fail('the Firebase key file is inside the website folder. Move it outside public_html, then create a new key in Firebase and delete the old one');
     }
     $key = json_decode((string) file_get_contents($real), true);
