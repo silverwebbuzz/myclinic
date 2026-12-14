@@ -14,41 +14,49 @@ $hideFinalCta = $hideFinalCta ?? false;
 $clinicCount = ecp_active_clinic_count();
 ?>
 
-<?php if (!$hideFinalCta): ?>
-    <section class="cta-block" id="cta">
-        <div class="wrap reveal">
-            <h2>Ready to run your clinic beautifully?</h2>
-            <p class="lede">
-                Join <?= ecp_num($clinicCount) ?> clinics across India. Start free in 2 minutes.<br>
-                No credit card. No phone-tag with sales. Just a clean clinic.
-            </p>
-            <div class="hero-ctas">
-                <a href="<?= e(ecp_portal_url('/register')) ?>" class="btn btn-primary btn-lg">
-                    <?= ecp_trial_offer_active() ? 'Start free — till 15 Jan 2027' : 'Start 30-day free trial' ?>
-                </a>
-                <a href="/book-a-demo" class="btn btn-ghost-dark btn-lg">
-                    Schedule a 15-min demo →
-                </a>
+<?php if (!$hideFinalCta):
+    $rcIc = static fn (string $p): string => '<svg viewBox="0 0 24 24" aria-hidden="true">' . $p . '</svg>';
+    $rcArrow = $rcIc('<path d="M5 12h14M13 6l6 6-6 6"/>');
+?>
+    <link rel="stylesheet" href="/assets/css/cta-banner.css?v=<?= @filemtime(__DIR__ . '/../assets/css/cta-banner.css') ?: time() ?>">
+    <section class="rc-section" id="cta">
+        <div class="wrap">
+            <div class="rc-banner reveal">
+                <img class="rc-photo" src="/assets/img/home/cta-doctor.webp" alt="" width="480" height="504" loading="lazy">
+                <div class="rc-copy">
+                    <h2>Ready to run your <span>clinic beautifully?</span></h2>
+                    <p>Join <?= ecp_num($clinicCount) ?> clinics across India. Start free in 2 minutes.<br>
+                        No credit card. No phone-tag with sales. Just a clean clinic.</p>
+                    <div class="rc-ctas">
+                        <a href="<?= e(ecp_portal_url('/register')) ?>" class="rc-btn rc-btn-primary">
+                            <?= ecp_trial_offer_active() ? 'Start free — till ' . e(date('j M Y', strtotime(ECP_TRIAL_OFFER_UNTIL))) : 'Start 30-day free trial' ?> <?= $rcArrow ?>
+                        </a>
+                        <a href="/book-a-demo" class="rc-btn rc-btn-ghost">
+                            <?= $rcIc('<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>') ?> Schedule a 15-min demo <?= $rcArrow ?>
+                        </a>
+                    </div>
+                </div>
+                <ul class="rc-badges">
+                    <li><span><?= $rcIc('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>') ?></span>Secure<br>&amp; Reliable</li>
+                    <li><span><?= $rcIc('<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>') ?></span>Set Up in<br>Minutes</li>
+                    <li><span><?= $rcIc('<path d="M12 20s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10c0 5.6-7.5 10-7.5 10z"/>') ?></span>Dedicated<br>Support</li>
+                </ul>
             </div>
         </div>
     </section>
 <?php endif; ?>
 
-<!-- Mega-city links — major SEO juice for /find-a-doctor/{city} pages.
-     Wrapped in try/catch so a DB hiccup never blows up the entire page. -->
 <?php
-$footerCities = [];
-try {
-    if (function_exists('ecp_footer_top_cities')) {
-        $footerCities = ecp_footer_top_cities(30) ?: [];
-    }
-} catch (\Throwable $e) {
-    error_log('[footer-cities] ' . $e->getMessage());
-    $footerCities = [];
-}
-?>
-<!-- Our Presence — city directory strip (images can be added later) -->
-<?php
+// Footer styles (presence chips + footer) and the city bar's styles load here so every page gets them.
+$ftCss = static fn (string $f): string => '<link rel="stylesheet" href="/assets/css/' . $f . '?v=' . (@filemtime(__DIR__ . '/../assets/css/' . $f) ?: time()) . '">';
+echo $ftCss('city-bar.css'), "\n", $ftCss('footer.css'), "\n";
+$ftIc = static fn (string $p): string => '<svg viewBox="0 0 24 24" aria-hidden="true">' . $p . '</svg>';
+$ftShield = $ftIc('<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>');
+
+// A page that renders its own cities banner (find-a-doctor.php) sets $hideFooterCities = true
+// to skip the presence directory and the city bar below.
+if (empty($hideFooterCities)):
+// Our presence — city directory. Cities with a live listing page are links; the rest are plain chips.
 $presenceCities = [
     'Agra', 'Ahmedabad', 'Aligarh', 'Bareilly', 'Bengaluru', 'Bhopal', 'Bhubaneswar', 'Bilaspur',
     'Chennai', 'Chhattisgarh', 'Coimbatore', 'Dadar', 'Delhi', 'Dhanbad', 'Ernakulam', 'Faridabad',
@@ -59,154 +67,121 @@ $presenceCities = [
     'Ratnagiri', 'South Delhi', 'Surat', 'Tirupati', 'Udaipur', 'Varanasi', 'Venkateswara nagar',
     'Vijayawada', 'Visakhapatnam', 'West Bengal', 'West Delhi',
 ];
-$presenceTitle = $presenceTitle ?? 'Available in 50+ Cities';
-$presenceSub = $presenceSub ?? 'Find doctors & clinics across these cities';
+try {
+    $presenceLinks = ecp_presence_city_links($presenceCities);
+} catch (\Throwable $e) {
+    error_log('[footer-presence] ' . $e->getMessage());
+    $presenceLinks = [];
+}
 ?>
-<section class="foot-presence" aria-labelledby="foot-presence-title">
+<section class="fp-section" aria-labelledby="fp-title">
     <div class="wrap">
-        <h2 id="foot-presence-title" class="foot-presence-title"><?= e($presenceTitle) ?></h2>
-        <p class="foot-presence-sub"><?= e($presenceSub) ?></p>
-        <div class="foot-presence-rule" aria-hidden="true"></div>
-        <div class="foot-presence-list">
-            <?php
-            try {
-                $presenceLinks = ecp_presence_city_links($presenceCities);
-            } catch (\Throwable $e) {
-                error_log('[footer-presence] ' . $e->getMessage());
-                $presenceLinks = [];
-            }
-            ?>
-            <?php foreach ($presenceCities as $i => $cityName): ?>
-                <?php $href = $presenceLinks[$cityName] ?? null; ?>
-                <?php if ($i > 0): ?><span class="foot-presence-sep" aria-hidden="true">|</span><?php endif; ?>
-                <?php if ($href !== null): ?>
-                    <a class="foot-presence-link" href="<?= e($href) ?>"><?= e($cityName) ?></a>
-                <?php else: ?>
-                    <span class="foot-presence-link"><?= e($cityName) ?></span>
-                <?php endif; ?>
-            <?php endforeach; ?>
+        <div class="fp-head">
+            <span class="fp-pill"><?= $ftIc('<path d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.5 15.2 12 22 12 22s7.5-6.8 7.5-12.5A7.5 7.5 0 0 0 12 2z"/><circle cx="12" cy="9.5" r="2.6"/>') ?> Our presence</span>
+            <h2 class="fp-title" id="fp-title">Available in <span>50+ Cities</span></h2>
+            <p class="fp-sub">Find doctors &amp; clinics across these cities</p>
         </div>
-        <!-- Optional image grid (hidden until assets are added):
-             <div class="foot-presence-gallery" hidden>...</div>
-        -->
+        <ul class="fp-chips">
+            <?php foreach ($presenceCities as $cityName): $href = $presenceLinks[$cityName] ?? null; ?>
+                <li><?php if ($href !== null): ?><a class="fp-chip" href="<?= e($href) ?>"><?= e($cityName) ?></a><?php else: ?><span class="fp-chip"><?= e($cityName) ?></span><?php endif; ?></li>
+            <?php endforeach; ?>
+        </ul>
     </div>
 </section>
 
-<?php if (!empty($footerCities)): ?>
-    <section class="foot-cities">
-        <div class="wrap">
-            <h4>Doctors near you</h4>
+<?php require __DIR__ . '/city-bar.php'; ?>
+<?php endif; // $hideFooterCities ?>
+
+<?php $ftSocial = $ecpTopSocial ?? []; // same URLs as the header top bar (an icon with no URL is hidden) ?>
+<footer class="ft">
+    <div class="wrap ft-grid">
+        <div class="ft-brand">
+            <a href="/" class="ft-logo" aria-label="eClinicPro home">
+                <img src="/assets/img/logos/logo.svg" alt="eClinicPro" width="200" height="67">
+            </a>
+            <p>A complete clinic management software to run your clinic digitally, efficiently and effortlessly.</p>
+            <ul class="ft-badges">
+                <li><?= $ftShield ?> Secure &amp; Compliant</li>
+                <li><?= $ftIc('<path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 8.5a4.8 4.8 0 0 1-.5 9.5z"/>') ?> 99.9% Uptime</li>
+            </ul>
+            <?php if ($ftSocial): ?>
+                <div class="ft-social">
+                    <?php foreach ($ftSocial as $name => [$url, $icon]): ?>
+                        <a href="<?= e($url) ?>" target="_blank" rel="noopener" aria-label="eClinicPro on <?= e($name) ?>" title="<?= e($name) ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><?= $icon ?></svg></a>
+                    <?php endforeach; ?>
+                </div>
+            <?php endif; ?>
+        </div>
+        <?php // Keep link text + URLs stable (SEO). Only link to pages that exist. ?>
+        <div class="ft-col">
+            <h5>For patients</h5>
             <ul>
-                <?php foreach ($footerCities as $c): ?>
-                    <?php
-                    $cityName = (string) ($c['city'] ?? '');
-                    if ($cityName === '') continue;
-                    $slug = function_exists('ecp_slug_for_city') ? ecp_slug_for_city($cityName) : '';
-                    if ($slug === '') continue;
-                    ?>
-                    <li><a href="/find-a-doctor/<?= e($slug) ?>"><?= e($cityName) ?></a></li>
-                <?php endforeach; ?>
-                <li><a href="/find-a-doctor" class="foot-cities-more">All cities →</a></li>
+                <li><a href="/for-patients">Why eClinicPro</a></li>
+                <li><a href="/patient">Sign in / Register</a></li>
+                <li><a href="/find-a-doctor">Find a doctor</a></li>
+                <li><a href="/for-patients#family">Family profiles</a></li>
+                <li><a href="/for-patients#rx">E-prescriptions</a></li>
+                <li><a href="/wellness">Health tips &amp; recipes</a></li>
+                <li><a href="/cervical-cancer">Cervical cancer awareness</a></li>
             </ul>
         </div>
-    </section>
-<?php endif; ?>
-
-<footer class="foot">
-    <div class="wrap">
-        <?php // Grouped by who the link is for. .foot-grid is laid out for SIX .foot-col
-              // blocks (the brand has its own row): change the column count in
-              // styles.css if you add or remove a group. Keep link text + URLs stable. ?>
-        <div class="foot-grid">
-            <div class="foot-brand">
-                <a href="/" class="logo" aria-label="eClinicPro home">
-                    <img src="/assets/img/logos/logo-2.svg" alt="eClinicPro" class="logo-img" width="160" height="160" />
-                </a>
-                <p>Book a verified doctor, or run your whole clinic — one simple system. Made in India, for Indian clinics. 🌿</p>
-            </div>
-            <div class="foot-col">
-                <h5>For patients</h5>
-                <ul>
-                    <li><a href="/find-a-doctor">Find a doctor</a></li>
-                    <li><a href="/patient">Sign in / Register</a></li>
-                    <li><a href="/for-patients">Why eClinicPro</a></li>
-                    <li><a href="/for-patients#family">Family profiles</a></li>
-                    <li><a href="/for-patients#rx">E-prescriptions</a></li>
-                    <?php // Lab Tests link hidden — /lab is the legacy storefront blueprint.
-                          // Kept, not deleted: restore this line if /lab goes live again. ?>
-                    <?php /* <li><a href="/lab">Lab Tests</a></li> */ ?>
-                    <li><a href="/health-insurance">Health Insurance</a></li>
-                    <li><a href="/cervical-cancer">Cervical Cancer Awareness</a></li>
-                </ul>
-            </div>
-            <div class="foot-col">
-                <h5>Wellness</h5>
-                <ul>
-                    <li><a href="/wellness">Wellness Hub</a></li>
-                    <li><a href="/wellness/camps">Free health camps</a></li>
-                    <li><a href="/wellness/events">Health events</a></li>
-                    <li><a href="/wellness/recipes">Healthy recipes</a></li>
-                    <li><a href="/wellness/exercises">Exercises</a></li>
-                    <li><a href="/wellness/tips">Quick tips</a></li>
-                    <li><a href="/wellness/videos">Videos</a></li>
-                </ul>
-            </div>
-            <div class="foot-col">
-                <h5>For business</h5>
-                <ul>
-                    <li><a href="/clinic-management-software">For doctors</a></li>
-                    <li><a href="/corporate">For companies</a></li>
-                    <li><a href="/product-tour">Product tour</a></li>
-                    <li><a href="/pricing">Pricing</a></li>
-                    <li><a href="/book-a-demo">Book a demo</a></li>
-                    <li><a href="/customer-stories">Customer stories</a></li>
-                </ul>
-            </div>
-            <div class="foot-col">
-                <h5>Specialties</h5>
-                <ul>
-                    <li><a href="/gps">General practice</a></li>
-                    <li><a href="/dentists">Dentistry</a></li>
-                    <li><a href="/homeopathy-clinic-management-software">Homeopathy</a></li>
-                    <li><a href="/dermatologists">Dermatology</a></li>
-                    <li><a href="/pediatricians">Pediatrics</a></li>
-                    <li><a href="/physiotherapists">Physiotherapy</a></li>
-                </ul>
-            </div>
-            <div class="foot-col">
-                <h5>Work with us</h5>
-                <ul>
-                    <li><a href="/become-a-partner">Become a partner</a></li>
-                    <li><a href="/sell-on-eclinicpro">Sell on eClinicPro</a></li>
-                    <li><a href="<?= e(ecp_portal_url('/creator/login')) ?>">Become a Health Creator</a></li>
-                </ul>
-            </div>
-            <div class="foot-col">
-                <h5>Company</h5>
-                <ul>
-                    <li><a href="/about">About</a></li>
-                    <?php // Careers and Press kit hidden (2026-11-30): no pages yet, the links went
-                          // nowhere. Add them back here once /careers and /press-kit exist. ?>
-                    <li><a href="/contact">Contact</a></li>
-                    <li><a href="/security">Security</a></li>
-                    <li><a href="/security#compliance">HIPAA / GDPR</a></li>
-                    <li><a href="/affiliate-disclosure">Affiliate Disclosure</a></li>
-                </ul>
-            </div>
+        <div class="ft-col">
+            <h5>Product</h5>
+            <ul>
+                <li><a href="/clinic-management-software">For doctors</a></li>
+                <li><a href="/corporate">For companies</a></li>
+                <li><a href="/health-insurance">Health insurance</a></li>
+                <li><a href="/product-tour">Product tour</a></li>
+                <li><a href="/pricing">Pricing</a></li>
+                <li><a href="/wellness/camps">Free health camps</a></li>
+            </ul>
         </div>
-        <div class="foot-bottom">
-            <div>© <?= date('Y') ?> eClinicPro — a brand of <a href="https://www.silverwebbuzz.com/" target="_blank" rel="noopener">Silver Webbuzz Pvt Ltd</a> · Made with care for clinics across India 🌿</div>
-            <div class="links">
+        <div class="ft-col">
+            <h5>Specialties</h5>
+            <ul>
+                <li><a href="/gps">General practice</a></li>
+                <li><a href="/dentists">Dentistry</a></li>
+                <li><a href="/homeopathy-clinic-management-software">Homeopathy</a></li>
+                <li><a href="/dermatologists">Dermatology</a></li>
+                <li><a href="/pediatricians">Pediatrics</a></li>
+                <li><a href="/physiotherapists">Physiotherapy</a></li>
+            </ul>
+        </div>
+        <div class="ft-col">
+            <h5>Company</h5>
+            <ul>
+                <li><a href="/about">About us</a></li>
+                <li><a href="/contact">Contact us</a></li>
+                <li><a href="/become-a-partner">Become a partner</a></li>
+                <li><a href="/sell-on-eclinicpro">Sell on eClinicPro</a></li>
+                <li><a href="<?= e(ecp_portal_url('/creator/login')) ?>">Become a Health Creator</a></li>
+                <li><a href="/affiliate-disclosure">Affiliate disclosure</a></li>
+            </ul>
+        </div>
+        <div class="ft-col ft-col-trust">
+            <h5>Trust &amp; support</h5>
+            <ul>
+                <li><a href="/security"><?= $ftShield ?>Security</a></li>
+                <li><a href="/customer-stories"><?= $ftShield ?>Customer stories</a></li>
+                <li><a href="/security#compliance"><?= $ftShield ?>HIPAA / GDPR</a></li>
+                <li><a href="/book-a-demo"><?= $ftIc('<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 14l2 2 4-4"/>') ?>Book a demo</a></li>
+            </ul>
+        </div>
+    </div>
+    <div class="ft-bottom">
+        <div class="wrap ft-bottom-in">
+            <p>© <?= date('Y') ?> eClinicPro — a brand of <a href="https://www.silverwebbuzz.com/" target="_blank" rel="noopener">Silver Webbuzz Pvt Ltd</a>. Made with care for clinics across India.</p>
+            <nav class="ft-legal" aria-label="Legal">
                 <a href="/privacy-policy">Privacy</a>
                 <a href="/terms">Terms</a>
                 <a href="/refund-policy">Refunds</a>
-                <a href="/affiliate-disclosure">Affiliate Disclosure</a>
                 <a href="/privacy-policy#grievance">Grievance</a>
                 <a href="/security">Security</a>
-            </div>
+            </nav>
         </div>
     </div>
 </footer>
+
 
 <?php if (($activePage ?? '') === 'find'): ?>
     <?php $fdSearchBust = @filemtime(__DIR__ . '/../assets/js/find-doctor-search.js') ?: time(); ?>

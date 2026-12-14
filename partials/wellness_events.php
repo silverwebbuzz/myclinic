@@ -14,6 +14,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/helpers.php';
 require_once __DIR__ . '/request_guard.php';
+require_once __DIR__ . '/wellness_ui.php';
 
 const ECP_WE_PER_PAGE = 24;
 const ECP_WE_KINDS = [
@@ -486,18 +487,28 @@ function ecp_we_card(array $r, array $categories = []): void
     if (!$categories) {
         $categories = ecp_we_categories((string) $r['kind']);
     }
+    $end = !empty($r['end_at']) ? strtotime((string) $r['end_at']) : false;
+    $time = date('g:i A', $s) . ($end && date('Y-m-d', $end) === date('Y-m-d', $s) ? ' – ' . date('g:i A', $end) : '');
+    $place = $r['mode'] === 'online' ? 'Online' : trim(($r['venue_name'] ? $r['venue_name'] . ', ' : '') . (string) $r['city_name']);
+    // No poster: a stock photo for free camps, the plain band for other events.
+    $stock = empty($r['poster_path']) && ($r['kind'] ?? '') === 'free_camp'
+        ? ecp_wh_stock_img('camp', (int) $r['id'], (string) $r['title']) : null;
     ?>
     <a class="we-card" href="<?= e(ecp_we_url($r)) ?>">
-      <div class="we-card-top <?= empty($r['poster_path']) ? 'no-poster' : '' ?>">
-        <span class="we-date"><b><?= e(date('d', $s)) ?></b><?= e(date('M', $s)) ?><small><?= e(date('D', $s)) ?></small></span>
-        <?php if (!empty($r['poster_path'])): ?><img src="<?= e(ecp_we_poster_url((int) $r['id'])) ?>" alt="" loading="lazy"><?php endif; ?>
+      <div class="we-card-top <?= empty($r['poster_path']) && !$stock ? 'no-poster' : '' ?>">
+        <span class="we-date"><b><?= e(date('d', $s)) ?></b><?= e(date('M', $s)) ?></span>
+        <?php if (!empty($r['poster_path'])): ?><img src="<?= e(ecp_we_poster_url((int) $r['id'])) ?>" alt="" loading="lazy">
+        <?php elseif ($stock): ?><img src="<?= e($stock) ?>" alt="" loading="lazy"><?php endif; ?>
         <span class="we-fee <?= (float) $r['fee_amount'] > 0 ? 'is-paid' : '' ?>"><?= e(ecp_we_fee_label($r)) ?></span>
       </div>
       <div class="we-card-body">
         <span class="we-card-cat"><?= e($categories[$r['category_slug']] ?? '') ?></span>
         <h3><?= e($r['title']) ?></h3>
-        <p class="we-card-meta">🕘 <?= e(date('h:i A', $s)) ?> · 📍 <?= e($r['mode'] === 'online' ? 'Online' : trim(($r['venue_name'] ? $r['venue_name'] . ', ' : '') . (string) $r['city_name'])) ?></p>
-        <p class="we-card-org">By <?= e(ecp_we_organiser($r)) ?><?= $badge ? ' <span class="we-verified">✓</span>' : '' ?></p>
+        <ul class="we-card-facts">
+          <li><?= ecp_wh_icon('pin', 15) ?><span><?= e($place) ?></span></li>
+          <li><?= ecp_wh_icon('clock', 15) ?><span><?= e($time) ?></span></li>
+          <li><?= ecp_wh_icon('building', 15) ?><span><?= e(ecp_we_organiser($r)) ?><?= $badge ? ' <span class="we-verified">✓</span>' : '' ?></span></li>
+        </ul>
       </div>
     </a>
     <?php

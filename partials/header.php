@@ -230,6 +230,14 @@ body.patient-wide .nav-inner{max-width:1572px}
 .nav-signin{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--teal-700,#0b7a56);background:#fff;border:1px solid var(--teal-600);border-radius:999px;padding:7px 14px;cursor:pointer;line-height:1.2;transition:background .15s,color .15s}
 .nav-signin:hover{background:var(--teal-600);color:#fff}
 .nav-signin svg{flex-shrink:0}
+.nav .nav-cta .nav-ic{display:inline-flex;align-items:center;justify-content:center;gap:0;width:46px;height:46px;padding:0;border-radius:50%;font-size:0;flex:none;transition:background .15s,color .15s,transform .15s}
+.nav .nav-cta .nav-ic:hover{transform:translateY(-1px)}
+.nav .nav-cta .nav-signin.nav-ic{border:1.5px solid #1aa37a;color:#1aa37a;background:#fff}
+.nav .nav-cta .nav-signin.nav-ic:hover{background:#1aa37a;color:#fff}
+.nav-doc{background:#1aa37a;color:#fff;box-shadow:0 6px 16px rgba(26,163,122,.3)}
+.nav-doc:hover{background:#12805f;color:#fff}
+.nav .nav-cta{gap:12px}
+@media (max-width:900px){.nav .nav-cta .nav-ic{width:40px;height:40px}.nav .nav-cta .nav-signin.nav-ic{display:none}}
 .nav-user{position:relative}
 .nav-user-btn{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 4px;font:inherit;font-size:13.5px;color:var(--ink);cursor:pointer}
 .nav-user-avatar{width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--teal-400),var(--teal-700));color:#fff;display:grid;place-items:center;font-weight:700;font-size:13px;letter-spacing:-.3px;overflow:hidden}
@@ -247,6 +255,27 @@ body.patient-wide .nav-inner{max-width:1572px}
 [x-cloak]{display:none!important}
 .hp-path-ic img{width:26px;height:auto;object-fit:contain}
 .security-item svg{width:20px;height:20px;flex-shrink:0;fill:none;stroke:#0c8b6f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* Top bar (desktop only, > 900px). It sits fixed above the 80px .nav; the body is pushed down by
+   its height so every page's existing "clear the 80px header" offsets still line up. Once the
+   page scrolls, the bar slides away and .nav returns to top:0. Phones/tablets never show it. */
+.ecp-topbar{display:none}
+@media (min-width:901px){
+.ecp-topbar{display:block;position:fixed;top:0;left:0;right:0;z-index:101;height:40px;background:#1aa37a;color:#fff;font-size:13.5px;font-weight:500;transition:transform .25s ease}
+.ecp-topbar-inner{max-width:1280px;height:100%;margin:0 auto;padding:0 20px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.ecp-topbar-side{display:flex;align-items:center;gap:18px;min-width:0;white-space:nowrap}
+.ecp-topbar-item{display:inline-flex;align-items:center;gap:8px;color:#fff}
+.ecp-topbar a.ecp-topbar-item:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.ecp-topbar svg{flex:none;width:16px;height:16px}
+.ecp-topbar-sep{width:1px;height:18px;background:rgba(255,255,255,.5)}
+.ecp-topbar-social{display:flex;align-items:center;gap:6px;margin-left:6px}
+.ecp-topbar-social a{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;color:#fff;transition:background .15s,color .15s}
+.ecp-topbar-social a:hover{background:rgba(255,255,255,.2);color:#fff}
+body.has-topbar{padding-top:40px}
+body.has-topbar .nav{top:40px}
+body.has-topbar.topbar-off .ecp-topbar{transform:translateY(-100%)}
+body.has-topbar.topbar-off .nav{top:0}
+}
+@media (min-width:901px) and (max-width:1100px){.ecp-topbar-hide-md{display:none}}
     </style>
     <!-- Render-blocking on purpose: async loading caused a long FOUC (half-styled
          homepage) whenever styles.css lagged — especially on slow/3G connections. -->
@@ -272,9 +301,67 @@ body.patient-wide .nav-inner{max-width:1572px}
 <script>window.ECP_PORTAL_URL = <?= json_encode(rtrim(ecp_portal_url('/'), '/'), JSON_UNESCAPED_SLASHES) ?>;</script>
 <script>window.ECP_SITE_URL = <?= json_encode(rtrim(ecp_site_url('/'), '/'), JSON_UNESCAPED_SLASHES) ?>;</script>
 
-<body class="<?= e($bodyClass) ?>"
+<body class="<?= e(trim($bodyClass . ' has-topbar')) ?>"
       x-data="ecpHeader()"
       x-init="loadPatient(); window.addEventListener('storage', loadPatient); window.addEventListener('ecp:patient-login', (e) => { if (e.detail) this.patient = e.detail; })">
+
+<?php
+// Top bar contact + social links (defaults below; override in app/.env). An icon with no URL is hidden.
+$ecpTopPhone = ecp_env('SITE_PHONE', '+91 99980 10029');
+$ecpTopEmail = ecp_env('SITE_EMAIL', 'hello@eclinicpro.com');
+$ecpTopSocial = array_filter([
+    'Facebook'  => [ecp_env('SOCIAL_FACEBOOK_URL'), '<path fill="currentColor" stroke="none" d="M14 8.5V6.8c0-.8.5-1 1-1h2V2.2L14.3 2C11.4 2 10.5 4 10.5 5.9v2.6H8V12h2.5v10H14V12h2.7l.4-3.5H14z"/>'],
+    'Instagram' => [ecp_env('SOCIAL_INSTAGRAM_URL', 'https://www.instagram.com/eclinicpro_swb/'), '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/>'],
+    'LinkedIn'  => [ecp_env('SOCIAL_LINKEDIN_URL', 'https://www.linkedin.com/company/eclinicpro/'), '<path fill="currentColor" stroke="none" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.6 4.8 6V21h-4v-5.2c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21h-4z"/>'],
+    'YouTube'   => [ecp_env('SOCIAL_YOUTUBE_URL', 'https://www.youtube.com/@eClinicProOfficial'), '<path fill="currentColor" stroke="none" d="M22 8.2a3 3 0 0 0-2.1-2.1C18 5.6 12 5.6 12 5.6s-6 0-7.9.5A3 3 0 0 0 2 8.2 31 31 0 0 0 1.6 12 31 31 0 0 0 2 15.8a3 3 0 0 0 2.1 2.1c1.9.5 7.9.5 7.9.5s6 0 7.9-.5a3 3 0 0 0 2.1-2.1c.3-1.2.4-2.5.4-3.8s-.1-2.6-.4-3.8zM10 15.1V8.9l5.2 3.1z"/>'],
+], static fn ($s) => $s[0] !== '');
+?>
+<div class="ecp-topbar" role="complementary" aria-label="eClinicPro contact">
+    <div class="ecp-topbar-inner">
+        <div class="ecp-topbar-side">
+            <span class="ecp-topbar-item">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+                Now serving in India
+            </span>
+            <span class="ecp-topbar-sep" aria-hidden="true"></span>
+            <a href="/find-a-doctor" class="ecp-topbar-item">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="9" cy="7.5" r="3.5"/><path d="M2 20c0-3.9 3.1-7 7-7s7 3.1 7 7z"/><circle cx="17" cy="8.5" r="2.7"/><path d="M17.5 13c2.7.3 4.5 2.9 4.5 7h-4.4c0-2.7-.9-5.1-2.6-6.6.8-.3 1.6-.4 2.5-.4z"/></svg>
+                76,750+ verified doctors
+            </a>
+        </div>
+        <div class="ecp-topbar-side">
+            <?php if ($ecpTopPhone !== ''): ?>
+            <a href="tel:<?= e(preg_replace('/[^0-9+]/', '', $ecpTopPhone)) ?>" class="ecp-topbar-item">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/><path d="M15 2.5a6.5 6.5 0 0 1 6.5 6.5M15 6a3 3 0 0 1 3 3"/></svg>
+                <?= e($ecpTopPhone) ?>
+            </a>
+            <?php endif; ?>
+            <?php if ($ecpTopPhone !== '' && $ecpTopEmail !== ''): ?><span class="ecp-topbar-sep ecp-topbar-hide-md" aria-hidden="true"></span><?php endif; ?>
+            <?php if ($ecpTopEmail !== ''): ?>
+            <a href="mailto:<?= e($ecpTopEmail) ?>" class="ecp-topbar-item ecp-topbar-hide-md">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v.4l-10 6.2L2 6.4V6a1 1 0 0 1 1-1zm-1 3.7 9.5 5.9a1 1 0 0 0 1 0L22 8.7V18a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg>
+                <?= e($ecpTopEmail) ?>
+            </a>
+            <?php endif; ?>
+            <?php if ($ecpTopSocial): ?>
+            <span class="ecp-topbar-social">
+                <?php foreach ($ecpTopSocial as $ecpNet => [$ecpUrl, $ecpPath]): ?>
+                    <a href="<?= e($ecpUrl) ?>" target="_blank" rel="noopener" aria-label="eClinicPro on <?= e($ecpNet) ?>"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><?= $ecpPath ?></svg></a>
+                <?php endforeach; ?>
+            </span>
+            <?php endif; ?>
+        </div>
+    </div>
+</div>
+<script>
+  // Slide the top bar away once the page scrolls; .nav moves back to top:0 (see .ecp-topbar CSS).
+  (function () {
+    var b = document.body, on = false;
+    function sync() { var off = window.scrollY > 8; if (off !== on) { on = off; b.classList.toggle('topbar-off', off); } }
+    sync();
+    window.addEventListener('scroll', sync, { passive: true });
+  })();
+</script>
 
 <header class="nav">
     <div class="nav-inner">
@@ -321,10 +408,9 @@ body.patient-wide .nav-inner{max-width:1572px}
             <!-- Logged out: opens the shared login modal.
                  Server-render the correct branch so we don't flash both states
                  before Alpine boots; x-cloak only on the inactive branch. -->
-            <button type="button" class="nav-signin" title="Patient login" x-show="!patient"<?= $ecpPatient ? ' x-cloak' : '' ?>
+            <button type="button" class="nav-signin nav-ic" title="Patient login" aria-label="Patient login" x-show="!patient"<?= $ecpPatient ? ' x-cloak' : '' ?>
                     @click="window.ecpAuth && window.ecpAuth.open('default')">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                Patient login
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M5 20.5v-1a7 7 0 0 1 14 0v1"/></svg>
             </button>
 
             <!-- Logged in: greeting + avatar dropdown -->
@@ -353,7 +439,9 @@ body.patient-wide .nav-inner{max-width:1572px}
                 </div>
             </div>
 
-            <a href="<?= e(ecp_portal_url('/login')) ?>" class="btn btn-primary">Doctor panel</a>
+            <a href="<?= e(ecp_portal_url('/login')) ?>" class="nav-doc nav-ic" title="Doctor panel" aria-label="Doctor panel">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5V9a4 4 0 0 0 8 0V4.5"/><path d="M3.8 3.5L5 2.3l1.2 1.2M11.8 3.5L13 2.3l1.2 1.2"/><path d="M9 13v2.5a5 5 0 0 0 10 0V13"/><circle cx="19" cy="11" r="2"/></svg>
+            </a>
             <button type="button" @click="mobileNav = !mobileNav"
                     class="nav-burger" aria-label="Menu">
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

@@ -7,13 +7,15 @@
 .whn { margin-top: 80px; background: #fff; border-bottom: 1px solid var(--line); padding: 0; }
 .whn-inner { position: relative; display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; padding-top: 10px; padding-bottom: 10px; -webkit-overflow-scrolling: touch; }
 .whn-inner::-webkit-scrollbar { display: none; }
-.whn-item { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border-radius: 980px; border: 1px solid var(--line); background: #fff; color: var(--ink-2); font-size: 14px; font-weight: 500; white-space: nowrap; text-decoration: none; transition: background .15s, border-color .15s, color .15s; }
-.whn-item:hover { border-color: var(--teal-600); color: var(--teal-700); }
-.whn-item.is-active { background: var(--teal-600); border-color: var(--teal-600); color: #fff; }
-.whn-item.is-home { font-weight: 600; }
+/* Plain text items with icons; the current section is a filled green pill; Search is an outlined pill on the right. */
+.whn-item { flex: none; display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px; border-radius: 980px; border: 1px solid transparent; background: transparent; color: var(--ink-2); font-size: 14px; font-weight: 600; white-space: nowrap; text-decoration: none; transition: background .15s, border-color .15s, color .15s; }
+.whn-item:hover { background: var(--teal-50); color: var(--teal-800); }
+.whn-item.is-active { background: var(--teal-700); border-color: var(--teal-700); color: #fff; box-shadow: 0 2px 8px rgba(11,127,90,.25); }
+.whn-item.is-home { font-weight: 700; }
 .whn-ic { font-size: 15px; line-height: 1; }
-.whn-sep { flex: none; width: 1px; height: 22px; background: var(--line); margin: 0 4px; }
-.whn-search { margin-left: auto; }
+.whn-sep { display: none; }
+.whn-search { margin-left: auto; min-width: 86px; border-color: rgba(0,0,0,.14); background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.05); }
+.whn-search:hover { border-color: var(--teal-600); background: #fff; }
 @media (max-width: 640px) {
   .whn-inner { gap: 6px; padding-top: 8px; padding-bottom: 8px; }
   .whn-item { height: 34px; padding: 0 12px; font-size: 13.5px; }
@@ -33,3 +35,24 @@
 }
 /* Filter chips start at the same height on post sections and camps / events. */
 .ht-listing > .ht-chips:first-child { margin-top: 0; }
+
+/* ---------- Shared on every Wellness page ---------- */
+.wh-ic { display: inline-block; vertical-align: middle; }
+
+/* Free-account card (partials/wellness_signup_card.php) */
+.wh-signup { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 16px 32px; margin: 28px 0 0; padding: 20px 32px; border-radius: 16px; background: linear-gradient(90deg, #E9F6EE 0%, #E2F3E8 60%, #D9EFE1 100%); border: 1px solid #CFE8D8; }
+.wh-signup h2 { margin: 0 0 8px; font-size: 20px; font-weight: 700; color: #0E1B14; }
+.wh-signup ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; font-size: 14px; color: var(--ink-2); }
+.wh-signup li { display: flex; align-items: center; gap: 9px; }
+.wh-signup li .wh-ic { flex: none; color: #fff; fill: var(--teal-700); stroke: #fff; }
+.wh-signup-img { display: block; width: auto; height: 104px; max-width: 300px; object-fit: contain; mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(ellipse 62% 70% at 50% 52%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 62% 70% at 50% 52%, #000 55%, transparent 100%); }
+.wh-signup .btn { border-radius: 980px; padding: 13px 34px; background: var(--teal-800); border-color: var(--teal-800); font-weight: 700; box-shadow: 0 4px 14px rgba(7,107,76,.25); }
+.wh-signup .btn:hover { background: var(--teal-700); }
+@media (max-width: 900px) {
+  .wh-signup { grid-template-columns: minmax(0, 1fr) auto; padding: 20px 22px; }
+  .wh-signup-img { display: none; }
+}
+@media (max-width: 640px) {
+  .wh-signup { grid-template-columns: minmax(0, 1fr); }
+  .wh-signup .btn { width: 100%; justify-content: center; }
+}

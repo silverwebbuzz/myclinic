@@ -1,0 +1,166 @@
+/* =====================================================================
+   Home page — "30+ Specialties. One Booking Flow." (index.php, #specialties).
+   "All" = photo mosaic (24-column grid on desktop); a filter swaps in compact
+   cards for that group. Photos: assets/img/services/.
+   ===================================================================== */
+
+.sv-section {
+  --sv-green: #1aa37a;
+  --sv-green-d: #1aa37a;
+  position: relative;
+  overflow: hidden;
+  padding: 76px 0 84px;
+  background:
+    radial-gradient(ellipse 420px 300px at 100% 0%, rgba(26, 163, 122, .16), transparent 70%),
+    radial-gradient(ellipse 360px 260px at 0% 100%, rgba(26, 163, 122, .10), transparent 70%),
+    #fff;
+  color: #0B0B0B;
+}
+.sv-section svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+/* ---------- Heading + filters ---------- */
+.sv-head { text-align: center; max-width: 900px; margin: 0 auto; }
+.sv-eyebrow { display: inline-flex; align-items: center; gap: 14px; margin: 0; font-size: 14px; font-weight: 700; letter-spacing: .28em; text-transform: uppercase; color: var(--sv-green-d); }
+.sv-eyebrow::before, .sv-eyebrow::after { content: ""; width: 36px; height: 2px; background: var(--sv-green); }
+.sv-title { margin: 10px 0 0; font-size: clamp(30px, 4vw, 50px); font-weight: 800; letter-spacing: -1.2px; line-height: 1.1; color: #0B1F17; }
+.sv-title span { color: var(--sv-green); }
+.sv-sub { margin: 12px auto 0; max-width: 720px; font-size: 16.5px; line-height: 1.55; color: #333; }
+
+.sv-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 12px; margin-top: 24px; }
+.sv-filter { padding: 10px 24px; border-radius: 980px; border: 1.5px solid #DCE6E1; background: #fff; font: inherit; font-size: 14.5px; font-weight: 600; color: #1A1A1A; cursor: pointer; transition: all .15s; }
+.sv-filter:hover { border-color: var(--sv-green); color: var(--sv-green-d); }
+.sv-filter.is-active { background: var(--sv-green-d); border-color: var(--sv-green-d); color: #fff; box-shadow: 0 4px 12px rgba(26, 163, 122, .3); }
+
+/* ---------- Mosaic ---------- */
+.sv-mosaic { display: grid; grid-template-columns: repeat(24, minmax(0, 1fr)); grid-template-rows: 104px 112px 120px; gap: 14px; margin-top: 26px; }
+.sv-mosaic[hidden], .sv-list[hidden], .sv-list .sv-item[hidden] { display: none !important; }
+.sv-tile { position: relative; overflow: hidden; display: flex; align-items: center; gap: 16px; padding: 0 22px; border-radius: 16px; color: #0B1F17; box-shadow: 0 2px 4px rgba(0, 0, 0, .03), 0 10px 26px rgba(16, 60, 40, .08); transition: transform .2s, box-shadow .2s; }
+.sv-tile:hover { transform: translateY(-3px); box-shadow: 0 16px 34px rgba(16, 60, 40, .14); }
+.sv-photo { position: absolute; top: 0; right: 0; height: 100%; width: 46%; object-fit: cover; object-position: center; transition: transform .4s;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 32%); mask-image: linear-gradient(90deg, transparent 0%, #000 32%); }
+.sv-tile:hover .sv-photo { transform: scale(1.04); }
+.sv-ic, .sv-copy { position: relative; z-index: 1; }
+.sv-ic svg { width: 42px; height: 42px; color: var(--sv-green); stroke-width: 1.5; }
+.sv-copy { display: flex; flex-direction: column; gap: 4px; max-width: 54%; }
+.sv-copy strong { font-size: 18px; font-weight: 800; letter-spacing: -.3px; line-height: 1.2; }
+.sv-copy span { font-size: 13.5px; line-height: 1.4; color: #2F3B36; }
+
+/* Placement (desktop) */
+.sv-t-gp     { grid-column: 1 / 11;  grid-row: 1 / 3; }
+.sv-t-cardio { grid-column: 11 / 25; grid-row: 1; }
+.sv-t-derm   { grid-column: 11 / 18; grid-row: 2; }
+.sv-t-neuro  { grid-column: 18 / 25; grid-row: 2; }
+.sv-t-ortho  { grid-column: 1 / 9;   grid-row: 3; }
+.sv-t-peds   { grid-column: 9 / 15;  grid-row: 3; }
+.sv-t-gyn    { grid-column: 15 / 21; grid-row: 3; }
+.sv-t-all    { grid-column: 21 / 25; grid-row: 3; }
+
+/* Light tiles */
+.sv-t-light { background: linear-gradient(90deg, #F6FBF8 0%, #EAF5EF 100%); border: 1px solid #E0EEE6; }
+.sv-t-neuro, .sv-t-ortho { background: linear-gradient(90deg, #F5F9FD 0%, #E3EEF8 100%); border-color: #E1EAF3; }
+.sv-t-peds .sv-photo, .sv-t-gyn .sv-photo { width: 40%; }
+.sv-t-ortho .sv-photo { width: 52%; }
+.sv-t-light .sv-copy { max-width: 42%; }
+.sv-t-ortho .sv-copy { max-width: 36%; }
+.sv-t-peds .sv-copy, .sv-t-gyn .sv-copy { max-width: 48%; }
+
+/* Cardiology (dark green) */
+.sv-t-cardio { background: linear-gradient(100deg, #1aa37a 0%, #179a73 55%, #14906b 100%); color: #fff; }
+.sv-t-cardio .sv-ic svg { color: #fff; }
+.sv-t-cardio .sv-copy strong { font-size: 24px; color: #fff; }
+.sv-t-cardio .sv-copy span { color: rgba(255, 255, 255, .88); }
+.sv-t-cardio .sv-photo { width: 56%; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 25%); mask-image: linear-gradient(90deg, transparent 0%, #000 25%); }
+.sv-t-cardio .sv-photo { mix-blend-mode: screen; }
+
+/* General Physician (big photo card) */
+.sv-t-gp { align-items: stretch; padding: 0; background: #1aa37a; color: #fff; }
+.sv-t-gp .sv-photo { width: 72%; -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 30%); mask-image: linear-gradient(90deg, transparent 0%, #000 30%); }
+.sv-t-gp::before { content: ""; position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, #1aa37a 0%, rgba(26, 163, 122, .92) 30%, rgba(26, 163, 122, .35) 52%, rgba(26, 163, 122, 0) 66%); }
+.sv-gp-copy { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 10px; max-width: 54%; padding: 22px 26px; }
+.sv-badge { padding: 5px 12px; border-radius: 980px; background: #fff; color: var(--sv-green-d); font-size: 11px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; box-shadow: 0 2px 8px rgba(0, 0, 0, .12); }
+.sv-gp-title { margin-top: 6px; font-size: 32px; font-weight: 800; line-height: 1.06; letter-spacing: -.8px; color: #fff; }
+.sv-gp-line { font-size: 13.5px; line-height: 1.45; color: rgba(255, 255, 255, .92); }
+.sv-gp-btn { display: inline-flex; align-items: center; gap: 8px; margin-top: 4px; padding: 8px 18px; border-radius: 980px; background: #fff; color: var(--sv-green-d); font-size: 14px; font-weight: 800; box-shadow: 0 4px 14px rgba(0, 0, 0, .18); transition: transform .15s; }
+.sv-gp-btn svg { width: 16px; height: 16px; stroke-width: 2.4; }
+.sv-t-gp:hover .sv-gp-btn { transform: translateX(3px); }
+
+/* View all */
+.sv-t-all { flex-direction: column; justify-content: center; gap: 8px; padding: 12px; text-align: center; background: #F7FCF9; border: 1.5px dashed #B9DCC9; box-shadow: none; }
+.sv-t-all strong { font-size: 16px; font-weight: 800; line-height: 1.25; }
+.sv-all-ic { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: #DDF3E8; color: var(--sv-green-d); transition: background .15s, color .15s; }
+.sv-all-ic svg { width: 20px; height: 20px; stroke-width: 2.4; }
+.sv-t-all:hover .sv-all-ic { background: var(--sv-green-d); color: #fff; }
+
+/* ---------- Filtered list ---------- */
+/* Medical keeps the top four photo tiles; the rest of the mosaic is hidden. */
+.sv-mosaic.is-med { grid-template-rows: 104px 112px; }
+.sv-mosaic.is-med > .sv-t-ortho, .sv-mosaic.is-med > .sv-t-peds, .sv-mosaic.is-med > .sv-t-gyn, .sv-mosaic.is-med > .sv-t-all { display: none; }
+.sv-mosaic.is-med + .sv-list { margin-top: 14px; }
+
+.sv-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 14px; margin-top: 26px; }
+/* Card: photo | icon + title / description | arrow */
+.sv-item { display: grid; grid-template-columns: 80px 34px minmax(0, 1fr) auto; grid-template-areas: "ph ic tt go" "ph ds ds go"; align-items: center; column-gap: 10px; row-gap: 4px; padding: 8px 12px 8px 8px; border-radius: 16px; background: linear-gradient(90deg, #F8FCFA, #fff); border: 1px solid #E0EEE6; color: #0B1F17; box-shadow: 0 6px 18px rgba(16, 60, 40, .06); transition: transform .15s, border-color .15s; animation: sv-in .25s ease both; }
+.sv-item:hover { transform: translateY(-2px); border-color: var(--sv-green); }
+.sv-item-ph { grid-area: ph; align-self: stretch; width: 80px; height: 100%; min-height: 80px; border-radius: 12px; object-fit: cover; background: #EAF5EF; }
+.sv-item-ic { grid-area: ic; display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: #E3F5EC; color: var(--sv-green-d); align-self: end; }
+.sv-item-ic svg { width: 19px; height: 19px; }
+.sv-item-copy { display: contents; }
+.sv-item-copy strong { grid-area: tt; align-self: end; font-size: 15px; font-weight: 800; line-height: 1.2; letter-spacing: -.2px; }
+.sv-item-copy span { grid-area: ds; align-self: start; font-size: 13px; line-height: 1.4; color: #44514B; }
+.sv-item-go { grid-area: go; display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid #D5E3DB; color: var(--sv-green-d); }
+.sv-item-go svg { width: 15px; height: 15px; stroke-width: 2.4; }
+.sv-item:hover .sv-item-go { background: var(--sv-green-d); border-color: var(--sv-green-d); color: #fff; }
+
+/* Medical: photo + text only, as in the mockup */
+.sv-list[data-f="medical"] .sv-item { grid-template-columns: 80px minmax(0, 1fr) auto; grid-template-areas: "ph tt go" "ph ds go"; }
+.sv-list[data-f="medical"] .sv-item-ic { display: none; }
+
+/* View all (Medical only) */
+.sv-item.sv-item-all { display: flex; align-items: center; justify-content: center; gap: 12px; min-height: 98px; background: #F7FCF9; border: 1.5px dashed #9FD3BC; box-shadow: none; }
+.sv-item-all[hidden] { display: none; }
+.sv-item-all strong { font-size: 16px; font-weight: 800; }
+.sv-item-all .sv-all-ic { background: var(--sv-green-d); color: #fff; }
+
+@keyframes sv-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* ---------- Banner ---------- */
+.sv-banner { display: flex; align-items: center; gap: 18px 22px; flex-wrap: wrap; margin-top: 22px; padding: 18px 26px; border-radius: 16px; background: linear-gradient(90deg, #F3FAF6 0%, #E6F4EC 100%); border: 1px solid #D7EBE0; }
+.sv-banner-ic svg { width: 46px; height: 46px; color: var(--sv-green); stroke-width: 1.5; }
+.sv-banner-copy { flex: 1 1 380px; min-width: 0; }
+.sv-banner-copy h3 { margin: 0; font-size: 19px; font-weight: 800; color: #0B1F17; }
+.sv-banner-copy p { margin: 4px 0 0; font-size: 14px; line-height: 1.5; color: #3B4842; max-width: 560px; }
+.sv-banner-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+.sv-btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 24px; border-radius: 980px; font-size: 14.5px; font-weight: 700; white-space: nowrap; transition: all .15s; }
+.sv-btn svg { width: 16px; height: 16px; stroke-width: 2.4; }
+.sv-btn-solid { background: var(--sv-green-d); color: #fff; box-shadow: 0 4px 12px rgba(26, 163, 122, .3); }
+.sv-btn-solid:hover { background: #12805f; color: #fff; }
+.sv-btn-ghost { border: 1.5px solid var(--sv-green-d); color: var(--sv-green-d); background: #fff; }
+.sv-btn-ghost:hover { background: #E3F5EC; color: var(--sv-green-d); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .sv-mosaic { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: 116px; }
+  .sv-mosaic > .sv-tile { grid-column: auto; grid-row: auto; }
+  .sv-mosaic > .sv-t-gp { grid-column: 1 / -1; grid-row: span 2; }
+  .sv-mosaic > .sv-t-cardio { grid-column: 1 / -1; }
+  .sv-mosaic.is-med { grid-template-rows: none; }
+}
+@media (max-width: 640px) {
+  .sv-section { padding: 56px 0 64px; }
+  .sv-eyebrow { font-size: 12px; }
+  .sv-sub { font-size: 15px; }
+  .sv-filters { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; margin-left: -20px; margin-right: -20px; padding: 2px 20px 4px; }
+  .sv-filters::-webkit-scrollbar { display: none; }
+  .sv-filter { flex: none; padding: 9px 18px; font-size: 13.5px; }
+  .sv-list { grid-template-columns: minmax(0, 1fr); }
+  .sv-mosaic { grid-template-columns: minmax(0, 1fr); grid-auto-rows: 112px; }
+  .sv-mosaic > .sv-t-gp { grid-row: span 2; }
+  .sv-gp-copy { max-width: 62%; padding: 18px; }
+  .sv-gp-title { font-size: 26px; }
+  .sv-copy { max-width: 58%; }
+  .sv-t-cardio .sv-copy { max-width: 50%; }
+  .sv-t-cardio .sv-photo { width: 52%; }
+  .sv-copy strong, .sv-t-cardio .sv-copy strong { font-size: 17px; }
+  .sv-banner { padding: 18px; }
+  .sv-banner-cta, .sv-btn { width: 100%; justify-content: center; }
+}

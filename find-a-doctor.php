@@ -227,6 +227,11 @@ if ($seoMeta) {
     }
 }
 
+// Page stylesheet for the 2026 redesign (hero, filter sidebar, doctor cards).
+$extraHead = ($extraHead ?? '')
+    . '<link rel="stylesheet" href="/assets/css/find-doctor.css?v='
+    . (@filemtime(__DIR__ . '/assets/css/find-doctor.css') ?: time()) . '">' . "\n";
+
 require __DIR__ . '/partials/header.php';
 ?>
 
@@ -361,111 +366,112 @@ require __DIR__ . '/partials/header.php';
             </div>
         </section>
     <?php else: ?>
-        <section class="fd-hero fd-desktop-only">
-            <div class="wrap-wide">
-                <h1>Find a doctor you can <span class="grad">actually trust.</span></h1>
-                <p class="lede">Search <?= ecp_num($totalDoctors) ?>+ verified clinicians across India — see real availability, fees and ratings before you book.</p>
-
-                <!-- India-only label (multi-country picker removed) -->
-                <div class="fd-country-row" style="position: relative;">
-                    <span class="fd-country">
-                        <span class="flag">🇮🇳</span>
-                        <span class="label">Showing doctors in India</span>
-                    </span>
+        <section class="fdx-hero fd-desktop-only">
+            <div class="fdx-wrap">
+                <div class="fdx-hero-grid">
+                    <div class="fdx-hero-copy">
+                        <h1>Find a Doctor You Can <span class="fdx-hl">Actually Trust</span></h1>
+                        <p class="fdx-lede">Book appointments with verified, experienced doctors across <?= ecp_num($totalDoctors) ?>+ listings and 30+ specialties.</p>
+                        <ul class="fdx-trust">
+                            <li>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M7.5 12.3l3 3 6-6.3" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                Verified Doctors
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="16.5" rx="3" fill="currentColor"/><path d="M8 2.5v4M16 2.5v4M3 9.5h18" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><path d="M8.5 15l2.3 2.2 4.7-4.7" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                Instant Booking
+                            </li>
+                            <li>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z" fill="currentColor"/><path d="M8.5 12l2.5 2.5 4.5-4.5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                Secure &amp; Private
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="fdx-hero-art" aria-hidden="true">
+                        <span class="fdx-hero-blob"></span>
+                        <span class="fdx-hero-cross"></span>
+                        <img src="/assets/img/find-doctor/hero-doctors.webp" alt="" width="460" height="300"
+                            decoding="async" fetchpriority="high" onerror="this.remove()">
+                    </div>
                 </div>
 
-                <!-- Search bar -->
-                <div class="fd-search">
-                    <label class="fd-sfield">
-                        <span class="ico"><img src="/assets/img/icon/search-icon.svg" alt="Search" width="18" height="18"></span>
-                        <div class="col">
-                            <div class="lbl">Doctor / Hospital</div>
-                            <input type="text" x-model="q" placeholder="e.g. Dr. Mehta or Apollo Hospitals">
-                        </div>
+                <!-- Search card -->
+                <form class="fdx-search" role="search" @submit.prevent="runSearch()">
+                    <label class="fdx-sfield fdx-sfield-q">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                        <input type="text" x-model="q" placeholder="Search Doctor, Specialty or Condition" aria-label="Search doctor, specialty or condition">
                     </label>
 
-                    <label class="fd-sfield" style="position: relative;" @click.outside="acOpen = false">
-                        <span class="ico"><img src="/assets/img/icon/maps.png" alt="map pin"></span>
-                        <div class="col">
-                            <div class="lbl">Area, city, state or country</div>
-                            <input type="text" x-model="loc"
-                                @input="acOpen = true"
-                                @focus="acOpen = true; fetchLocations()"
-                                placeholder="Type a place — Bandra, Mumbai, Maharashtra…">
-                        </div>
+                    <div class="fdx-sfield fdx-sfield-loc" @click.outside="acOpen = false">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+                        <input type="text" x-model="loc"
+                            @input="acOpen = true"
+                            @focus="acOpen = true; fetchLocations()"
+                            placeholder="Select Location" aria-label="Location">
+                        <svg class="fdx-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
 
-                        <div class="fd-ac" x-show="acOpen" @mousedown.prevent x-transition.opacity>
-                            <div class="fd-ac-item use-loc"
-                                @click="loc = ''; locValue = null; acOpen = false; requestLocation()">
-                                <div class="ic"><img src="/assets/img/icon/office-push-pin.png" alt="Office Push Pin"></div>
+                        <div class="fd-ac fdx-ac" x-show="acOpen" @mousedown.prevent x-transition.opacity>
+                            <div class="fd-ac-item use-loc" @click="loc = ''; locValue = null; acOpen = false; requestLocation()">
+                                <div class="ic"><img src="/assets/img/icon/office-push-pin.png" alt=""></div>
                                 <div>
                                     <div class="nm">Use my precise location</div>
                                     <div class="sb">Allow browser to share where you are</div>
                                 </div>
                             </div>
-
                             <template x-if="filteredLocations().length === 0">
                                 <div class="fd-ac-item" style="color: var(--mute);">
                                     <div class="ic">·</div>
-                                    <div>
-                                        <div class="nm">No matches</div>
-                                        <div class="sb">Try a city or area name</div>
-                                    </div>
+                                    <div><div class="nm">No matches</div><div class="sb">Try a city or area name</div></div>
                                 </div>
                             </template>
-
                             <template x-for="(item, i) in filteredLocations()" :key="i">
-                                <div class="fd-ac-item"
-                                    @click="loc = item.label; locValue = item.value; if (item.value.country && item.value.country !== country) { country = item.value.country; } acOpen = false">
+                                <div class="fd-ac-item" @click="pickLocation(item)">
                                     <div class="ic" x-text="item.flag"></div>
                                     <div>
                                         <div class="nm" x-text="item.label"></div>
-                                        <template x-if="item.sub">
-                                            <div class="sb" x-text="item.sub"></div>
-                                        </template>
+                                        <template x-if="item.sub"><div class="sb" x-text="item.sub"></div></template>
                                     </div>
                                     <span class="kind" x-text="item.type"></span>
                                 </div>
                             </template>
                         </div>
+                    </div>
+
+                    <label class="fdx-sfield fdx-sfield-spec">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 3v6c0 5-3.4 9.4-8 11-4.6-1.6-8-6-8-11V5l8-3z"/><path d="M12 8v6M9 11h6"/></svg>
+                        <select x-model="spec" aria-label="Specialty">
+                            <option value="all">Select Specialty (Optional)</option>
+                            <template x-for="s in specialties" :key="s.id">
+                                <option :value="s.id" x-text="s.label" :selected="spec === s.id"></option>
+                            </template>
+                        </select>
+                        <svg class="fdx-caret" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
                     </label>
 
-                    <button type="button" class="btn-search" aria-label="Search">→</button>
-                </div>
-
-                <!-- Specialty selector: collapsed quick row + expandable 4-group panel -->
-                <div class="fd-specs" style="display:flex;align-items:center;gap:8px;">
-                    <button type="button" class="fd-spec" :class="spec === 'all' ? 'active' : ''" @click="setSpec('all')">
-                        All specialties
+                    <button type="submit" class="fdx-search-btn">
+                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                        Search
                     </button>
-                    <!-- Show top ~6 most common as quick chips -->
-                    <template x-for="s in specialties.slice(0, 6)" :key="s.id">
-                        <button type="button" class="fd-spec" :class="spec === s.id ? 'active' : ''" @click="setSpec(s.id)">
-                            <!-- <span class="ic" x-text="s.icon"></span> -->
-                            <span x-text="s.label"></span>
+                </form>
+
+                <!-- Specialty category tabs -->
+                <div class="fdx-cats" role="tablist" aria-label="Specialty categories">
+                    <template x-for="c in categories" :key="c.id">
+                        <button type="button" class="fdx-cat" role="tab"
+                            :class="activeCategory() === c.id ? 'is-active' : ''"
+                            :aria-selected="activeCategory() === c.id"
+                            @click="pickCategory(c.id)">
+                            <span class="fdx-cat-ic" x-html="c.icon"></span>
+                            <span x-text="c.label"></span>
                         </button>
                     </template>
-                    <button type="button" class="fd-spec" :class="specPanelOpen ? 'active' : ''" @click="specPanelOpen = !specPanelOpen">
-                        <span x-text="specPanelOpen ? '✕ Close' : '+ All specialties'"></span>
-                    </button>
                 </div>
 
-                <!-- Full 5-group panel (toggled) -->
-                <div class="fd-spec-panel" :class="specPanelOpen ? 'is-open' : ''">
-                    <template x-for="g in specialty_groups" :key="g.label">
-                        <div class="fd-spec-group">
-                            <h4 x-text="g.label"></h4>
-                            <div class="fd-spec-list">
-                                <template x-for="s in g.items" :key="s.id">
-                                    <button type="button"
-                                        class="fd-spec-link"
-                                        :class="spec === s.id ? 'is-active' : ''"
-                                        @click="setSpec(s.id); specPanelOpen = false">
-                                        <span x-text="s.label"></span>
-                                    </button>
-                                </template>
-                            </div>
-                        </div>
+                <!-- Specialties inside the chosen category -->
+                <div class="fdx-subspecs" x-show="cat !== 'all' && catSpecs().length" x-transition.opacity>
+                    <template x-for="s in catSpecs()" :key="s.id">
+                        <button type="button" class="fdx-subspec" :class="spec === s.id ? 'is-active' : ''"
+                            @click="setSpec(spec === s.id ? 'all' : s.id)" x-text="s.label"></button>
                     </template>
                 </div>
             </div>
@@ -539,381 +545,264 @@ require __DIR__ . '/partials/header.php';
                 </div>
             </div>
 
-            <!-- Result count + sort -->
-            <div class="fd-bar fd-desktop-only">
-                <div class="fd-count">
-                    <strong x-text="filteredResults().length.toLocaleString()"></strong>
-                    <span x-text="filteredResults().length === 1 ? 'doctor' : 'doctors'"></span>
-                    <?php if ($seoMeta): ?>
-                        <?php if (!empty($seoMeta['specialty'])): ?>
-                            · <strong><?= e($seoMeta['specialty']['plural']) ?></strong>
-                        <?php endif; ?>
-                        in <strong><?= e($seoMeta['city']['city'] ?? 'India') ?></strong>
-                        <template x-if="q">
-                            <span> · matching "<strong x-text="q"></strong>"</span>
-                        </template>
-                    <?php else: ?>
-                        in <span x-text="currentCountry().name"></span>
-                        <template x-if="spec !== 'all'">
-                            <span> · <strong x-text="specialties.find(s => s.id === spec)?.label || ''"></strong></span>
-                        </template>
-                        <template x-if="q">
-                            <span> · matching "<strong x-text="q"></strong>"</span>
-                        </template>
-                    <?php endif; ?>
-                </div>
+            <div class="fdx-layout">
 
-                <div class="fd-bar-actions" style="position: relative;">
-                    <button type="button" class="fd-chip" :class="sort !== 'relevance' ? 'has-val' : ''" @click="sortOpen = !sortOpen">
-                        Sort: <span x-text="sortLabel()"></span>
-                        <span class="caret"></span>
-                    </button>
-                    <div class="fd-pop" x-show="sortOpen" @click.outside="sortOpen = false" x-transition.opacity style="right: 0; left: auto;">
-                        <template x-for="opt in sortOptions" :key="opt[0]">
-                            <div class="row" :class="sort === opt[0] ? 'on' : ''" @click="sort = opt[0]; sortOpen = false">
-                                <span class="ck" x-show="sort === opt[0]">✓</span>
-                                <span class="ck" x-show="sort !== opt[0]"></span>
-                                <span x-text="opt[1]"></span>
-                            </div>
-                        </template>
+                <!-- ================= Filter sidebar (desktop) ================= -->
+                <aside class="fdx-side fd-desktop-only" aria-label="Filters">
+                    <div class="fdx-side-head">
+                        <h2>Filters</h2>
+                        <button type="button" class="fdx-clear" @click="clearSearch()">Clear All</button>
                     </div>
-                </div>
-            </div>
 
-            <!-- Filter chips row -->
-            <div class="fd-filters fd-desktop-only" style="margin-bottom: 18px;">
+                    <!-- Location -->
+                    <div class="fdx-fgroup">
+                        <h3>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+                            Location
+                        </h3>
+                        <div class="fdx-side-loc" @click.outside="sideAcOpen = false">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+                            <input type="text" x-model="loc"
+                                @input="sideAcOpen = true"
+                                @focus="sideAcOpen = true; fetchLocations()"
+                                placeholder="Search City / Area" aria-label="Search city or area">
+                            <button type="button" class="fdx-side-loc-x" x-show="loc" @click="loc = ''; locValue = null; clearLocation()" aria-label="Clear location">✕</button>
 
-                <!-- Availability -->
-                <div style="position: relative;">
-                    <button type="button" class="fd-chip" :class="avail !== 'any' ? 'has-val' : ''" @click="availOpen = !availOpen">
-                        <span x-text="avail === 'any' ? 'Available' : ('Available: ' + avail)"></span>
-                        <span class="caret"></span>
-                    </button>
-                    <div class="fd-pop" x-show="availOpen" @click.outside="availOpen = false" x-transition.opacity>
-                        <template x-for="opt in [['any','Any time'],['today','Today'],['tomorrow','Today or tomorrow'],['week','Within a week']]" :key="opt[0]">
-                            <div class="row" :class="avail === opt[0] ? 'on' : ''" @click="avail = opt[0]; availOpen = false">
-                                <span class="ck" x-text="avail === opt[0] ? '✓' : ''"></span>
-                                <span x-text="opt[1]"></span>
-                            </div>
-                        </template>
-                    </div>
-                </div>
-
-                <!-- Video -->
-                <button type="button" class="fd-chip" :class="video ? 'on' : ''" @click="video = !video">
-                    Video consult
-                </button>
-
-                <!-- Gender -->
-                <div style="position: relative;">
-                    <button type="button" class="fd-chip" :class="gender !== 'any' ? 'has-val' : ''" @click="genderOpen = !genderOpen">
-                        <span x-text="gender === 'any' ? 'Gender' : (gender === 'F' ? 'Female doctor' : 'Male doctor')"></span>
-                        <span class="caret"></span>
-                    </button>
-                    <div class="fd-pop" x-show="genderOpen" @click.outside="genderOpen = false" x-transition.opacity>
-                        <template x-for="opt in [['any','Any'],['F','Female'],['M','Male']]" :key="opt[0]">
-                            <div class="row" :class="gender === opt[0] ? 'on' : ''" @click="gender = opt[0]; genderOpen = false">
-                                <span class="ck" x-text="gender === opt[0] ? '✓' : ''"></span>
-                                <span x-text="opt[1]"></span>
-                            </div>
-                        </template>
-                    </div>
-                </div>
-
-                <!-- Rating -->
-                <div style="position: relative;">
-                    <button type="button" class="fd-chip" :class="minRating > 0 ? 'has-val' : ''" @click="ratingOpen = !ratingOpen">
-                        <span x-text="minRating === 0 ? 'Rating' : ('★ ' + minRating + '+')"></span>
-                        <span class="caret"></span>
-                    </button>
-                    <div class="fd-pop" x-show="ratingOpen" @click.outside="ratingOpen = false" x-transition.opacity>
-                        <template x-for="opt in [[0,'Any rating'],[4,'4.0+ stars'],[4.5,'4.5+ stars'],[4.8,'4.8+ stars']]" :key="opt[0]">
-                            <div class="row" :class="minRating === opt[0] ? 'on' : ''" @click="minRating = opt[0]; ratingOpen = false">
-                                <span class="ck" x-text="minRating === opt[0] ? '✓' : ''"></span>
-                                <span x-text="opt[1]"></span>
-                            </div>
-                        </template>
-                    </div>
-                </div>
-
-                <!-- Distance — requires browser location permission -->
-                <div style="position: relative;">
-                    <button type="button" class="fd-chip" :class="maxDistanceKm > 0 ? 'has-val' : ''"
-                        @click="distanceOpen = !distanceOpen">
-                        <span x-show="!userLoc">Distance</span>
-                        <span x-show="userLoc && maxDistanceKm === 0">Any distance</span>
-                        <span x-show="userLoc && maxDistanceKm > 0" x-text="'Within ' + maxDistanceKm + ' km'"></span>
-                        <span class="caret"></span>
-                    </button>
-                    <div class="fd-pop" x-show="distanceOpen" @click.outside="distanceOpen = false" x-transition.opacity>
-                        <template x-if="!userLoc">
-                            <div class="row" @click="requestLocation(); distanceOpen = false">
-                                <span class="ck"><img src="/assets/img/icon/maps.png" alt="location pin"></span>
-                                <span>Use my location</span>
-                            </div>
-                        </template>
-                        <template x-if="userLoc">
-                            <template x-for="opt in [[0,'Any distance'],[5,'Within 5 km'],[10,'Within 10 km'],[25,'Within 25 km'],[50,'Within 50 km'],[100,'Within 100 km']]" :key="opt[0]">
-                                <div class="row" :class="maxDistanceKm === opt[0] ? 'on' : ''" @click="maxDistanceKm = opt[0]; distanceOpen = false">
-                                    <span class="ck" x-text="maxDistanceKm === opt[0] ? '✓' : ''"></span>
-                                    <span x-text="opt[1]"></span>
+                            <div class="fd-ac fdx-ac" x-show="sideAcOpen" @mousedown.prevent x-transition.opacity>
+                                <div class="fd-ac-item use-loc" @click="loc = ''; locValue = null; sideAcOpen = false; requestLocation()">
+                                    <div class="ic"><img src="/assets/img/icon/office-push-pin.png" alt=""></div>
+                                    <div><div class="nm">Use my precise location</div></div>
                                 </div>
-                            </template>
-                        </template>
-                        <template x-if="userLoc">
-                            <div class="row" style="border-top: 1px solid var(--line); color: var(--mute); font-size: 12px;"
-                                @click="clearLocation(); distanceOpen = false">
-                                <span class="ck">✕</span>
-                                <span>Clear my location</span>
-                            </div>
-                        </template>
-                    </div>
-                </div>
-
-                <!-- Language -->
-                <div style="position: relative;">
-                    <button type="button" class="fd-chip" :class="lang !== 'any' ? 'has-val' : ''" @click="langOpen = !langOpen">
-                        <span x-text="lang === 'any' ? 'Language' : lang"></span>
-                        <span class="caret"></span>
-                    </button>
-                    <div class="fd-pop" x-show="langOpen" @click.outside="langOpen = false" x-transition.opacity style="max-height: 300px; overflow-y: auto;">
-                        <div class="row" :class="lang === 'any' ? 'on' : ''" @click="lang = 'any'; langOpen = false">
-                            <span class="ck" x-text="lang === 'any' ? '✓' : ''"></span>
-                            Any language
-                        </div>
-                        <template x-for="l in currentCountry().langs" :key="l">
-                            <div class="row" :class="lang === l ? 'on' : ''" @click="lang = l; langOpen = false">
-                                <span class="ck" x-text="lang === l ? '✓' : ''"></span>
-                                <span x-text="l"></span>
-                            </div>
-                        </template>
-                    </div>
-                </div>
-
-                <!-- Per page -->
-                <div style="position: relative;">
-                    <button type="button" class="fd-chip" @click="psOpen = !psOpen">
-                        <span x-text="pageSize + ' / page'"></span>
-                        <span class="caret"></span>
-                    </button>
-                    <div class="fd-pop" x-show="psOpen" @click.outside="psOpen = false" x-transition.opacity>
-                        <template x-for="n in [10, 20, 50]" :key="n">
-                            <div class="row" :class="pageSize === n ? 'on' : ''" @click="pageSize = n; psOpen = false; page = 1">
-                                <span class="ck" x-text="pageSize === n ? '✓' : ''"></span>
-                                <span x-text="n + ' per page'"></span>
-                            </div>
-                        </template>
-                    </div>
-                </div>
-
-                <!-- Clear -->
-                <button type="button" class="fd-chip-clear" x-show="activeSearchCount() > 0" @click="clearSearch()">
-                    Clear search
-                </button>
-            </div>
-
-            <!-- Loading shimmer — shown while a fetch is in flight -->
-            <div class="fd-grid" x-show="loading && pageItems().length === 0" x-cloak>
-                <template x-for="i in 5" :key="i">
-                    <div class="fd-card fd-card-skeleton">
-                        <div class="fd-avatar fd-skel-avatar"></div>
-                        <div class="fd-identity">
-                            <div class="fd-skel-line fd-skel-w60"></div>
-                            <div class="fd-skel-line fd-skel-w40"></div>
-                            <div class="fd-skel-line fd-skel-w30"></div>
-                        </div>
-                    </div>
-                </template>
-            </div>
-
-            <!-- Empty state -->
-            <div class="fd-empty" x-show="!loading && pageItems().length === 0">
-                <div class="glyph">🩺</div>
-                <h3>No doctors match your filters</h3>
-                <p>Try widening your search — clear a few filters or pick a different area.</p>
-            </div>
-
-            <!-- Results grid -->
-            <div class="fd-grid" x-show="pageItems().length > 0"
-                :class="loading ? 'fd-grid-loading' : ''">
-                <template x-for="d in pageItems()" :key="d.id">
-                    <div class="fd-card">
-                        <div class="fd-avatar" :class="'g' + (d.avatar_gradient || (1 + (d.id % 6)))"
-                            :style="avatarBg(d)"
-                            x-init="checkPhoto(d)">
-                            <!-- No photo/logo → gender-based default doctor icon -->
-                            <template x-if="!d.photo_url || d._photoBroken">
-                                <img class="fd-avatar-default" :src="defaultAvatar(d)" :alt="d.name" loading="lazy" decoding="async" width="88" height="88">
-                            </template>
-                        </div>
-
-                        
-
-                        <button type="button" class="fd-fav" :class="favs.includes(d.id) ? 'on' : ''"
-                            @click="toggleFav(d.id)" aria-label="Save doctor">
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 21s-7-4.5-9.5-9.5C.8 7.7 3.3 4 7 4c2 0 3.5 1 5 3 1.5-2 3-3 5-3 3.7 0 6.2 3.7 4.5 7.5C19 16.5 12 21 12 21z" />
-                            </svg>
-                        </button>
-
-                        <div class="fd-identity">
-                            <div class="fd-name-row">
-                                <a class="fd-name" :href="profileUrl(d)" style="color:inherit;text-decoration:none" x-text="d.name"></a>
-                                <template x-if="d.verified">
-                                    <span class="fd-verified">✓ Verified</span>
-                                </template>
-                            </div>
-                            <template x-if="d.hospital">
-                                <div class="fd-qual" x-text="d.hospital"></div>
-                            </template>
-                            <template x-if="d.qual && d.years > 0">
-                                <div class="fd-qual" x-text="d.qual + ' · ' + d.years + ' yrs exp'"></div>
-                            </template>
-                            <template x-if="!d.qual && d.years > 0">
-                                <div class="fd-qual" x-text="d.years + ' yrs exp'"></div>
-                            </template>
-                            <template x-if="d.qual && !d.years">
-                                <div class="fd-qual" x-text="d.qual"></div>
-                            </template>
-                            <div class="fd-spec-row">
-                                <span class="fd-pill" x-text="d.specLabel"></span>
-                                <template x-if="d.video">
-                                    <span class="fd-pill video">🎥 Video</span>
-                                </template>
-                                <template x-if="d.rating > 0">
-                                    <span class="fd-rating">
-                                        <span class="star">★</span>
-                                        <span style="font-weight: 600; color: var(--ink);" x-text="d.rating.toFixed(1)"></span>
-                                        <span class="rv" x-text="'(' + d.reviews + ')'"></span>
-                                    </span>
-                                </template>
-                            </div>
-                            <div class="fd-meta">
-                                <div class="fd-meta-row">
-                                    <span class="mi"><img src="/assets/img/icon/maps.png" alt="Map Pin"></span>
-                                    <span class="fd-wrap">
-                                        <template x-if="d.address">
-                                            <span x-text="d.address"></span>
-                                        </template>
-                                        <template x-if="!d.address">
-                                            <span x-text="[d.area, d.city, d.state].filter(Boolean).join(', ')"></span>
-                                        </template>
-                                        <template x-if="distanceFor(d) !== null">
-                                            <span class="fd-distance" x-text="' · ' + formatDistance(distanceFor(d))"></span>
-                                        </template>
-                                    </span>
-                                </div>
-                                <template x-if="d.phone">
-                                    <div class="fd-meta-row">
-                                        <span class="mi"><img src="/assets/img/icon/phone-call.png" alt="Phone Call" width="16" height="16" loading="lazy"></span>
-                                        <a :href="'tel:' + d.phone" x-text="d.phone"></a>
-                                    </div>
-                                </template>
-                                <template x-if="todayHours(d)">
-                                    <div class="fd-meta-row fd-hours-row">
-                                        <span class="mi"><img src="/assets/img/icon/clock-icon.svg" alt="Clock Icon"></span>
-                                        <div class="fd-hours">
-                                            <button type="button" class="fd-hours-toggle"
-                                                @click="hoursOpen[d.id] = !hoursOpen[d.id]"
-                                                :aria-expanded="!!hoursOpen[d.id]">
-                                                <span x-text="todayHours(d)"></span>
-                                                <template x-if="d.opening_hours && d.opening_hours.length > 1">
-                                                    <span class="caret" :class="hoursOpen[d.id] ? 'open' : ''">▾</span>
-                                                </template>
-                                            </button>
-                                            <template x-if="hoursOpen[d.id] && d.opening_hours">
-                                                <ul class="fd-hours-list">
-                                                    <template x-for="line in d.opening_hours" :key="line">
-                                                        <li x-text="line"></li>
-                                                    </template>
-                                                </ul>
-                                            </template>
+                                <template x-for="(item, i) in filteredLocations()" :key="i">
+                                    <div class="fd-ac-item" @click="pickLocation(item); sideAcOpen = false">
+                                        <div class="ic" x-text="item.flag"></div>
+                                        <div>
+                                            <div class="nm" x-text="item.label"></div>
+                                            <template x-if="item.sub"><div class="sb" x-text="item.sub"></div></template>
                                         </div>
                                     </div>
                                 </template>
                             </div>
                         </div>
 
-                        <div class="fd-book">
-                            <span class="fd-slot" :class="slotClass(d.next.when)">
-                                <span class="dot"></span>
-                                <span x-text="d.next.label + (d.next.sub ? ' · ' + d.next.sub : '')"></span>
-                            </span>
-                            <template x-if="d.fee > 0">
-                                <div class="fd-price">
-                                    Consultation
-                                    <strong x-text="formatFee(d.currency, d.fee)"></strong>
-                                </div>
-                            </template>
-                            <div class="fd-actions">
-                                <template x-if="d.gmaps_url">
-                                    <a :href="d.gmaps_url" target="_blank" rel="noopener" class="fd-btn">View on map</a>
-                                </template>
-                                <template x-if="!d.gmaps_url && d.website">
-                                    <a :href="d.website" target="_blank" rel="noopener" class="fd-btn">Website</a>
-                                </template>
-                                <template x-if="!d.gmaps_url && !d.website">
-                                    <a :href="profileUrl(d)" class="fd-btn">View profile</a>
-                                </template>
-                                <!-- Book is always available; Call only when we have a number. -->
-                                <button type="button" class="fd-btn primary"
-                                    @click="bookDoctor(d)"><img src="/assets/img/icon/book-appointment.png" alt="Smart Scheduling"> Book</button>
-                                <template x-if="d.phone">
-                                    <a :href="'tel:' + d.phone" class="fd-btn"
-                                        @click="trackCall(d)"><img src="/assets/img/icon/phone-call.png" alt="phone" width="16" height="16"> Call</a>
+                        <!-- Distance appears once the browser shares a location -->
+                        <template x-if="userLoc">
+                            <div class="fdx-opts fdx-opts-tight">
+                                <template x-for="opt in [[0,'Any distance'],[5,'Within 5 km'],[10,'Within 10 km'],[25,'Within 25 km'],[50,'Within 50 km']]" :key="opt[0]">
+                                    <label class="fdx-opt">
+                                        <input type="radio" name="fdx-dist" :checked="maxDistanceKm === opt[0]" @change="maxDistanceKm = opt[0]">
+                                        <span class="fdx-radio"></span>
+                                        <span x-text="opt[1]"></span>
+                                    </label>
                                 </template>
                             </div>
+                        </template>
+                    </div>
 
-                            <!-- Claim link — only on unclaimed listings -->
-                            <template x-if="!d.is_claimed">
-                                <button type="button" class="fd-claim-link"
-                                    @click="claimListing(d)">
-                                    Is this your clinic? <strong>Claim it</strong>
-                                </button>
-                            </template>
-                            <template x-if="d.is_claimed">
-                                <div class="fd-claim-link verified">
-                                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-                                        <polyline points="20 6 9 17 4 12" />
-                                    </svg>
-                                    Verified by doctor
-                                </div>
+                    <!-- Consultation type -->
+                    <div class="fdx-fgroup">
+                        <h3>Consultation Type</h3>
+                        <div class="fdx-opts">
+                            <template x-for="opt in [['in_person','In-Person Visit'],['video','Video Consultation'],['tele','Tele Consultation']]" :key="opt[0]">
+                                <label class="fdx-opt">
+                                    <input type="checkbox" :value="opt[0]" x-model="consult">
+                                    <span class="fdx-check"></span>
+                                    <span x-text="opt[1]"></span>
+                                </label>
                             </template>
                         </div>
                     </div>
-                </template>
-            </div>
 
-            <!-- "Not listed?" CTA — shown at the bottom of the results -->
-            <div class="fd-listme" x-show="pageItems().length > 0">
-                <div class="fd-listme-inner">
-                    <div>
-                        <h3>Are you a doctor not listed here?</h3>
-                        <p>Add your clinic in a minute — we'll review and get back to you.</p>
+                    <!-- Rating (server-side filter) -->
+                    <div class="fdx-fgroup">
+                        <h3>Rating</h3>
+                        <div class="fdx-select">
+                            <select aria-label="Minimum rating" @change="minRating = Number($event.target.value)" x-effect="$el.value = String(minRating)">
+                                <option value="0">Any rating</option>
+                                <option value="4">4.0 ★ &amp; above</option>
+                                <option value="4.5">4.5 ★ &amp; above</option>
+                                <option value="4.8">4.8 ★ &amp; above</option>
+                            </select>
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                        </div>
                     </div>
-                    <a class="fd-listme-btn"
-                       href="<?= e(ecp_portal_url('/register')) ?>">
-                        List my clinic
-                    </a>
+
+                    <button type="button" class="fdx-apply" @click="runSearch()">Apply Filters</button>
+                </aside>
+
+                <!-- ================= Results ================= -->
+                <div class="fdx-results">
+                    <div class="fdx-results-head fd-desktop-only">
+                        <div class="fdx-count">
+                            Showing <strong x-text="filteredResults().length.toLocaleString('en-IN')"></strong>
+                            <span x-text="filteredResults().length === 1 ? 'Doctor' : 'Doctors'"></span>
+                            <?php if ($seoMeta): ?>
+                                <?php if (!empty($seoMeta['specialty'])): ?>
+                                    · <?= e($seoMeta['specialty']['plural']) ?>
+                                <?php endif; ?>
+                                in <?= e($seoMeta['city']['city'] ?? 'India') ?>
+                            <?php else: ?>
+                                <template x-if="spec !== 'all'">
+                                    <span> · <span x-text="specialties.find(s => s.id === spec)?.label || ''"></span></span>
+                                </template>
+                            <?php endif; ?>
+                            <template x-if="q">
+                                <span> · matching “<span x-text="q"></span>”</span>
+                            </template>
+                        </div>
+                        <label class="fdx-sort">
+                            Sort by:
+                            <span class="fdx-select">
+                                <select x-model="sort" aria-label="Sort by">
+                                    <template x-for="opt in sortOptions" :key="opt[0]">
+                                        <option :value="opt[0]" x-text="opt[1]" :selected="sort === opt[0]"></option>
+                                    </template>
+                                </select>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+                            </span>
+                        </label>
+                    </div>
+
+                    <!-- Loading skeleton -->
+                    <div class="fdx-list" x-show="loading && pageItems().length === 0" x-cloak>
+                        <template x-for="i in 4" :key="i">
+                            <div class="fdx-card fdx-skel">
+                                <div class="fdx-photo"></div>
+                                <div class="fdx-info">
+                                    <div class="fdx-skel-line" style="width:45%"></div>
+                                    <div class="fdx-skel-line" style="width:30%"></div>
+                                    <div class="fdx-skel-line" style="width:60%"></div>
+                                </div>
+                            </div>
+                        </template>
+                    </div>
+
+                    <!-- Empty state -->
+                    <div class="fd-empty fdx-empty" x-show="!loading && pageItems().length === 0">
+                        <div class="glyph">🩺</div>
+                        <h3>No doctors match your filters</h3>
+                        <p>Try widening your search — clear a few filters or pick a different area.</p>
+                        <button type="button" class="fdx-btn fdx-btn-outline" @click="clearSearch()">Clear all filters</button>
+                    </div>
+
+                    <!-- Doctor cards -->
+                    <div class="fdx-list" x-show="pageItems().length > 0" :class="loading ? 'is-loading' : ''">
+                        <template x-for="d in pageItems()" :key="d.id">
+                            <article class="fdx-card">
+                                <a class="fdx-photo" :href="profileUrl(d)" :style="avatarBg(d)" x-init="checkPhoto(d)" :aria-label="d.name">
+                                    <template x-if="!d.photo_url || d._photoBroken">
+                                        <img :src="defaultAvatar(d)" alt="" loading="lazy" decoding="async" width="104" height="104">
+                                    </template>
+                                </a>
+
+                                <div class="fdx-info">
+                                    <div class="fdx-name-row">
+                                        <a class="fdx-name" :href="profileUrl(d)" x-text="d.name"></a>
+                                        <template x-if="d.verified">
+                                            <span class="fdx-verified" title="Verified by doctor">
+                                                <svg viewBox="0 0 24 24" aria-label="Verified"><path d="M12 1.8l2.6 1.9 3.2-.1 1 3 2.6 1.9-1 3 1 3-2.6 1.9-1 3-3.2-.1L12 22.2l-2.6-1.9-3.2.1-1-3-2.6-1.9 1-3-1-3 2.6-1.9 1-3 3.2.1z" fill="currentColor"/><path d="M8 12.2l2.7 2.7 5.3-5.4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                                            </span>
+                                        </template>
+                                    </div>
+
+                                    <div class="fdx-sub">
+                                        <span x-text="d.specLabel"></span>
+                                        <template x-if="d.years > 0"><span class="dot" x-text="d.years + '+ Years Experience'"></span></template>
+                                        <template x-if="d.qual"><span class="dot" x-text="d.qual"></span></template>
+                                    </div>
+
+                                    <div class="fdx-where">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+                                        <span x-text="[d.hospital, d.area, d.city].filter(Boolean).join(', ') || d.address || d.state"></span>
+                                        <template x-if="distanceFor(d) !== null">
+                                            <span class="fdx-dist" x-text="'· ' + formatDistance(distanceFor(d))"></span>
+                                        </template>
+                                    </div>
+
+                                    <template x-if="d.rating > 0">
+                                        <div class="fdx-rating">
+                                            <span class="star">★</span>
+                                            <strong x-text="d.rating.toFixed(1)"></strong>
+                                            <span class="rv" x-text="'(' + d.reviews.toLocaleString('en-IN') + ' reviews)'"></span>
+                                        </div>
+                                    </template>
+
+                                    <div class="fdx-tags">
+                                        <template x-for="t in cardTags(d).shown" :key="t">
+                                            <span class="fdx-tag" x-text="t"></span>
+                                        </template>
+                                        <template x-if="cardTags(d).more > 0">
+                                            <a class="fdx-tag more" :href="profileUrl(d)" x-text="'+' + cardTags(d).more + ' more'"></a>
+                                        </template>
+                                    </div>
+
+                                    <template x-if="todayHours(d)">
+                                        <div class="fdx-hours" x-text="todayHours(d)"></div>
+                                    </template>
+                                </div>
+
+                                <button type="button" class="fdx-fav" :class="favs.includes(d.id) ? 'on' : ''"
+                                    @click="toggleFav(d.id)" :aria-pressed="favs.includes(d.id)" aria-label="Save doctor">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-4.5-9.5-9.5C.8 7.7 3.3 4 7 4c2 0 3.5 1 5 3 1.5-2 3-3 5-3 3.7 0 6.2 3.7 4.5 7.5C19 16.5 12 21 12 21z"/></svg>
+                                </button>
+
+                                <div class="fdx-cta">
+                                    <div class="fdx-fee">
+                                        <span>Consultation Fee</span>
+                                        <strong x-text="d.fee > 0 ? formatFee(d.currency, d.fee) : 'Ask clinic'"></strong>
+                                    </div>
+                                    <button type="button" class="fdx-btn fdx-btn-primary" @click="bookDoctor(d)">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M8 3v4M16 3v4M3.5 10h17"/></svg>
+                                        Book Appointment
+                                    </button>
+                                    <a class="fdx-btn fdx-btn-outline" :href="profileUrl(d)">
+                                        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>
+                                        View Profile
+                                    </a>
+                                    <div class="fdx-mini">
+                                        <template x-if="d.phone">
+                                            <a :href="'tel:' + d.phone" @click="trackCall(d)">Call</a>
+                                        </template>
+                                        <template x-if="d.gmaps_url">
+                                            <a :href="d.gmaps_url" target="_blank" rel="noopener">Map</a>
+                                        </template>
+                                        <template x-if="!d.is_claimed">
+                                            <button type="button" @click="claimListing(d)">Claim listing</button>
+                                        </template>
+                                    </div>
+                                </div>
+                            </article>
+                        </template>
+                    </div>
+
+                    <!-- Pagination -->
+                    <nav class="fdx-pager" x-show="totalPages() > 1" aria-label="Pagination">
+                        <button type="button" class="fdx-pg arrow" :disabled="page === 1" @click="goPage(page - 1)" aria-label="Previous page">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+                        </button>
+                        <template x-for="(p, idx) in pageNumbers()" :key="idx">
+                            <span style="display:contents">
+                                <span x-show="p === '…'" class="fdx-pg-gap">…</span>
+                                <button x-show="p !== '…'" type="button" class="fdx-pg" :class="p === page ? 'is-active' : ''"
+                                    :aria-current="p === page ? 'page' : null" @click="goPage(p)" x-text="p"></button>
+                            </span>
+                        </template>
+                        <button type="button" class="fdx-pg arrow" :disabled="page === totalPages()" @click="goPage(page + 1)" aria-label="Next page">
+                            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>
+                        </button>
+                    </nav>
+
+                    <!-- "Not listed?" CTA -->
+                    <div class="fd-listme fdx-listme" x-show="pageItems().length > 0">
+                        <div class="fd-listme-inner">
+                            <div>
+                                <h3>Are you a doctor not listed here?</h3>
+                                <p>Add your clinic in a minute — we'll review and get back to you.</p>
+                            </div>
+                            <a class="fd-listme-btn" href="<?= e(ecp_portal_url('/register')) ?>">List my clinic</a>
+                        </div>
+                    </div>
                 </div>
-            </div>
-
-            <!-- Pagination -->
-            <div class="fd-pager" x-show="totalPages() > 1">
-                <button type="button" class="fd-pg" :disabled="page === 1" @click="goPage(page - 1)">← Prev</button>
-                <template x-for="(p, idx) in pageNumbers()" :key="idx">
-                    <span style="display:contents">
-                        <span x-show="p === '…'" class="fd-pg-ellipsis">…</span>
-                        <button x-show="p !== '…'" type="button" class="fd-pg" :class="p === page ? 'is-active' : ''" @click="goPage(p)" x-text="p"></button>
-                    </span>
-                </template>
-                <button type="button" class="fd-pg" :disabled="page === totalPages()" @click="goPage(page + 1)">Next →</button>
-            </div>
-
-            <div class="fd-page-info" x-show="filteredResults().length > 0">
-                Showing
-                <strong x-text="((page - 1) * pageSize) + 1"></strong>–<strong x-text="Math.min(page * pageSize, filteredResults().length)"></strong>
-                of <strong x-text="filteredResults().length.toLocaleString()"></strong>
             </div>
 
             <!-- ============================================================
@@ -943,18 +832,6 @@ require __DIR__ . '/partials/header.php';
                             </select>
                         </label>
 
-                        <!-- Availability -->
-                        <label class="fd-sheet-field">
-                            <span class="fd-sheet-ico">📅</span>
-                            <span class="fd-sheet-lbl">Availability</span>
-                            <select x-model="avail" class="fd-sheet-select">
-                                <option value="any">Any</option>
-                                <option value="today">Today</option>
-                                <option value="tomorrow">Today or tomorrow</option>
-                                <option value="week">Within a week</option>
-                            </select>
-                        </label>
-
                         <!-- Video consult -->
                         <label class="fd-sheet-field">
                             <span class="fd-sheet-ico">🎥</span>
@@ -964,17 +841,6 @@ require __DIR__ . '/partials/header.php';
                                 x-effect="$el.value = video ? 'yes' : 'any'">
                                 <option value="any">Any</option>
                                 <option value="yes">Video available</option>
-                            </select>
-                        </label>
-
-                        <!-- Gender -->
-                        <label class="fd-sheet-field">
-                            <span class="fd-sheet-ico">⚧</span>
-                            <span class="fd-sheet-lbl">Gender</span>
-                            <select x-model="gender" class="fd-sheet-select">
-                                <option value="any">Any</option>
-                                <option value="F">Female</option>
-                                <option value="M">Male</option>
                             </select>
                         </label>
 
@@ -1112,6 +978,85 @@ require __DIR__ . '/partials/header.php';
         </div>
     </section>
 
+    <?php
+    // ---- "Available in 50+ Cities" banner (replaces the footer's city blocks on this page) ----
+    $fdxCityTop  = ['Ahmedabad', 'Surat', 'Vadodara', 'Rajkot', 'Gandhinagar', 'Bhavnagar', 'Jamnagar', 'Anand'];
+    $fdxCityMore = ['Mumbai', 'Pune', 'Delhi', 'Bengaluru', 'Hyderabad', 'Chennai', 'Kolkata', 'Jaipur', 'Indore',
+                    'Bhopal', 'Lucknow', 'Noida', 'Gurgaon', 'Nagpur', 'Nashik', 'Udaipur', 'Jodhpur', 'Chandigarh',
+                    'Patna', 'Ranchi', 'Kochi', 'Coimbatore', 'Visakhapatnam', 'Varanasi'];
+    try {
+        $fdxCityLinks = ecp_presence_city_links(array_merge($fdxCityTop, $fdxCityMore)) ?: [];
+    } catch (\Throwable $e) {
+        error_log('[fdx-cities] ' . $e->getMessage());
+        $fdxCityLinks = [];
+    }
+    $fdxCityHref = static fn (string $c): string => $fdxCityLinks[$c] ?? ('/find-a-doctor?city=' . rawurlencode($c));
+    $fdxPin = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>';
+    $hideFooterCities = true;
+    ?>
+    <section class="fdx-cities" x-data="{ more: false }" aria-labelledby="fdx-cities-title">
+        <div class="fdx-wrap">
+            <div class="fdx-cities-card">
+                <div class="fdx-cities-head">
+                    <svg class="fdx-cities-pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.5 15.2 12 22 12 22s7.5-6.8 7.5-12.5A7.5 7.5 0 0 0 12 2z" fill="currentColor"/><circle cx="12" cy="9.5" r="2.8" fill="#fff"/></svg>
+                    <div>
+                        <h2 id="fdx-cities-title">Available in <span>50+ Cities</span></h2>
+                        <p>Find trusted doctors near you, across Gujarat and major Indian cities.</p>
+                    </div>
+                </div>
+
+                <!-- Decorative skyline -->
+                <svg class="fdx-skyline" viewBox="0 0 420 110" aria-hidden="true">
+                    <g fill="#bfe6d2">
+                        <rect x="0" y="104" width="420" height="6" rx="3"/>
+                        <circle cx="24" cy="78" r="18"/><rect x="22" y="86" width="4" height="20"/>
+                        <circle cx="52" cy="86" r="12"/><rect x="50" y="92" width="4" height="14"/>
+                    </g>
+                    <g fill="#9fd8bb">
+                        <rect x="80" y="70" width="70" height="36" rx="2"/>
+                        <path d="M88 70a10 10 0 0 1 20 0zM122 70a10 10 0 0 1 20 0z"/>
+                        <rect x="160" y="18" width="20" height="88"/>
+                        <path d="M160 18l10-16 10 16z"/>
+                        <rect x="190" y="62" width="64" height="44"/>
+                        <path d="M196 62a26 22 0 0 1 52 0z"/>
+                        <rect x="270" y="56" width="16" height="50"/>
+                        <path d="M270 56a8 10 0 0 1 16 0z"/>
+                        <rect x="296" y="74" width="80" height="32"/>
+                        <path d="M312 74a24 22 0 0 1 48 0z"/>
+                        <rect x="384" y="60" width="12" height="46"/>
+                        <path d="M384 60a6 8 0 0 1 12 0z"/>
+                    </g>
+                    <g fill="#fff" opacity=".85">
+                        <path d="M92 106v-14a6 6 0 0 1 12 0v14zM126 106v-14a6 6 0 0 1 12 0v14z"/>
+                        <path d="M214 106v-18a8 8 0 0 1 16 0v18z"/>
+                        <rect x="166" y="34" width="8" height="10" rx="4"/><rect x="166" y="54" width="8" height="10" rx="4"/>
+                        <path d="M330 106v-14a6 6 0 0 1 12 0v14z"/>
+                    </g>
+                    <g fill="#7cc8a2">
+                        <circle cx="404" cy="84" r="14"/><rect x="402" y="92" width="4" height="14"/>
+                    </g>
+                </svg>
+
+                <ul class="fdx-city-chips">
+                    <?php foreach ($fdxCityTop as $c): ?>
+                        <li><a class="fdx-city-chip" href="<?= e($fdxCityHref($c)) ?>"><?= $fdxPin ?><?= e($c) ?></a></li>
+                    <?php endforeach; ?>
+                    <li>
+                        <button type="button" class="fdx-city-all" @click="more = !more" :aria-expanded="more" aria-controls="fdx-city-more">
+                            <span x-text="more ? 'Show Less' : 'View All Cities'">View All Cities</span>
+                            <svg viewBox="0 0 24 24" aria-hidden="true" :class="more ? 'rot' : ''"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+                        </button>
+                    </li>
+                </ul>
+                <ul class="fdx-city-chips fdx-city-more" id="fdx-city-more" x-show="more" x-transition.opacity x-cloak>
+                    <?php foreach ($fdxCityMore as $c): ?>
+                        <li><a class="fdx-city-chip" href="<?= e($fdxCityHref($c)) ?>"><?= $fdxPin ?><?= e($c) ?></a></li>
+                    <?php endforeach; ?>
+                </ul>
+            </div>
+        </div>
+    </section>
+
 </div>
 
 <script>
@@ -1184,6 +1129,40 @@ require __DIR__ . '/partials/header.php';
             // bottom-sheet filter panel binds to the SAME filter state above.
             mFilterOpen: false,   // filter bottom sheet
             mLocOpen: false,      // location field revealed by the pin button
+            // Desktop redesign state
+            cat: 'all',           // open specialty category tab
+            sideAcOpen: false,    // sidebar location autocomplete
+            FEE_CAP: 5000,
+            feeMin: 0,
+            feeMax: 5000,
+            consult: ['in_person'],   // in_person | video | tele
+            expBands: [],
+            EXP_BANDS: [
+                { id: '0-5',   label: '0 – 5 Years',   min: 0,  max: 5 },
+                { id: '5-10',  label: '5 – 10 Years',  min: 5,  max: 10 },
+                { id: '10-15', label: '10 – 15 Years', min: 10, max: 15 },
+                { id: '15+',   label: '15+ Years',     min: 15, max: Infinity },
+            ],
+            categories: [
+                { id: 'all', label: 'All Specialties', specs: [],
+                  icon: '<svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg>' },
+                { id: 'medical', label: 'Medical',
+                  specs: ['gp', 'family_medicine', 'cardio', 'diabetology', 'endocrinology', 'gastro', 'hepatology', 'pulmonology', 'nephrology', 'allergy', 'rheumatology', 'neuro', 'psychiatrist', 'derma', 'eye', 'ent', 'urologist', 'oncology', 'hematology'],
+                  icon: '<svg viewBox="0 0 24 24"><path d="M6 3v6a5 5 0 0 0 10 0V3"/><path d="M11 14v2a5 5 0 0 0 10 0v-2"/><circle cx="21" cy="12" r="2"/></svg>' },
+                { id: 'surgical', label: 'Surgical',
+                  specs: ['general_surgery', 'ortho', 'neurosurgery', 'spine', 'gi_surgery', 'plastic_surgery', 'bariatric', 'vascular', 'critical_care', 'radiology'],
+                  icon: '<svg viewBox="0 0 24 24"><path d="M14 4l6 6-9.5 9.5a2.1 2.1 0 0 1-3 0l-3-3a2.1 2.1 0 0 1 0-3z"/><path d="M4 20l3-3"/></svg>' },
+                { id: 'dental', label: 'Dental',
+                  specs: ['dental', 'orthodontist', 'endodontist', 'prosthodontist', 'implantologist', 'pediatric_dentist'],
+                  icon: '<svg viewBox="0 0 24 24"><path d="M12 5.5C10.5 4 8.5 3.5 7 3.5 4.5 3.5 3 5.5 3 8c0 3 1.5 5 2 8 .4 2.5 1 4.5 2.5 4.5S9.5 18 10 16c.4-1.4 1-2 2-2s1.6.6 2 2c.5 2 1 4.5 2.5 4.5S18.6 18.5 19 16c.5-3 2-5 2-8 0-2.5-1.5-4.5-4-4.5-1.5 0-3.5.5-5 2z"/></svg>' },
+                { id: 'wellness', label: 'Wellness',
+                  specs: ['ayurveda', 'homeopathy', 'naturopathy', 'siddha', 'unani', 'physio', 'dietitian', 'psychologist', 'acupuncturist', 'sports_medicine', 'pain_management', 'cosmetology', 'trichology', 'audiologist', 'speech'],
+                  icon: '<svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-14 15-15-1 10-7 15-15 15z"/><path d="M5 19c3-4 6-7 10-9"/></svg>' },
+                { id: 'women', label: "Women's Health", specs: ['gyno', 'fertility'],
+                  icon: '<svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="5"/><path d="M12 14v7M9 18h6"/></svg>' },
+                { id: 'children', label: "Children's Health", specs: ['peds', 'pediatric_dentist'],
+                  icon: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 10.5h.01M15 10.5h.01"/><path d="M9.5 14.5c1.4 1.3 3.6 1.3 5 0"/><path d="M12 3.5c-1 1.5-.5 3 1 3"/></svg>' },
+            ],
             // Geolocation
             userLoc: null,
             maxDistanceKm: 0,
@@ -1392,6 +1371,57 @@ require __DIR__ . '/partials/header.php';
                 }
             },
 
+            // ---- Redesign helpers ----
+            runSearch() {
+                this.acOpen = false;
+                this.sideAcOpen = false;
+                this.refresh();
+                const el = document.querySelector('.fd-main');
+                if (el) window.scrollTo({
+                    top: el.getBoundingClientRect().top + window.scrollY - 80,
+                    behavior: 'smooth'
+                });
+            },
+
+            pickLocation(item) {
+                this.loc = item.label;
+                this.locValue = item.value;
+                if (item.value.country && item.value.country !== this.country) this.country = item.value.country;
+                this.acOpen = false;
+            },
+
+            // Highlighted tab: the open one, else the category holding the current specialty.
+            activeCategory() {
+                if (this.cat !== 'all') return this.cat;
+                if (this.spec === 'all') return 'all';
+                const c = this.categories.find(c => c.specs.includes(this.spec));
+                return c ? c.id : 'all';
+            },
+
+            pickCategory(id) {
+                if (id === 'all') {
+                    this.cat = 'all';
+                    this.setSpec('all');
+                    return;
+                }
+                this.cat = (this.cat === id) ? 'all' : id;
+            },
+
+            catSpecs() {
+                const c = this.categories.find(c => c.id === this.cat);
+                if (!c) return [];
+                return c.specs.map(id => this.specialties.find(s => s.id === id)).filter(Boolean);
+            },
+
+            // Tag pills on a card: specialty, video, languages — max 3 shown.
+            cardTags(d) {
+                const all = [];
+                if (d.video) all.push('Video consult');
+                (d.langs || []).forEach(l => { if (l && !all.includes(l)) all.push(l); });
+                if (d.is_claimed) all.push('Claimed profile');
+                return { shown: all.slice(0, 3), more: Math.max(0, all.length - 3) };
+            },
+
             setSpec(nextSpec) {
                 this.acOpen = false;
                 if (this.spec === nextSpec) {
@@ -1504,17 +1534,14 @@ require __DIR__ . '/partials/header.php';
             },
 
             // Client-side filters layered on top of server results. Only used for
-            // features the API doesn't support yet (video, gender, lang, avail).
-            // These rarely match in real data, so they almost never reduce the list.
+            // features the API doesn't support yet (video, lang).
+            // Gender, experience, fees and availability filters were removed:
+            // the directory doesn't populate that data, so they never worked.
             _applyClientFilters(list) {
+                const remoteOnly = this.consult.length > 0 && !this.consult.includes('in_person');
                 return list.filter(d => {
-                    if (this.video && !d.video) return false;
-                    if (this.gender !== 'any' && d.gender !== this.gender) return false;
+                    if ((this.video || remoteOnly) && !d.video) return false;
                     if (this.lang !== 'any' && (!d.langs || !d.langs.includes(this.lang))) return false;
-                    if (this.avail !== 'any' && d.next) {
-                        if (this.avail === 'today' && d.next.when !== 'today') return false;
-                        if (this.avail === 'tomorrow' && !(d.next.when === 'today' || d.next.when === 'tomorrow')) return false;
-                    }
                     return true;
                 });
             },
@@ -1589,12 +1616,11 @@ require __DIR__ . '/partials/header.php';
             },
 
             activeFilterCount() {
-                return (this.avail !== 'any' ? 1 : 0) +
-                    (this.video ? 1 : 0) +
-                    (this.gender !== 'any' ? 1 : 0) +
+                return (this.video ? 1 : 0) +
                     (this.minRating > 0 ? 1 : 0) +
                     (this.lang !== 'any' ? 1 : 0) +
-                    (this.maxDistanceKm > 0 ? 1 : 0);
+                    (this.maxDistanceKm > 0 ? 1 : 0) +
+                    ((this.consult.length === 1 && this.consult[0] === 'in_person') || !this.consult.length ? 0 : 1);
             },
 
             activeSearchCount() {
@@ -1620,6 +1646,11 @@ require __DIR__ . '/partials/header.php';
                 this.gender = 'any';
                 this.minRating = 0;
                 this.lang = 'any';
+                this.feeMin = 0;
+                this.feeMax = this.FEE_CAP;
+                this.consult = ['in_person'];
+                this.expBands = [];
+                this.cat = 'all';
                 this.page = 1;
                 localStorage.removeItem('fd:loc');
                 localStorage.removeItem('fd:maxDistKm');

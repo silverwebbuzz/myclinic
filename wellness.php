@@ -242,30 +242,41 @@ require __DIR__ . '/partials/header.php';
 
 <?php else: ?>
   <section class="wh-hero">
-    <div class="wrap">
-      <span class="eyebrow">eClinicPro Wellness Hub</span>
-      <h1>Eat well, move more, and find free health camps near you</h1>
-      <p class="ht-lede">Healthy recipes, simple exercises, everyday tips and videos from trusted Health Creators — plus free health camps and events in your city. Every post is reviewed by the eClinicPro team before it goes live.</p>
-      <form class="ht-search" method="get" action="/wellness/search" role="search">
-        <input type="search" name="q" placeholder="Search recipes, exercises, camps, a city…" aria-label="Search the Wellness Hub">
-        <button class="btn btn-primary" type="submit">Search</button>
-      </form>
+    <div class="wrap wh-hero-inner">
+      <div class="wh-hero-copy">
+        <span class="eyebrow">eClinicPro Wellness Hub</span>
+        <h1>Eat well, move more, and find <span class="wh-hl">free health camps</span> near you</h1>
+        <p class="ht-lede">Healthy recipes, simple exercises, everyday tips and videos from trusted Health Creators — plus free health camps and events in your city. Every post is reviewed by the eClinicPro team before it goes live.</p>
+        <form class="ht-search wh-hero-search" method="get" action="/wellness/search" role="search">
+          <?= ecp_wh_icon('search', 18) ?>
+          <input type="search" name="q" placeholder="Search recipes, exercises, camps, a city…" aria-label="Search the Wellness Hub">
+          <button class="btn btn-primary" type="submit">Search</button>
+        </form>
+      </div>
+      <nav class="wh-hero-pills" aria-label="Explore the Wellness Hub">
+        <a href="/wellness/recipes"><?= ecp_wh_icon('bowl', 18) ?>Healthy Recipes</a>
+        <a href="/wellness/exercises"><?= ecp_wh_icon('run', 18) ?>Simple Exercises</a>
+        <a href="/wellness/camps"><?= ecp_wh_icon('calendar', 18) ?>Free Health Camps</a>
+        <a href="#creators"><?= ecp_wh_icon('people', 18) ?>Trusted Health Creators</a>
+      </nav>
     </div>
   </section>
 
-  <div class="wrap ht-listing">
+  <div class="wrap ht-listing wh-home">
     <section>
       <div class="wh-section-head">
-        <h2>Upcoming free health camps</h2>
-        <?php if ($campCities): ?>
-          <form method="get" action="/wellness" onsubmit="event.preventDefault(); location.href = '/wellness' + (this.city.value ? '?city=' + this.city.value : '') + '#camps';">
-            <select name="city" aria-label="City" onchange="this.form.requestSubmit ? this.form.requestSubmit() : this.form.submit()">
-              <option value="">All cities</option>
-              <?php foreach ($campCities as $c): ?><option value="<?= e($c['slug']) ?>" <?= $city === $c['slug'] ? 'selected' : '' ?>><?= e($c['name']) ?></option><?php endforeach; ?>
-            </select>
-          </form>
-        <?php endif; ?>
-        <a href="/wellness/camps<?= $city ? '/' . e($city) : '' ?>" id="camps">All free camps →</a>
+        <h2><?= ecp_wh_icon('calendar', 26) ?>Upcoming free health camps</h2>
+        <div class="wh-section-tools">
+          <?php if ($campCities): ?>
+            <form method="get" action="/wellness" onsubmit="event.preventDefault(); location.href = '/wellness' + (this.city.value ? '?city=' + this.city.value : '') + '#camps';">
+              <select name="city" aria-label="City" onchange="this.form.requestSubmit ? this.form.requestSubmit() : this.form.submit()">
+                <option value="">All cities</option>
+                <?php foreach ($campCities as $c): ?><option value="<?= e($c['slug']) ?>" <?= $city === $c['slug'] ? 'selected' : '' ?>><?= e($c['name']) ?></option><?php endforeach; ?>
+              </select>
+            </form>
+          <?php endif; ?>
+          <a href="/wellness/camps<?= $city ? '/' . e($city) : '' ?>" id="camps">All free camps →</a>
+        </div>
       </div>
       <?php if ($camps['rows']): ?>
         <div class="we-grid"><?php foreach ($camps['rows'] as $r) ecp_we_card($r); ?></div>
@@ -274,36 +285,47 @@ require __DIR__ . '/partials/header.php';
       <?php endif; ?>
     </section>
 
-    <?php foreach (ECP_HT_TYPES as $t => $m): if (!$sections[$t]['rows']) { continue; } ?>
-      <section class="wh-section">
+    <?php
+    $whSectionIcons = ['recipe' => 'bowl', 'exercise' => 'run', 'tip' => 'bulb', 'video' => 'play'];
+    foreach (ECP_HT_TYPES as $t => $m): if (!$sections[$t]['rows']) { continue; } ?>
+      <section class="wh-section wh-section-<?= e($t) ?>">
         <div class="wh-section-head">
-          <h2><?= e($m['plural']) ?></h2>
+          <h2><?= ecp_wh_icon($whSectionIcons[$t] ?? 'bulb', 26) ?><?= e($m['plural']) ?></h2>
           <a href="<?= e(ecp_ht_section_url($t)) ?>">All <?= e(strtolower($m['plural'])) ?> →</a>
         </div>
-        <div class="ht-grid"><?php foreach ($sections[$t]['rows'] as $r) ecp_ht_card($r); ?></div>
+        <div class="ht-grid <?= $t === 'tip' ? 'wh-tips' : '' ?>"><?php foreach ($sections[$t]['rows'] as $r) ecp_ht_card($r, false); ?></div>
       </section>
     <?php endforeach; ?>
 
     <?php if ($eventsUp['rows']): ?>
       <section class="wh-section">
-        <div class="wh-section-head"><h2>Health events</h2><a href="/wellness/events">All events →</a></div>
+        <div class="wh-section-head"><h2><?= ecp_wh_icon('calendar', 26) ?>Health events</h2><a href="/wellness/events">All events →</a></div>
         <div class="we-grid"><?php foreach ($eventsUp['rows'] as $r) ecp_we_card($r); ?></div>
       </section>
     <?php endif; ?>
 
-    <?php if ($creators): ?>
-      <section class="wh-section">
-        <div class="wh-section-head"><h2>Health Creators</h2></div>
-        <div class="wh-creators">
-          <?php foreach ($creators as $c): $b = wh_badge($c); ?>
-            <a class="wh-creator" href="/wellness/creators/<?= e($c['slug']) ?>">
-              <span class="ht-avatar ht-avatar-sm" style="width:48px;height:48px">
-                <?php if (!empty($c['avatar_path'])): ?><img src="<?= e(ecp_we_avatar_url((string) $c['slug'])) ?>" alt="" loading="lazy"><?php else: ?><span><?= e(mb_strtoupper(mb_substr((string) $c['display_name'], 0, 1))) ?></span><?php endif; ?>
-              </span>
-              <span><strong><?= e($c['display_name']) ?></strong>
-                <small><?= $b ? '✓ ' . e($b) : e(WH_TYPE_SHORT[$c['creator_type']] ?? '') ?><?= $c['city'] ? ' · ' . e($c['city']) : '' ?></small></span>
-            </a>
-          <?php endforeach; ?>
+    <?php if ($creators): $lead = $creators[0]; $others = array_slice($creators, 1, 5); $leadBadge = wh_badge($lead); ?>
+      <section class="wh-section" id="creators">
+        <div class="wh-section-head"><h2><?= ecp_wh_icon('people', 26) ?>Health Creators</h2></div>
+        <div class="wh-creators-strip">
+          <a class="wh-creator-lead" href="/wellness/creators/<?= e($lead['slug']) ?>">
+            <span class="ht-avatar wh-creator-logo">
+              <?php if (!empty($lead['avatar_path'])): ?><img src="<?= e(ecp_we_avatar_url((string) $lead['slug'])) ?>" alt="" loading="lazy"><?php else: ?><span><?= e(mb_strtoupper(mb_substr((string) $lead['display_name'], 0, 1))) ?></span><?php endif; ?>
+            </span>
+            <span><strong><?= e($lead['display_name']) ?><?= $leadBadge ? ' <span class="wh-tick" title="' . e($leadBadge) . '">✓</span>' : '' ?></strong>
+              <small><?= e($leadBadge ?: (WH_TYPE_SHORT[$lead['creator_type']] ?? '')) ?><?= $lead['city'] ? ' · ' . e($lead['city']) : '' ?></small></span>
+          </a>
+          <div class="wh-creator-faces">
+            <?php foreach ($others as $i => $c): $img = !empty($c['avatar_path']) ? ecp_we_avatar_url((string) $c['slug']) : null; ?>
+              <a href="/wellness/creators/<?= e($c['slug']) ?>" title="<?= e($c['display_name']) ?>" class="ht-avatar">
+                <?php if ($img): ?><img src="<?= e($img) ?>" alt="<?= e($c['display_name']) ?>" loading="lazy"><?php else: ?><span><?= e(mb_strtoupper(mb_substr((string) $c['display_name'], 0, 1))) ?></span><?php endif; ?>
+              </a>
+            <?php endforeach; ?>
+            <?php for ($i = count($others); $i < 3; $i++): $img = ecp_wh_stock_img('creator', $i); ?>
+              <?php if ($img): ?><span class="ht-avatar" aria-hidden="true"><img src="<?= e($img) ?>" alt="" loading="lazy"></span><?php endif; ?>
+            <?php endfor; ?>
+          </div>
+          <p class="wh-creators-note">Get health tips, fitness plans and wellness updates from <a href="/wellness/search">trusted Health Creators</a>.</p>
         </div>
       </section>
     <?php endif; ?>
@@ -313,7 +335,8 @@ require __DIR__ . '/partials/header.php';
         <h2>Share your healthy recipes, workouts or health camps</h2>
         <p>Fitness coaches, dietitians, doctors, hospitals, NGOs and organisers can become Health Creators. Listing free health camps is always free.</p>
       </div>
-      <a class="btn btn-primary" href="<?= e($creatorJoinUrl) ?>">Become a Health Creator →</a>
+      <a class="btn wh-btn-yellow" href="<?= e($creatorJoinUrl) ?>">Become a Health Creator →</a>
+      <img class="wh-become-img" src="/assets/img/wellness/become-doctor.webp" alt="" loading="lazy" width="120" height="120">
     </aside>
 
     <?php if (!$viewer) { require __DIR__ . '/partials/wellness_signup_card.php'; } ?>

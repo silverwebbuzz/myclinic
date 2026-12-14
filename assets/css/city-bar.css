@@ -1,0 +1,48 @@
+/* =====================================================================
+   "Doctors near you" city chip bar (partials/city-bar.php, above the footer on every page).
+   "All cities" toggles the #nc-more panel of extra cities.
+   ===================================================================== */
+
+.nc-section { --nc-green: #1aa37a; --nc-green-d: #12805f; --nc-ink: #0f1f3d; position: relative; z-index: 2; padding: 28px 0 8px; background: #fff; }
+.nc-section svg { flex: none; }
+
+.nc-bar { display: flex; align-items: center; gap: 22px; padding: 16px 18px 16px 26px; border-radius: 22px; background: #fff; border: 1px solid #edf1f4; box-shadow: 0 10px 30px rgba(15, 31, 61, .07); }
+.nc-title { display: flex; align-items: center; gap: 14px; margin: 0; padding-right: 24px; border-right: 1.5px solid #e3e8ec; font-size: 21px; font-weight: 800; letter-spacing: -.4px; color: var(--nc-ink); white-space: nowrap; }
+.nc-title svg { width: 30px; height: 30px; color: var(--nc-green); }
+
+.nc-chips { display: flex; flex-wrap: wrap; gap: 10px; margin: 0; padding: 0; list-style: none; }
+.nc-bar .nc-chips { flex: 1; min-width: 0; gap: 8px; height: 46px; margin: -4px 0; padding: 4px 2px; overflow: hidden; }   /* one row; chips that do not fit wrap out of sight */
+.nc-bar.is-open .nc-chips { height: auto; }
+.nc-chip { display: inline-flex; align-items: center; padding: 9px 16px; border-radius: 980px; border: 1px solid #e1e7ec; background: #fff; box-shadow: 0 2px 6px rgba(15, 31, 61, .05); font-size: 15px; font-weight: 500; color: var(--nc-ink); white-space: nowrap; transition: border-color .15s, color .15s, background .15s, transform .15s; }
+.nc-chip:hover { border-color: var(--nc-green); background: #effaf5; color: var(--nc-green-d); transform: translateY(-1px); }
+
+.nc-all { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; padding: 10px 20px; border: 0; border-radius: 980px; background: #dcf5e9; color: var(--nc-green); font: inherit; font-size: 15.5px; font-weight: 800; white-space: nowrap; cursor: pointer; transition: background .15s, color .15s; }
+.nc-all svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s; }
+.nc-all:hover, .nc-all[aria-expanded="true"] { background: var(--nc-green); color: #fff; }
+.nc-all[aria-expanded="true"] svg { transform: rotate(-90deg); }
+
+.nc-more { margin-top: 12px; padding: 18px 22px; border-radius: 18px; background: #fff; border: 1px solid #edf1f4; box-shadow: 0 10px 30px rgba(15, 31, 61, .06); animation: nc-in .2s ease-out; }
+.nc-more[hidden] { display: none; }
+.nc-browse { display: inline-flex; align-items: center; gap: 6px; margin-top: 14px; font-size: 14.5px; font-weight: 700; color: var(--nc-green-d); }
+.nc-browse svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.nc-browse:hover { color: var(--nc-green); }
+@keyframes nc-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 1100px) {
+    .nc-bar { flex-wrap: wrap; gap: 14px; padding: 16px 18px; }
+    .nc-title { border-right: 0; padding-right: 0; }
+    .nc-all { order: 2; }
+    .nc-bar .nc-chips { order: 3; flex-basis: 100%; height: auto; margin: 0; padding: 0; overflow: visible; }
+}
+@media (max-width: 640px) {
+    .nc-section { padding-top: 20px; }
+    .nc-bar { gap: 12px; padding: 14px; }
+    .nc-title { font-size: 17px; gap: 8px; }
+    .nc-title svg { width: 24px; height: 24px; }
+    .nc-bar .nc-chips, .nc-bar.is-open .nc-chips { flex-wrap: nowrap; height: auto; overflow-x: auto; margin: 0 -14px; padding: 2px 14px 6px; scrollbar-width: none; }
+    .nc-bar .nc-chips::-webkit-scrollbar { display: none; }
+    .nc-chip { padding: 8px 15px; font-size: 14px; }
+    .nc-all { gap: 6px; padding: 8px 14px; font-size: 14px; }
+    .nc-all svg { width: 17px; height: 17px; }
+    .nc-more { padding: 16px; }
+}

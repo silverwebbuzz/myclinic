@@ -1,0 +1,88 @@
+/* =====================================================================
+   Home page — "Meet Our Expert Specialists" (index.php, #specialties).
+   Full-width off-white band; dark feature card on the left, 5 × 2 grid of
+   specialty cards on the right. Photos/icons: assets/img/specialties/.
+   ===================================================================== */
+
+.sp-section {
+  position: relative;
+  overflow: hidden;
+  padding: 80px 0 88px;
+  background:
+    radial-gradient(ellipse 520px 420px at 6% 22%, rgba(0, 0, 0, .028), transparent 70%),
+    radial-gradient(ellipse 600px 320px at 100% 0%, rgba(0, 0, 0, .025), transparent 70%),
+    #F7F7F4;
+  color: #0B0B0B;
+}
+
+/* ---------- Heading ---------- */
+.sp-head { text-align: center; max-width: 900px; margin: 0 auto; }
+.sp-eyebrow { display: inline-flex; align-items: center; gap: 18px; margin: 0; font-size: 15px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: #111; }
+.sp-eyebrow::before, .sp-eyebrow::after { content: ""; width: 44px; height: 2px; background: #111; }
+.sp-title { margin: 14px 0 0; font-size: clamp(32px, 4.4vw, 56px); font-weight: 800; letter-spacing: -1.5px; line-height: 1.08; color: #0B0B0B; }
+.sp-sub { margin: 14px auto 0; max-width: 800px; font-size: 18px; line-height: 1.55; color: #2A2A2A; }
+
+/* ---------- Layout ---------- */
+.sp-layout { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 1fr); gap: 18px; margin-top: 52px; align-items: stretch; }
+
+/* Dark feature card */
+.sp-feature { position: relative; display: flex; flex-direction: column; min-height: 100%; border-radius: 26px; overflow: hidden; color: #fff;
+  background: radial-gradient(ellipse 120% 70% at 80% 30%, #243231 0%, rgba(36,50,49,0) 60%), linear-gradient(160deg, #161D1F 0%, #0E1214 60%, #111618 100%);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .18); }
+.sp-feature-copy { position: relative; z-index: 1; padding: 34px 30px 0; }
+.sp-feature-num { margin: 0; font-size: 62px; font-weight: 800; line-height: 1; letter-spacing: -2px; }
+.sp-feature h3 { margin: 6px 0 0; font-size: 34px; font-weight: 700; line-height: 1.08; letter-spacing: -.8px; color: #fff; }
+.sp-feature-rule { display: block; width: 56px; height: 2px; margin: 22px 0 20px; background: rgba(255, 255, 255, .85); }
+.sp-feature p:not(.sp-feature-num) { margin: 0; font-size: 16.5px; line-height: 1.5; color: rgba(255, 255, 255, .9); }
+.sp-feature-btn { display: inline-flex; align-items: center; gap: 12px; margin-top: 24px; padding: 13px 20px; white-space: nowrap; border-radius: 980px; background: #fff; color: #111; font-size: 15px; font-weight: 700; box-shadow: 0 6px 18px rgba(0, 0, 0, .25); transition: transform .15s, background .15s; }
+.sp-feature-btn:hover { transform: translateY(-1px); background: #EEF7F2; color: #111; }
+.sp-feature-img { display: block; width: 100%; height: auto; margin-top: auto; padding-top: 18px;
+  -webkit-mask-image: radial-gradient(ellipse 95% 100% at 50% 100%, #000 50%, transparent 100%); mask-image: radial-gradient(ellipse 95% 100% at 50% 100%, #000 50%, transparent 100%); }
+
+/* Specialty cards: 5 × 2 */
+.sp-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 18px; }
+.sp-card { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 22px 12px 20px; border-radius: 20px; background: #fff; border: 1px solid rgba(0, 0, 0, .07); box-shadow: 0 2px 4px rgba(0, 0, 0, .02), 0 10px 26px rgba(0, 0, 0, .05); color: #111; transition: transform .2s, box-shadow .2s, border-color .2s; }
+.sp-card:hover { transform: translateY(-3px); border-color: rgba(15, 155, 110, .35); box-shadow: 0 16px 34px rgba(0, 0, 0, .09); }
+.sp-card-ic { display: block; width: 92px; height: 92px; border-radius: 50%; overflow: hidden; background: #F1F1F1; }
+.sp-card-ic img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.sp-card-title { margin-top: 16px; font-size: 18.5px; font-weight: 800; letter-spacing: -.3px; line-height: 1.2; }
+.sp-card-line { margin-top: 6px; font-size: 13.5px; line-height: 1.35; color: #333; }
+.sp-card-go { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; margin-top: auto; border-radius: 50%; border: 1.5px solid #D5D5D5; background: #fff; color: #111; box-shadow: 0 2px 6px rgba(0, 0, 0, .1); transition: background .15s, color .15s, border-color .15s; }
+.sp-card-line { margin-bottom: 16px; }
+.sp-card:hover .sp-card-go { background: #0B7F5A; border-color: #0B7F5A; color: #fff; }
+
+/* First card (Cardiology): photo on top, light grey body */
+.sp-card-photo { padding-top: 0; overflow: hidden; background: #F4F4F4; }
+.sp-card-hero { display: block; width: calc(100% + 24px); margin: 0 -12px; aspect-ratio: 346 / 184; overflow: hidden; }
+.sp-card-hero img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+.sp-card-photo:hover .sp-card-hero img { transform: scale(1.04); }
+.sp-card-photo .sp-card-title { margin-top: 14px; }
+
+/* ---------- Responsive ----------
+   10 cards only split evenly into 5 or 2 columns, so the grid is 5 → 2 (never 3 or 4). */
+@media (max-width: 1180px) {
+  .sp-layout { grid-template-columns: minmax(0, 1fr); margin-top: 40px; }
+  .sp-feature { flex-direction: row; min-height: 0; }
+  .sp-feature-copy { padding: 28px 24px 28px; flex: 1; }
+  .sp-feature-img { position: absolute; right: 0; bottom: 0; width: 55%; padding: 0; opacity: .55;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 50%); mask-image: linear-gradient(90deg, transparent 0%, #000 50%); }
+  .sp-feature-num { font-size: 48px; }
+  .sp-feature h3 { font-size: 28px; }
+  .sp-feature p:not(.sp-feature-num) { max-width: 380px; }
+}
+@media (max-width: 900px) {
+  .sp-section { padding: 56px 0 64px; }
+  .sp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .sp-eyebrow { font-size: 12.5px; gap: 12px; }
+  .sp-eyebrow::before, .sp-eyebrow::after { width: 28px; }
+  .sp-sub { font-size: 16px; }
+  .sp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .sp-card { padding: 16px 10px; border-radius: 16px; }
+  .sp-card-photo { padding-top: 0; }
+  .sp-card-hero { width: calc(100% + 20px); margin: 0 -10px; }
+  .sp-card-ic { width: 72px; height: 72px; }
+  .sp-card-title { font-size: 16px; }
+  .sp-card-line { font-size: 12.5px; }
+}

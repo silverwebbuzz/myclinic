@@ -59,9 +59,29 @@ $whcRender = static function (array $c, bool $isReply) use ($whcViewerId, $whcIs
 $GLOBALS['whcRenderRef'] = $whcRender;
 ?>
 <link rel="stylesheet" href="/assets/css/wellness-comments.css?v=<?= @filemtime(__DIR__ . '/../assets/css/wellness-comments.css') ?: 1 ?>">
+<?php if (!empty($whcCard)): require_once __DIR__ . '/wellness_ui.php'; ?>
+<section class="whc is-card" id="comments" x-data="whComments(<?= e(json_encode(['type' => $whcType, 'id' => (int) $whcId])) ?>)">
+  <h2><span class="whc-hic"><?= ecp_wh_icon('chat', 30) ?></span>Questions &amp; Comments <?= $whcCount ? '<span>(' . $whcCount . ')</span>' : '' ?></h2>
+  <div class="whc-intro">
+    <svg class="whc-art" viewBox="0 0 120 84" aria-hidden="true">
+      <rect x="44" y="22" width="68" height="44" rx="16" fill="#D8E9E2"/><path d="M92 64l10 14-2-14z" fill="#D8E9E2"/>
+      <circle cx="68" cy="44" r="4" fill="#9DB8AD"/><circle cx="82" cy="44" r="4" fill="#9DB8AD"/>
+      <rect x="4" y="4" width="70" height="44" rx="16" fill="#1aa37a"/><path d="M16 46l-6 16 18-16z" fill="#1aa37a"/>
+      <circle cx="26" cy="26" r="5" fill="#fff"/><circle cx="39" cy="26" r="5" fill="#fff"/><circle cx="52" cy="26" r="5" fill="#fff"/>
+    </svg>
+    <div class="whc-intro-copy">
+      <p>Answers here are general information, not medical advice. For your own symptoms or medicines, please talk to a doctor.</p>
+      <a href="/find-a-doctor"><?= ecp_wh_icon('search', 20) ?>Find a doctor near you →</a>
+    </div>
+    <?php if ($whcViewerId === null): ?>
+      <button type="button" class="btn btn-primary" aria-label="Sign in to ask a question or comment" onclick="window.ecpAuth ? window.ecpAuth.require('wellness_comment', () => location.reload()) : (location.href = '/patient')"><?= ecp_wh_icon('user', 20) ?>Sign in</button>
+    <?php endif; ?>
+  </div>
+<?php else: ?>
 <section class="whc" id="comments" x-data="whComments(<?= e(json_encode(['type' => $whcType, 'id' => (int) $whcId])) ?>)">
   <h2>Questions &amp; comments <?= $whcCount ? '<span>(' . $whcCount . ')</span>' : '' ?></h2>
   <p class="whc-banner">Answers here are general information, not medical advice. For your own symptoms or medicines, please talk to a doctor. <a href="/find-a-doctor">Find a doctor near you →</a></p>
+<?php endif; ?>
 
   <?php if ($whcViewerId !== null): ?>
     <form class="whc-form" @submit.prevent="send(0, $event.target)">
@@ -75,7 +95,7 @@ $GLOBALS['whcRenderRef'] = $whcRender;
         <button class="btn btn-primary" type="submit" :disabled="busy" x-text="kind === 'question' ? 'Ask' : 'Post'">Ask</button>
       </div>
     </form>
-  <?php else: ?>
+  <?php elseif (empty($whcCard)): ?>
     <div class="whc-signin">
       <span>Sign in free to ask a question or comment.</span>
       <button type="button" class="btn btn-primary" onclick="window.ecpAuth ? window.ecpAuth.require('wellness_comment', () => location.reload()) : (location.href = '/patient')">Sign in</button>

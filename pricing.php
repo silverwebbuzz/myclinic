@@ -47,12 +47,20 @@ $addons = [
     ['/assets/img/icon/clinic-network.png', 'Clinic Network', 'Add an extra branch under one account. Shared patient records, separate queues per branch.', '+₹999 / month per branch'],
 ];
 
+// "How it works" — icon key, number-free title, description.
 $steps = [
-    ['Verify phone', 'Enter your WhatsApp number.'],
-    ['Enter code', 'Confirm the 6-digit code we send.'],
-    ['Your details', 'Your name, clinic name and password.'],
-    ['Use it free', 'Every feature, ' . $trialText . '. No card needed.'],
-    ['Renew in panel', 'When the trial ends, pay ' . $priceLabel . ' + GST from Subscription.'],
+    ['user',     'Sign Up',            'Create your eClinicPro account in seconds — ' . $trialText . ', no card needed.'],
+    ['clinic',   'Set Up Clinic',      'Add your clinic details, logo and team.'],
+    ['people',   'Add Your Data',      'Import or add patients, services and schedules.'],
+    ['calendar', 'Start Using',        'Manage appointments, consultations, prescriptions & billing.'],
+    ['growth',   'Grow Your Practice', 'Save time, reduce costs and deliver a better patient experience.'],
+];
+$stepIcons = [
+    'user'     => '<circle cx="10" cy="8" r="4"/><path d="M3 20c0-3.9 3.1-7 7-7 1.4 0 2.7.4 3.8 1.1"/><path d="M19 14v6M16 17h6"/>',
+    'clinic'   => '<rect x="3" y="7" width="18" height="14" rx="1.5"/><path d="M8 7V3h8v4"/><path d="M12 4v3M10.5 5.5h3"/><path d="M7 11h2M15 11h2M7 15h2M15 15h2"/><path d="M10 21v-4h4v4"/>',
+    'people'   => '<circle cx="12" cy="8" r="3.2"/><path d="M6 20v-1a6 6 0 0 1 12 0v1"/><circle cx="5" cy="10" r="2.2"/><path d="M1.5 18a4 4 0 0 1 4-3.5"/><circle cx="19" cy="10" r="2.2"/><path d="M22.5 18a4 4 0 0 0-4-3.5"/>',
+    'calendar' => '<rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="m9 15 2 2 4-4"/>',
+    'growth'   => '<path d="M4 20v-4M9 20v-7M14 20v-5M19 20V10"/><path d="M4 12 10 7l4 3 7-6"/><path d="M16 4h5v5"/>',
 ];
 
 $faqs = [
@@ -268,38 +276,30 @@ require __DIR__ . '/partials/header.php';
     .pr-addon p { font-size: 13.5px; line-height: 1.6; color: #6b8a72; margin: 0 0 10px; }
     .pr-addon span { font-size: 14px; font-weight: 700; color: #0B7F5A; }
 
-    /* ── How signup works ── */
-    .pr-steps { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; max-width: 1080px; margin: 0 auto; counter-reset: prstep; }
-    .pr-step { position: relative; text-align: center; padding: 0 6px; }
-    .pr-step::before {
-        counter-increment: prstep;
-        content: counter(prstep);
-        display: grid;
-        place-items: center;
-        width: 46px;
-        height: 46px;
-        margin: 0 auto 14px;
-        border-radius: 50%;
-        background: #0F9B6E;
-        color: #fff;
-        font-weight: 700;
-        font-size: 17px;
-        position: relative;
-        z-index: 1;
-        box-shadow: 0 0 0 6px #e8f6ef;
-    }
-    .pr-step:not(:last-child)::after {
-        content: '';
-        position: absolute;
-        top: 23px;
-        left: calc(50% + 30px);
-        right: calc(-50% + 30px);
-        height: 2px;
-        background: repeating-linear-gradient(90deg, #a8d8be 0 6px, transparent 6px 12px);
-    }
-    .pr-step b { display: block; font-size: 15px; color: #0d1f12; margin-bottom: 4px; }
-    .pr-step p { font-size: 13px; color: #6b8a72; line-height: 1.55; margin: 0; }
-    .pr-steps-done { text-align: center; margin-top: 30px; font-size: 14.5px; color: #3a5742; }
+    /* ── How it works: step cards + device preview ── */
+    .pr-how { background: radial-gradient(900px 520px at 85% 60%, #e3f7ec 0%, rgba(227,247,236,0) 70%), linear-gradient(180deg, #f7fbf9 0%, #fff 100%); overflow: hidden; }
+    .pr-how-pill { display: inline-flex; align-items: center; gap: 10px; padding: 8px 20px 8px 8px; border-radius: 999px; background: #e3f5eb; color: #0d1f12; font-weight: 700; font-size: 16px; }
+    .pr-how-pill i { width: 30px; height: 30px; border-radius: 50%; background: #0F9B6E; display: grid; place-items: center; }
+    .pr-how .pr-head { max-width: 860px; }
+    .pr-how .pr-head h2 { font-size: clamp(28px, 4.4vw, 50px); }
+    .pr-how .pr-head h2 em { font-style: normal; color: #0F9B6E; }
+    .pr-how-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: center; max-width: 1200px; margin: 0 auto; }
+    .pr-steps { list-style: none; margin: 0; padding: 0 0 0 46px; position: relative; display: flex; flex-direction: column; gap: 20px; }
+    .pr-step { position: relative; display: flex; align-items: center; gap: 18px; background: rgba(255,255,255,.9); border: 1.5px solid #e3efe8; border-radius: 22px; padding: 16px 22px 16px 16px; box-shadow: 0 10px 30px rgba(13, 31, 18, .06); transition: transform .2s ease, box-shadow .2s ease; }
+    .pr-step:hover { transform: translateX(4px); box-shadow: 0 14px 34px rgba(15, 155, 110, .12); }
+    .pr-step::before { content: ""; position: absolute; z-index: 1; left: -28px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: #0F9B6E; box-shadow: 0 0 0 4px #fff; }
+    /* Curved dashed connector: a "(" arc from this step's dot to the next one's. */
+    .pr-step:not(:last-child)::after { content: ""; position: absolute; left: -45px; top: 50%; width: 24px; height: calc(100% + 20px); box-sizing: border-box; border: 2px dashed #5fbf8f; border-right: 0; border-radius: 100% 0 0 100% / 50% 0 0 50%; pointer-events: none; }
+    .pr-step-ic { width: 76px; height: 76px; flex-shrink: 0; border-radius: 50%; background: #e3f5eb; color: #0B7F5A; display: grid; place-items: center; }
+    .pr-step-ic svg { width: 36px; height: 36px; }
+    .pr-step-t { display: flex; align-items: baseline; gap: 12px; margin-bottom: 4px; }
+    .pr-step-t span { font-size: 17px; font-weight: 800; color: #0F9B6E; }
+    .pr-step b { font-size: 19px; font-weight: 800; color: #0d1f12; letter-spacing: -0.01em; }
+    .pr-step p { font-size: 14.5px; color: #4e6e56; line-height: 1.55; margin: 0; }
+    .pr-how-visual { position: relative; }
+    .pr-how-visual::before { content: ""; position: absolute; inset: 6% -4% 0 8%; border-radius: 48% 52% 46% 54%; background: #d5f2e2; opacity: .7; z-index: 0; }
+    .pr-how-visual img { position: relative; z-index: 1; display: block; width: 100%; height: auto; filter: drop-shadow(0 30px 40px rgba(13, 31, 18, .16)); }
+    .pr-steps-done { text-align: center; margin-top: 40px; font-size: 14.5px; color: #3a5742; }
     .pr-steps-done b { color: #0B7F5A; }
 
     /* ── FAQ ── */
@@ -334,8 +334,8 @@ require __DIR__ . '/partials/header.php';
 
     @media (max-width: 1000px) {
         .pr-inc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-        .pr-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
-        .pr-step::after { display: none; }
+        .pr-how-grid { grid-template-columns: 1fr; gap: 36px; }
+        .pr-how-visual { max-width: 680px; margin: 0 auto; order: -1; }
     }
     @media (max-width: 760px) {
         .pr-hero { padding: 100px 0 56px; }
@@ -346,7 +346,11 @@ require __DIR__ . '/partials/header.php';
     }
     @media (max-width: 480px) {
         .pr-inc-grid { grid-template-columns: 1fr; }
-        .pr-steps { grid-template-columns: 1fr; }
+        .pr-step { gap: 12px; padding: 12px 14px 12px 12px; border-radius: 18px; }
+        .pr-step-ic { width: 54px; height: 54px; }
+        .pr-step-ic svg { width: 26px; height: 26px; }
+        .pr-step b { font-size: 16px; }
+        .pr-step p { font-size: 13.5px; }
     }
 </style>
 
@@ -464,21 +468,32 @@ require __DIR__ . '/partials/header.php';
     </div>
 </section>
 
-<!-- ═══════ HOW SIGNUP WORKS ═══════ -->
-<section class="pr-section">
+<!-- ═══════ HOW IT WORKS ═══════ -->
+<section class="pr-section pr-how">
     <div class="wrap">
         <div class="pr-head reveal">
-            <p class="hp-eyebrow">How it works</p>
-            <h2>Up and running in 5 minutes</h2>
-            <p>Sign up in three quick steps, use everything <?= e($trialText) ?>, and renew from your panel when you're ready.</p>
+            <span class="pr-how-pill"><i aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="#fff"/></svg></i>How it works</span>
+            <h2>Get your clinic online in just <em>5 simple steps</em></h2>
+            <p>A quick and hassle-free setup to manage your clinic, patients and practice — all in one place.</p>
         </div>
-        <div class="pr-steps reveal">
-            <?php foreach ($steps as [$name, $desc]): ?>
-                <div class="pr-step">
-                    <b><?= e($name) ?></b>
-                    <p><?= e($desc) ?></p>
-                </div>
-            <?php endforeach; ?>
+        <div class="pr-how-grid">
+            <ol class="pr-steps reveal">
+                <?php foreach ($steps as $i => [$icon, $name, $desc]): ?>
+                    <li class="pr-step">
+                        <div class="pr-step-ic" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><?= $stepIcons[$icon] ?></svg>
+                        </div>
+                        <div>
+                            <div class="pr-step-t"><span><?= sprintf('%02d', $i + 1) ?></span><b><?= e($name) ?></b></div>
+                            <p><?= e($desc) ?></p>
+                        </div>
+                    </li>
+                <?php endforeach; ?>
+            </ol>
+            <div class="pr-how-visual reveal">
+                <img src="/assets/img/home/dk-dashboard.webp" width="1460" height="953" loading="lazy" decoding="async"
+                     alt="eClinicPro dashboard on a laptop and phone, showing today's appointments, queue status and completed visits">
+            </div>
         </div>
         <p class="pr-steps-done">✅ Account ready the moment you sign up — <b>start seeing patients today.</b></p>
     </div>

@@ -26,6 +26,7 @@ require_once __DIR__ . '/wellness_quota.php';
 
 require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/seo_slugs.php';
+require_once __DIR__ . '/wellness_ui.php';
 
 const ECP_HT_TERMS_VERSION  = '2026-10-09';
 const ECP_HT_PHOTO_MAX      = 5 * 1024 * 1024;   // 5 MB per photo
@@ -1157,23 +1158,29 @@ function ecp_ht_author_badge(array $row): ?string
 function ecp_ht_card(array $r, bool $showAuthor = true): void
 {
     $meta = ECP_HT_TYPES[$r['type']] ?? ECP_HT_TYPES['tip'];
-    $bits = [];
+    $bits = [];   // [icon, text]
     if ($r['type'] === 'recipe') {
         $mins = (int) $r['prep_minutes'] + (int) $r['cook_minutes'];
-        if ($mins) $bits[] = ecp_ht_minutes($mins);
-        if ($r['protein_g'] !== null) $bits[] = '~' . rtrim(rtrim((string) $r['protein_g'], '0'), '.') . ' g protein';
+        if ($mins) $bits[] = ['clock', ecp_ht_minutes($mins)];
+        if (!empty($r['difficulty'])) $bits[] = ['bars', ucfirst((string) $r['difficulty'])];
+        if ($r['protein_g'] !== null) $bits[] = ['', '~' . rtrim(rtrim((string) $r['protein_g'], '0'), '.') . ' g protein'];
     } elseif ($r['type'] === 'exercise') {
-        if ($r['duration_minutes']) $bits[] = ecp_ht_minutes((int) $r['duration_minutes']);
-        if ($r['difficulty']) $bits[] = ucfirst((string) $r['difficulty']);
+        if ($r['duration_minutes']) $bits[] = ['clock', ecp_ht_minutes((int) $r['duration_minutes'])];
+        if ($r['difficulty']) $bits[] = ['bars', ucfirst((string) $r['difficulty'])];
     }
     $video = ($r['type'] === 'video' || empty($r['cover_id'])) ? ecp_ht_video_embed($r['video_url'] ?? null) : null;
+    // No upload and no video thumbnail: a matching stock photo (real uploads always win).
+    $stock = (!$r['cover_id'] && !($video && $video['thumb']) && $r['type'] !== 'video')
+        ? ecp_wh_stock_img((string) $r['type'], (int) $r['id'], (string) $r['title']) : null;
     ?>
-    <a class="ht-card-item" href="<?= e(ecp_ht_post_url($r)) ?>">
+    <a class="ht-card-item ht-item-<?= e($r['type']) ?>" href="<?= e(ecp_ht_post_url($r)) ?>">
       <div class="ht-card-img ht-type-<?= e($r['type']) ?>">
         <?php if ($r['cover_id']): ?>
           <img src="<?= e(ecp_ht_image_url((int) $r['cover_id'])) ?>" alt="" loading="lazy">
         <?php elseif ($video && $video['thumb']): ?>
           <img src="<?= e($video['thumb']) ?>" alt="" loading="lazy">
+        <?php elseif ($stock): ?>
+          <img src="<?= e($stock) ?>" alt="" loading="lazy">
         <?php elseif ($r['type'] !== 'video'): ?>
           <span class="ht-card-ic"><?= $meta['icon'] ?></span>
         <?php endif; ?>
@@ -1181,11 +1188,12 @@ function ecp_ht_card(array $r, bool $showAuthor = true): void
         <span class="ht-card-kind"><?= e($meta['label']) ?></span>
       </div>
       <div class="ht-card-body">
+        <span class="ht-card-kind ht-card-kind-inline"><?= e($meta['label']) ?></span>
         <h3><?= e($r['title']) ?></h3>
         <?php if ($r['summary']): ?><p><?= e($r['summary']) ?></p><?php endif; ?>
         <div class="ht-card-meta">
-          <?php if ($showAuthor): ?><span>By <?= e($r['author_name']) ?><?= ecp_ht_author_badge($r) ? ' <span class="ht-verified" title="' . e((string) ecp_ht_author_badge($r)) . '">✓</span>' : '' ?></span><?php endif; ?>
-          <?php foreach ($bits as $b): ?><span><?= e($b) ?></span><?php endforeach; ?>
+          <?php if ($showAuthor): ?><span class="ht-card-author">By <?= e($r['author_name']) ?><?= ecp_ht_author_badge($r) ? ' <span class="ht-verified" title="' . e((string) ecp_ht_author_badge($r)) . '">✓</span>' : '' ?></span><?php endif; ?>
+          <?php foreach ($bits as [$ic, $b]): ?><span><?= $ic ? ecp_wh_icon($ic, 15) : '' ?><?= e($b) ?></span><?php endforeach; ?>
           <?php if ((int) ($r['save_count'] ?? 0) > 0): ?><span class="ht-card-saves">♥ <?= (int) $r['save_count'] ?></span><?php endif; ?>
         </div>
       </div>

@@ -1,0 +1,56 @@
+/* =====================================================================
+   Shared closing CTA — "Ready to run your clinic beautifully?"
+   partials/footer.php (shown on every page unless $hideFinalCta).
+   Photo: assets/img/home/cta-doctor.webp (its backdrop is blended into
+   the banner gradient with a mask).
+   ===================================================================== */
+
+.rc-section { padding: 56px 0 40px; background: linear-gradient(180deg, #fff 0%, #f3faf6 100%); }
+.rc-section svg { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+.rc-banner { position: relative; display: grid; grid-template-columns: 27% minmax(0, 1fr) auto; align-items: center; gap: 24px; min-height: 270px; padding: 0 44px 0 0; border-radius: 22px; overflow: hidden; color: #fff;
+    background:
+        radial-gradient(ellipse 40% 90% at 14% 70%, rgba(110, 196, 158, .55), rgba(110, 196, 158, 0) 70%),
+        linear-gradient(90deg, #5aa88a 0%, #2b7f6c 16%, #0f4d4a 30%, #0b3c40 62%, #0f4f4c 100%);
+    box-shadow: 0 24px 50px rgba(11, 60, 64, .22); }
+.rc-banner::after { content: ""; position: absolute; right: -80px; top: -60px; width: 360px; height: 360px; border-radius: 50%; background: radial-gradient(closest-side, rgba(52, 211, 153, .16), rgba(52, 211, 153, 0)); pointer-events: none; }
+
+.rc-photo { align-self: end; display: block; width: 100%; max-width: 300px; height: auto; margin-left: 4%;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 82%, transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 82%, transparent 100%); }
+
+.rc-copy { position: relative; z-index: 1; padding: 36px 0; text-align: center; }
+.rc-copy h2 { margin: 0; font-size: clamp(28px, 3.4vw, 44px); font-weight: 800; line-height: 1.12; letter-spacing: -1px; color: #fff; }
+.rc-copy h2 span { display: block; color: #6ee7b7; }
+.rc-copy p { margin: 16px 0 0; font-size: 16px; line-height: 1.6; color: rgba(255, 255, 255, .88); }
+.rc-ctas { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
+.rc-btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 980px; font-size: 15px; font-weight: 700; white-space: nowrap; transition: transform .15s, background .15s; }
+.rc-btn svg { width: 18px; height: 18px; }
+.rc-btn-primary { background: linear-gradient(90deg, #1aa37a, #22c08e); color: #fff; box-shadow: 0 10px 24px rgba(26, 163, 122, .4); }
+.rc-btn-primary:hover { color: #fff; transform: translateY(-1px); }
+.rc-btn-ghost { border: 1.5px solid rgba(255, 255, 255, .85); color: #fff; }
+.rc-btn-ghost:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+
+.rc-badges { position: relative; z-index: 1; display: grid; gap: 14px; margin: 0; padding: 0; list-style: none; }
+.rc-badges li { display: flex; align-items: center; gap: 12px; min-width: 170px; padding: 8px 18px 8px 8px; border-radius: 980px; background: rgba(255, 255, 255, .1); border: 1px solid rgba(255, 255, 255, .18); font-size: 13px; font-weight: 600; line-height: 1.3; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.rc-badges li:nth-child(2) { margin-left: 22px; }
+.rc-badges span { display: flex; align-items: center; justify-content: center; width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(140deg, #34d399, #12805f); flex: none; }
+.rc-badges svg { width: 22px; height: 22px; }
+
+@media (max-width: 1100px) {
+    .rc-banner { grid-template-columns: 30% minmax(0, 1fr); padding-right: 32px; }
+    .rc-badges { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: center; padding: 0 0 28px 32px; }
+    .rc-badges li:nth-child(2) { margin-left: 0; }
+}
+@media (max-width: 760px) {
+    .rc-section { padding: 40px 0 28px; }
+    .rc-banner { grid-template-columns: minmax(0, 1fr); padding: 0 20px 24px; background: linear-gradient(180deg, #2b7f6c 0%, #0f4d4a 34%, #0b3c40 100%); }
+    .rc-photo { order: 3; justify-self: center; max-width: 220px; margin: 0 0 -24px; }
+    .rc-copy { padding: 34px 0 0; }
+    .rc-copy p br { display: none; }
+    .rc-copy p { font-size: 15px; }
+    .rc-ctas { flex-direction: column; }
+    .rc-btn { justify-content: center; }
+    .rc-badges { padding: 0; }
+    .rc-badges li { min-width: 0; }
+}
