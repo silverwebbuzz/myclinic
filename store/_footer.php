@@ -1,4 +1,6 @@
 <?php /** Storefront footer: closes .st-page (opened in _header.php), store JS, then the MAIN SITE footer (which closes body/html). The login modal comes from partials/header.php. */ ?>
+<?php /* $storeHideTrust: only for pages that show the same medical + affiliate disclosures themselves (the homepage). */ ?>
+<?php if (empty($storeHideTrust)): ?>
 <!-- Store trust strip (the full site footer follows). -->
 <section class="st-trust">
   <div class="st-wrap st-trust-row">
@@ -12,6 +14,7 @@
   <!-- Affiliate disclosure (ASCI / Consumer Protection (E-Commerce) Rules): keep on every store page. -->
   <p class="st-wrap st-trust-aff">Some products marked "Ad · affiliate link" are sold on partner websites. We may earn a commission when you buy through these links, at no extra cost to you. Price, delivery and returns for those orders are handled by the partner website.</p>
 </section>
+<?php endif; ?>
 </div><!-- /.st-page -->
 
 <div x-data="{ msg: '', t: null }" @store-toast.window="msg = $event.detail; clearTimeout(t); t = setTimeout(() => msg = '', 3200)">

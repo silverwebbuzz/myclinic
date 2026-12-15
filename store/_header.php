@@ -4,6 +4,7 @@
  * login) + a store bar underneath (Health Store label, search, orders, wishlist, cart,
  * shop-by-need menu). Set before including:
  *   $storeTitle (string), $storeDesc (string), $storeCanonical (?string path),
+ *   $storeExtraHead (?string extra <head> HTML, e.g. a page stylesheet),
  *   $storeActive (?string nav slug), $storeJsonLd (?array), $storeQuery (?string search box value)
  * store/_footer.php closes the .st-page wrapper opened here, then renders the main site footer.
  */
@@ -27,6 +28,7 @@ if (!empty($storeCanonical)) {
     $canonicalUrl = ecp_site_url($storeCanonical);
 }
 $extraHead = '<link rel="stylesheet" href="/assets/css/store.css?v=' . (int) $cssBust . '">'
+    . ($storeExtraHead ?? '')
     . (!empty($storeJsonLd)
         ? "\n    " . '<script type="application/ld+json">' . json_encode($storeJsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) . '</script>'
         : '');

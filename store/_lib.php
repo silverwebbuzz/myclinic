@@ -708,6 +708,43 @@ function store_home_brands(): array
 }
 
 /**
+ * Visible-product count per "Shop by need" slug (subcategories included, each product counted once).
+ *
+ * @return array<string,int>
+ */
+function store_nav_counts(): array
+{
+    $db = ecp_db();
+    if (!$db) {
+        return [];
+    }
+    $byCategory = [];
+    try {
+        $rows = $db->query(
+            'SELECT npc.category_id, npc.product_id FROM store_product_categories npc
+              WHERE npc.product_id IN (SELECT p.id ' . store_visible_sql() . ')'
+        )->fetchAll();
+        foreach ($rows as $r) {
+            $byCategory[(int) $r['category_id']][(int) $r['product_id']] = true;
+        }
+    } catch (Throwable $e) {
+        error_log('[store_nav_counts] ' . $e->getMessage());
+
+        return [];
+    }
+    $counts = [];
+    foreach (store_nav() as $n) {
+        $products = [];
+        foreach (store_expand_categories($n['category_ids']) as $cid) {
+            $products += $byCategory[$cid] ?? [];
+        }
+        $counts[(string) $n['slug']] = count($products);
+    }
+
+    return $counts;
+}
+
+/**
  * Items in the visitor's cart, for the header badge. One cheap query; doesn't
  * boot the portal classes (full cart logic lives in App\Services\Store\CartService).
  */
