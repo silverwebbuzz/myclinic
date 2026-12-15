@@ -70,3 +70,26 @@ function ecp_wh_stock_img(string $kind, int $id, string $title = ''): ?string
     $rel = '/assets/img/wellness/' . $kind . '-' . $n . '.webp';
     return is_file(dirname(__DIR__) . $rel) ? $rel : null;
 }
+
+/**
+ * Stock photo for the top of a recipe / exercise page. Large versions exist for some titles;
+ * otherwise the card photo (436px wide) is used, and large = false tells the page to show it smaller.
+ *
+ * @return array{src: string, large: bool}|null
+ */
+function ecp_wh_stock_hero(string $kind, int $id, string $title): ?array
+{
+    $large = [
+        'recipe'   => ['ragi banana pancake' => 'recipe-ragi-pancakes'],
+        'exercise' => ['brisk walk' => 'exercise-brisk-walk'],
+    ];
+    foreach ($large[$kind] ?? [] as $word => $file) {
+        $rel = '/assets/img/wellness/' . $file . '.webp';
+        if (str_contains(strtolower($title), $word) && is_file(dirname(__DIR__) . $rel)) {
+            return ['src' => $rel, 'large' => true];
+        }
+    }
+    $src = ecp_wh_stock_img($kind, $id, $title);
+
+    return $src ? ['src' => $src, 'large' => false] : null;
+}

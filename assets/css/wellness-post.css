@@ -1,0 +1,207 @@
+/* =====================================================================
+   Wellness Hub — recipe + exercise posts (partials/wellness_post_rich.php).
+   Classes are hd-*. Loaded after health-tips.css on those posts only.
+   ===================================================================== */
+.ht-public.is-rich-recipe { background: #fafaf8; }
+.ht-public.is-rich-exercise { background: linear-gradient(100deg, #fafaf6 55%, #eaf6f1 100%); }
+.ht-article.is-rich { max-width: 1280px; padding-top: 28px; }
+.is-rich .ht-author-card { background: #fff; }
+.is-rich .whc { background: none; }
+
+.hd { --g: #1aa37a; --ln: #e3e5e2; --tx: #4b5450; color: #14201b; }
+.hd :is(h1, h2, h3, p, ul, ol, dl, dd, figure) { margin: 0; }
+.hd :is(ul, ol) { padding: 0; list-style: none; }
+.hd section { padding: 0; }
+.hd [hidden] { display: none !important; }
+.hd-ic { flex: none; color: var(--g); }
+.hd-box.is-warn .hd-ic { color: #c9761a; }   /* safety notice stays amber */
+.hd i { font-style: normal; }
+.hd :is(a, button, input):focus-visible { outline: 2px solid var(--g); outline-offset: 2px; }
+
+/* ---------- Head ---------- */
+.hd-head { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: center; gap: 32px 56px; }
+.hd-head.is-plain { grid-template-columns: minmax(0, 1fr); }
+.hd-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.hd-chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 13px; border: 1px solid var(--ln); border-radius: 999px; background: #fff; color: #2d3833; font-size: 13.5px; font-weight: 500; }
+a.hd-chip:hover { border-color: var(--g); }
+.is-recipe .hd-chip:is(.is-kind, .is-meal) { border-color: #f3dfb0; background: #fdf1d3; color: #7a4d0b; }
+.is-recipe .hd-chip.is-diet { border-color: #bfe8d4; background: #def5ea; color: #11623f; }
+.is-recipe .hd-chip.is-goal { border-color: #c5dcf7; background: #e2eefd; color: #1d4f91; }
+.is-recipe .hd-chip.is-kids { border-color: #f5cbdc; background: #fde6ef; color: #97265c; }
+.is-exercise .hd-chip.is-kind { border-color: #a9dfc9; background: #d8f3e7; color: #0d6b4f; }
+.hd h1 { margin: 18px 0 10px; font-size: clamp(32px, 3.9vw, 50px); font-weight: 600; letter-spacing: -.03em; line-height: 1.12; text-wrap: balance; }
+.hd.is-recipe h1 { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; letter-spacing: -.01em; }
+.hd-lede { max-width: 680px; font-size: 18px; line-height: 1.55; color: var(--tx); }
+.hd-by { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px 14px; margin-top: 24px; font-size: 15.5px; }
+.hd-by .ht-avatar { grid-row: span 2; width: 52px; height: 52px; font-size: 21px; }
+.hd-by small { font-size: 14px; color: var(--tx); }
+.hd-verified { padding: 2px 9px; border-radius: 999px; background: #e2eefd; color: #1d5aa6; font-size: 13px; font-weight: 500; white-space: nowrap; }
+.is-exercise .hd-verified { padding: 0 2px; background: none; color: var(--g); }
+.hd-reviewed { justify-self: start; padding: 3px 12px; border: 1px solid transparent; border-radius: 999px; background: #def5ea; color: #11623f; font-size: 13.5px; }
+.is-exercise .hd-reviewed { border-color: var(--ln); background: #fff; color: #2d3833; }
+.is-exercise .hd-reviewed span { color: var(--g); }
+
+.hd-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.hd-btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 8px 16px; border: 1px solid #d5d9d6; border-radius: 10px; background: #fff; box-shadow: 0 1px 2px rgba(20, 32, 27, .06); color: #14201b; font-size: 15px; font-weight: 500; transition: border-color .15s, background .15s; }
+.hd-btn:hover { border-color: var(--g); }
+.hd-btn[disabled] { opacity: .45; cursor: default; }
+.hd-btn[aria-pressed=true]:not(.hd-save) { border-color: var(--g); background: #e6f6f0; }
+.hd-btn:is(.is-green, .hd-save, .is-block) { border-color: var(--g); background: var(--g); color: #fff; font-weight: 600; }
+.hd-btn:is(.is-green, .hd-save, .is-block):hover { filter: brightness(.94); }
+.hd-btn.is-block { width: 100%; margin-top: 18px; }
+.hd-heart { font-size: 19px; line-height: 1; }
+.hd-count { padding: 1px 8px; border-radius: 999px; background: #eff1ef; color: var(--tx); font-size: 13px; }
+.hd-link { padding: 8px 0 0; color: var(--g); font-size: 14px; font-weight: 500; text-decoration: underline; }
+
+.hd-photo { position: relative; aspect-ratio: 1.62; border-radius: 16px; overflow: hidden; box-shadow: 0 14px 34px -18px rgba(20, 32, 27, .4); }
+.hd-photo.is-wide { aspect-ratio: 2.25; }   /* small stock photos: keep their shape so they stay sharp */
+.hd-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.hd-photo figcaption { position: absolute; right: 14px; bottom: 14px; padding: 5px 12px; border-radius: 8px; background: rgba(255, 255, 255, .88); font-size: 13.5px; font-weight: 500; }
+.hd-video { max-width: 760px; margin-top: 24px; }
+
+/* ---------- Recipe facts ---------- */
+.hd-bar { display: flex; flex-wrap: wrap; margin-top: 32px !important; padding: 18px 0; border: 1px solid var(--ln); border-radius: 14px; background: #fff; box-shadow: 0 1px 3px rgba(20, 32, 27, .05); }
+.hd-bar > div { position: relative; display: grid; grid-template-columns: 1fr auto; flex: 1 1 190px; align-items: center; gap: 2px 10px; padding: 4px 18px; border-left: 1px solid var(--ln); }
+.hd-bar > div:first-child { border-left: 0; }
+.hd dt { font-size: 13.5px; color: var(--tx); }
+.hd dd { font-size: 17px; font-weight: 600; line-height: 1.35; }
+.hd-bar dd { grid-column: 1; white-space: nowrap; }
+.hd-bar i { grid-column: 2; grid-row: 1 / span 2; color: #5f6b66; }
+.hd-stepper { display: flex; align-items: center; gap: 8px; }
+.hd-stepper button { width: 32px; height: 32px; border: 1px solid #cfd4d1; border-radius: 8px; background: #fff; font-size: 19px; line-height: 1; color: var(--g); }
+.hd-stepper button:hover { border-color: var(--g); }
+.hd-stepper button[disabled] { opacity: .35; cursor: default; }
+.hd-bar .hd-meter { grid-row: 1; width: 48px; height: 6px; border-radius: 9px; background: #e6e8e6; overflow: hidden; }
+.hd-meter b { display: block; height: 100%; border-radius: 9px; background: var(--g); }
+.hd-bar .hd-cal { grid-row: 1; padding: 1px 9px; border-radius: 999px; background: #fdf1d3; color: #7a4d0b; font-size: 12px; font-weight: 500; }
+
+/* ---------- Exercise facts ---------- */
+.hd-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-top: 32px !important; }
+.hd-cards > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; gap: 4px 10px; min-height: 128px; padding: 20px; border: 1px solid var(--ln); border-radius: 14px; background: #fff; box-shadow: 0 1px 3px rgba(20, 32, 27, .05); }
+.hd-cards :is(dt, dd, small, .hd-pill, .hd-segs) { grid-column: 1; }
+.hd-cards i { grid-column: 2; grid-row: 1 / span 2; color: #5f6b66; }
+.hd-cards .is-full :is(dt, dd, .hd-segs) { grid-column: 1 / -1; }
+.hd-cards small { font-size: 13.5px; color: var(--tx); }
+.hd-pill { justify-self: start; margin-top: 8px; padding: 3px 11px; border-radius: 999px; background: #def5ea; color: #0d6b4f; font-size: 13px; font-weight: 500; white-space: nowrap; }
+.hd-level { display: flex; align-items: flex-end; gap: 5px; height: 40px; }
+.hd-level b { width: 11px; height: 50%; border-radius: 5px; background: #e2e4e3; }
+.hd-level b:nth-child(2) { height: 75%; }
+.hd-level b:nth-child(3) { height: 100%; }
+.hd-level b.is-on, .hd-segs b.is-on { background: var(--g); }
+.hd-segs { display: flex; gap: 6px; margin-top: 10px; }
+.hd-segs b { flex: 1 1 0; height: 9px; border-radius: 9px; background: #e2e4e3; }
+
+/* ---------- Note boxes ---------- */
+.hd-box { display: flex; gap: 14px; margin-top: 24px; padding: 16px 20px; border: 1px solid; border-radius: 12px; font-size: 16px; line-height: 1.6; }
+.hd-box.is-tip { border-color: #f5dba8; background: #fef0d6; color: #6a400a; }
+.hd-box.is-warn { border-color: #f3d2a6; background: #fef0df; color: #74430f; }
+.hd-box.is-key { border-color: #dcdfcd; background: #f0f1e6; }
+.hd-emoji { font-size: 20px; line-height: 1.3; }
+
+/* ---------- Ingredients + method ---------- */
+.hd-recipe { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.05fr); align-items: start; gap: 24px; margin-top: 28px; }
+.hd-recipe.is-single { grid-template-columns: minmax(0, 1fr); }
+.hd .hd-panel { padding: 24px; border: 1px solid var(--ln); border-radius: 16px; background: #fff; box-shadow: 0 1px 3px rgba(20, 32, 27, .05); }
+.hd-panel > header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; }
+.hd h2 { font-size: 21px; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
+.hd h2 small { margin-left: 4px; font-size: 16px; font-weight: 400; color: var(--tx); }
+.hd-serves { padding: 4px 12px; border: 1px solid var(--ln); border-radius: 999px; font-size: 13.5px; white-space: nowrap; }
+.hd-total { display: inline-flex; align-items: center; gap: 7px; font-size: 14.5px; color: var(--tx); }
+.hd li label { display: flex; align-items: flex-start; gap: 12px; padding: 9px 0; font-size: 16px; line-height: 1.45; cursor: pointer; }
+.hd li input { flex: none; width: 19px; height: 19px; margin: 2px 0 0; accent-color: var(--g); cursor: pointer; }
+.hd li input:checked + span { color: #87908b; text-decoration: line-through; }
+.hd strong { font-weight: 600; }
+.hd-scaled { margin-top: 12px !important; padding: 8px 12px; border-radius: 8px; background: #fef0d6; color: #6a400a; font-size: 13.5px; line-height: 1.5; }
+.hd-steps { display: grid; gap: 14px; }
+.hd-steps > li { display: flex; gap: 12px; padding: 16px; border: 1px solid var(--ln); border-radius: 11px; font-size: 16px; line-height: 1.55; }
+.hd-steps .hd-no, .hd-cook .hd-no { flex: none; display: grid; place-items: center; width: 27px; height: 27px; border-radius: 50%; background: var(--g); color: #fff; font-size: 12px; font-weight: 600; }
+.hd-timers { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 9px; }
+.hd-timer { display: inline-flex; align-items: center; gap: 7px; min-height: 32px; padding: 3px 13px; border: 1px solid var(--ln); border-radius: 999px; background: #f6f7f6; color: #39443f; font-size: 14px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hd-timer:hover { border-color: var(--g); }
+.hd-timer.is-on { border-color: var(--g); background: #def5ea; color: #0d6b4f; font-weight: 600; }
+
+/* ---------- Exercise steps ---------- */
+.hd .hd-how { margin-top: 40px; }
+.hd-how h2 { font-size: 25px; }
+.hd-sub { font-size: 14.5px; color: var(--tx); }
+.hd-moves { display: grid; gap: 14px; margin-top: 18px !important; }
+.hd-moves > li { display: flex; align-items: center; gap: 18px; padding: 18px 20px; border: 1px solid var(--ln); border-radius: 14px; background: #fff; box-shadow: 0 1px 3px rgba(20, 32, 27, .05); transition: border-color .2s, background .2s; }
+.hd-moves > li.is-speaking { border-color: var(--g); background: #f0faf6; }
+.hd-moves .hd-no { min-width: 47px; align-self: stretch; display: grid; place-items: center; padding-right: 18px; border-right: 1px solid var(--ln); color: var(--g); font-size: 21px; font-weight: 600; }
+.hd-moves > li > div { flex: 1; min-width: 0; }
+.hd-moves h3 { font-size: 17.5px; font-weight: 600; line-height: 1.4; }
+.hd-moves p { font-size: 16px; line-height: 1.55; }
+.hd-move-end { display: flex; align-items: center; justify-content: flex-end; gap: 14px; color: #5f6b66; }
+.hd-move-end i { display: flex; }
+.hd .ht-disclaimer { margin-top: 28px; padding: 18px 20px; border: 1px solid var(--ln); background: #f2f3ef; color: var(--tx); font-size: 14px; }
+
+/* ---------- Cook mode, shopping list, toast ---------- */
+.hd dialog { margin: auto; border: 0; background: #fff; color: inherit; }
+.hd dialog::backdrop { background: rgba(20, 32, 27, .55); }
+.hd-cook[open] { display: flex; flex-direction: column; width: 100vw; max-width: none; height: 100dvh; max-height: none; padding: 20px clamp(18px, 4vw, 56px) 28px; }
+.hd-cook > header { display: flex; align-items: center; gap: 16px; }
+.hd-cook > header strong { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hd-cook > header span { color: var(--tx); white-space: nowrap; }
+.hd-cook-steps { flex: 1; display: grid; place-items: center; overflow-y: auto; padding: 24px 0; }
+.hd-cook-steps > div { display: flex; flex-direction: column; align-items: center; gap: 22px; max-width: 900px; text-align: center; }
+.hd-cook-steps p { font-size: clamp(25px, 3.6vw, 44px); font-weight: 500; line-height: 1.35; }
+.hd-cook .hd-no { width: 54px; height: 54px; font-size: 21px; }
+.hd-cook .hd-timers { justify-content: center; margin-top: 24px; }
+.hd-cook .hd-timer { min-height: 48px; padding: 6px 22px; font-size: 18px; }
+.hd-cook > footer { display: grid; grid-template-columns: 1fr 2fr; gap: 12px; width: 100%; max-width: 620px; margin: 0 auto; }
+.hd-cook > footer .hd-btn { min-height: 56px; font-size: 17px; }
+.hd-list { width: min(480px, calc(100vw - 32px)); max-height: 85dvh; padding: 24px; border-radius: 16px; }
+.hd-list > header, .hd-list > footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.hd-list > footer { margin-top: 16px; }
+.hd-list > footer .hd-btn { flex: 1; }
+.hd-list h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-top: 18px; font-size: 16px; font-weight: 600; }
+.hd-list-body > p { padding: 24px 0; color: var(--tx); text-align: center; }
+.hd-list .hd-sub { margin-top: 12px; }
+.hd-toast { position: fixed; left: 50%; bottom: 28px; z-index: 99; transform: translateX(-50%); max-width: calc(100vw - 32px); padding: 11px 20px; border-radius: 999px; background: #14201b; color: #fff; font-size: 14.5px; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1080px) {
+  .hd-head { gap: 28px; }
+  .hd-bar { row-gap: 14px; }
+  .hd-bar > div { flex-basis: 30%; border-left: 0; }
+}
+@media (max-width: 860px) {
+  .hd-head, .hd-recipe { grid-template-columns: minmax(0, 1fr); }
+  .hd-photo { max-height: 420px; width: 100%; }
+}
+@media (max-width: 560px) {
+  .ht-article.is-rich { padding-top: 20px; }
+  .hd-lede { font-size: 16.5px; }
+  .hd-by { font-size: 15px; gap: 6px 12px; }
+  .hd-by .ht-avatar { grid-row: auto; width: 44px; height: 44px; font-size: 18px; }
+  .hd-reviewed { grid-column: 1 / -1; font-size: 13px; }
+  .hd-actions { display: grid; grid-template-columns: 1fr 1fr; }
+  .hd-actions .hd-btn { width: 100%; padding: 8px 10px; }
+  .hd-bar { row-gap: 0; padding: 8px 0; }
+  .hd-bar > div { flex: 1 1 100%; padding: 11px 18px; }
+  .hd-bar > div + div { border-top: 1px solid var(--ln); }
+  .hd-cards { grid-template-columns: 1fr 1fr; gap: 12px; }
+  .hd-cards > div { min-height: 0; padding: 15px; }
+  .hd-cards > div.is-full { grid-column: 1 / -1; }
+  .hd-cards dd { font-size: 15.5px; }
+  .hd-cards i svg { width: 34px; height: 34px; }
+  .hd .hd-panel { padding: 18px; }
+  .hd-steps > li { padding: 14px; }
+  .hd-moves > li { flex-wrap: wrap; align-items: flex-start; gap: 10px 14px; padding: 16px; }
+  .hd-moves .hd-no { min-width: 0; align-self: flex-start; padding: 0; border: 0; line-height: 1.2; }
+  .hd-move-end { width: 100%; justify-content: flex-start; padding-left: 40px; }
+  .hd-move-end i { display: none; }
+  .hd-move-end:not(:has(button)) { display: none; }
+}
+
+/* ---------- Print: just the recipe / routine ---------- */
+@media print {
+  body > *:not(.ht-public), .ht-public > *:not(.ht-article), .ht-article.is-rich > *:not(.hd),
+  .hd :is(.ht-crumbs, .hd-actions, .hd-stepper, .hd-timers, .hd-timer, .hd-btn, .hd-link, .hd-video, .ht-video, .hd-toast, dialog) { display: none !important; }
+  .ht-public { background: #fff !important; }
+  .hd-head { grid-template-columns: 1.6fr 1fr; }
+  .hd-recipe { grid-template-columns: 1fr 2fr; }
+  .hd li { break-inside: avoid; }
+  .hd, .hd * { box-shadow: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+@media (prefers-reduced-motion: reduce) { .hd * { transition: none !important; } }

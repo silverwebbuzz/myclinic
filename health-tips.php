@@ -135,25 +135,20 @@ if ($mode === 'detail') {
 require __DIR__ . '/partials/header.php';
 ?>
 <link rel="stylesheet" href="/assets/css/health-tips.css?v=<?= @filemtime(__DIR__ . '/assets/css/health-tips.css') ?: 1 ?>">
+<?php
+// Recipes + exercises use the rich layout (partials/wellness_post_rich.php); tips + videos the simple one.
+$isRich = $mode === 'detail' && in_array($tip['type'], ['recipe', 'exercise'], true);
+?>
+<?php if ($isRich): ?>
+<link rel="stylesheet" href="/assets/css/wellness-post.css?v=<?= @filemtime(__DIR__ . '/assets/css/wellness-post.css') ?: 1 ?>">
+<?php if ($tip['type'] === 'recipe'): ?><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&display=swap"><?php endif; ?>
+<script defer src="/assets/js/wellness-post.js?v=<?= @filemtime(__DIR__ . '/assets/js/wellness-post.js') ?: 1 ?>"></script>
+<?php endif; ?>
 
-<main class="ht-public">
+<main class="ht-public<?= $isRich ? ' is-rich-' . e($tip['type']) : '' ?>">
 <?php $whNavActive = ECP_HT_TYPES[$mode === 'detail' ? $tip['type'] : $typeFilter]['path'] ?? ''; require __DIR__ . '/partials/wellness_nav.php'; ?>
 <?php if ($mode === 'detail'): ?>
   <?php
-    $facts = [];
-    if ($tip['type'] === 'recipe') {
-        if ($tip['prep_minutes'] !== null) $facts[] = ['Prep', ecp_ht_minutes((int) $tip['prep_minutes']) ?: '—'];
-        if ($tip['cook_minutes'] !== null) $facts[] = ['Cook', ecp_ht_minutes((int) $tip['cook_minutes']) ?: 'No cooking'];
-        if ($tip['servings']) $facts[] = ['Serves', (string) (int) $tip['servings']];
-        if ($tip['protein_g'] !== null) $facts[] = ['Protein', '~' . rtrim(rtrim((string) $tip['protein_g'], '0'), '.') . ' g / serving'];
-        if ($tip['calories_kcal'] !== null) $facts[] = ['Energy', '~' . (int) $tip['calories_kcal'] . ' kcal / serving'];
-    } elseif ($tip['type'] === 'exercise') {
-        if ($tip['duration_minutes']) $facts[] = ['Duration', ecp_ht_minutes((int) $tip['duration_minutes'])];
-        if ($tip['difficulty']) $facts[] = ['Level', ucfirst((string) $tip['difficulty'])];
-        if ($tip['reps_sets']) $facts[] = ['Reps / sets', (string) $tip['reps_sets']];
-        if ($tip['equipment']) $facts[] = ['Equipment', (string) $tip['equipment']];
-        if ($tip['body_area']) $facts[] = ['Body area', (string) $tip['body_area']];
-    }
     // Video poster: the creator's own cover photo, else YouTube's thumbnail.
     $videoPoster = $video ? ($tip['media'] ? ecp_ht_image_url((int) $tip['media'][0]['id']) : $video['thumb']) : null;
     $photos = $tip['type'] === 'video' ? array_slice($tip['media'], 1) : $tip['media'];
@@ -162,7 +157,8 @@ require __DIR__ . '/partials/header.php';
     <div class="ht-preview-bar">Preview — only you can see this. Status: <strong><?= e(ECP_HT_STATUS_LABELS[$tip['status']] ?? $tip['status']) ?></strong> · <a href="<?= e(ecp_portal_url('/creator/posts/' . (int) $tip['id'])) ?>">Back to editor</a></div>
   <?php endif; ?>
 
-  <article class="wrap ht-article">
+  <article class="wrap ht-article<?= $isRich ? ' is-rich' : '' ?>">
+    <?php if ($isRich): require __DIR__ . '/partials/wellness_post_rich.php'; else: ?>
     <nav class="ht-crumbs" aria-label="Breadcrumb">
       <a href="/wellness">Wellness Hub</a> <span>›</span>
       <a href="<?= e(ecp_ht_section_url($tip['type'])) ?>"><?= e($typeMeta['plural']) ?></a>
@@ -198,19 +194,7 @@ require __DIR__ . '/partials/header.php';
         <figure class="ht-cover"><img src="<?= e(ecp_ht_image_url((int) $tip['media'][0]['id'])) ?>" alt="<?= e($tip['title']) ?>"></figure>
       <?php endif; ?>
       <?php if ($video): ?>
-        <?php // Click-to-load: the YouTube / Instagram player (heavy) loads only when someone presses play. ?>
-        <div class="ht-video ht-video-<?= e($video['kind']) ?>" x-data="{ on: false }">
-          <template x-if="on">
-            <iframe src="<?= e($video['src']) ?><?= $video['kind'] === 'youtube' ? '?autoplay=1' : '' ?>" title="<?= e($tip['title']) ?> — video" allowfullscreen
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe>
-          </template>
-          <button type="button" class="ht-video-facade" x-show="!on" @click="on = true" aria-label="Play video: <?= e($tip['title']) ?>">
-            <?php if ($videoPoster): ?><img src="<?= e($videoPoster) ?>" alt="" loading="lazy"><?php endif; ?>
-            <span class="ht-play">▶</span>
-            <span class="ht-video-src"><?= $video['kind'] === 'youtube' ? 'YouTube' : 'Instagram' ?> · tap to play</span>
-          </button>
-          <noscript><a href="<?= e((string) $tip['video_url']) ?>" target="_blank" rel="noopener">Watch the video ↗</a></noscript>
-        </div>
+        <?php require __DIR__ . '/partials/wellness_video_player.php'; ?>
       <?php endif; ?>
     </div>
     <?php endif; ?>
@@ -222,40 +206,18 @@ require __DIR__ . '/partials/header.php';
       </div>
     <?php endif; ?>
 
-    <?php if ($facts): ?>
-      <dl class="ht-facts">
-        <?php foreach ($facts as [$k, $v]): ?><div><dt><?= e($k) ?></dt><dd><?= e($v) ?></dd></div><?php endforeach; ?>
-      </dl>
-    <?php endif; ?>
-
-    <?php if ($tip['type'] === 'exercise' && $tip['precautions']): ?>
-      <div class="ht-caution"><strong>⚠️ Take care:</strong> <?= nl2br(e($tip['precautions'])) ?></div>
-    <?php endif; ?>
-
     <?php if ($tip['body']): ?>
       <div class="ht-prose"><?= nl2br(e($tip['body'])) ?></div>
     <?php endif; ?>
 
-    <?php if ($tip['ingredients'] || $tip['steps']): ?>
-    <div class="ht-recipe-grid <?= $tip['ingredients'] ? '' : 'is-single' ?>">
-      <?php if ($tip['ingredients']): ?>
-        <section class="ht-ingredients">
-          <h2>Ingredients</h2>
-          <ul>
-            <?php foreach ($tip['ingredients'] as $ing): ?>
-              <li><?php if ($ing['quantity']): ?><strong><?= e($ing['quantity']) ?></strong> <?php endif; ?><?= e($ing['item']) ?></li>
-            <?php endforeach; ?>
-          </ul>
-        </section>
-      <?php endif; ?>
-      <?php if ($tip['steps']): ?>
-        <section class="ht-steps">
-          <h2><?= $tip['type'] === 'recipe' ? 'Method' : 'How to do it' ?></h2>
-          <ol>
-            <?php foreach ($tip['steps'] as $s): ?><li><?= nl2br(e($s)) ?></li><?php endforeach; ?>
-          </ol>
-        </section>
-      <?php endif; ?>
+    <?php if ($tip['steps']): ?>
+    <div class="ht-recipe-grid is-single">
+      <section class="ht-steps">
+        <h2>How to do it</h2>
+        <ol>
+          <?php foreach ($tip['steps'] as $s): ?><li><?= nl2br(e($s)) ?></li><?php endforeach; ?>
+        </ol>
+      </section>
     </div>
     <?php endif; ?>
 
@@ -266,6 +228,7 @@ require __DIR__ . '/partials/header.php';
     <?php endif; ?>
 
     <p class="ht-disclaimer"><?= e($disclaimer) ?></p>
+    <?php endif; ?>
 
     <aside class="ht-author-card">
       <span class="ht-avatar">
