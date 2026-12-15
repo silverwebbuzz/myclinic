@@ -51,7 +51,7 @@
 .sh-tag.is-mint { background: #d9f5ea; color: #0d6b4f; }
 
 /* ---------- Hero ---------- */
-.sh-hero { background: var(--sh-mint); overflow: hidden; }
+.sh-hero { padding: 0; background: var(--sh-mint); overflow: hidden; }
 .sh-hero-grid {
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center;
   gap: clamp(40px, 6.5vw, 100px); padding-top: clamp(32px, 4vw, 56px); padding-bottom: clamp(32px, 4vw, 56px);
@@ -85,8 +85,8 @@
 .sh-hero-chip b { font-weight: 600; }
 
 /* ---------- Trust strip ---------- */
-.sh-trust { border-bottom: 1px solid var(--sh-line); }
-.sh-trust ul { display: grid; grid-template-columns: repeat(4, 1fr); padding: 26px var(--st-gutter); }
+.sh-trust { padding: 0; border-bottom: 1px solid var(--sh-line); }
+.sh .sh-trust ul { margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); padding: 26px var(--st-gutter); }
 .sh-trust li { display: flex; align-items: center; gap: 15px; padding: 0 10px 0 24px; border-left: 1px solid var(--sh-line); }
 .sh-trust li:first-child { padding-left: 0; border-left: 0; }
 .sh-trust svg, .sh-why svg { color: var(--sh-green); }
@@ -183,7 +183,7 @@
 /* ---------- Responsive ---------- */
 @media (max-width: 1180px) {
   .sh-cats, .sh-cards, .sh-goals { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .sh-trust ul { grid-template-columns: 1fr 1fr; gap: 20px 0; }
+  .sh .sh-trust ul { grid-template-columns: 1fr 1fr; gap: 20px 0; }
   .sh-trust li:nth-child(odd) { padding-left: 0; border-left: 0; }
   .sh-brand { grid-template-columns: 34% minmax(0, 1fr); }
   .sh-brand-rail { grid-column: 1 / -1; border-top: 1px solid var(--sh-line); }
