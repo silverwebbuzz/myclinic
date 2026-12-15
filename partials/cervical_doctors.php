@@ -74,6 +74,31 @@ function ecp_cervical_pick_city(): ?string
 }
 
 /**
+ * Cities that have active gynecologists, A-Z, for the city picker.
+ *
+ * @return string[]
+ */
+function ecp_cervical_cities(): array
+{
+    $db = ecp_db();
+    if (!$db) return [];
+    try {
+        return $db->query(
+            "SELECT city
+             FROM directory_doctors
+             WHERE is_active = 1 AND status = 'OPERATIONAL'
+               AND specialty = 'gyno'
+               AND city IS NOT NULL AND city <> ''
+             GROUP BY city
+             ORDER BY city"
+        )->fetchAll(PDO::FETCH_COLUMN) ?: [];
+    } catch (Throwable $e) {
+        error_log('[cervical] cities: ' . $e->getMessage());
+        return [];
+    }
+}
+
+/**
  * Up to $limit gynecologists in $city, shaped for the doctor cards.
  *
  * @return array<int, array<string, mixed>>
@@ -84,8 +109,10 @@ function ecp_cervical_gynecologists(string $city, int $limit = 8): array
     if (!$db || $city === '') return [];
 
     try {
+        // Not every database has these columns yet; the URL helper copes without.
+        $slugCols = ecp_profile_slug_columns_ready($db) ? 'entity_type, listing_slug,' : '';
         $stmt = $db->prepare(
-            "SELECT id, place_id, name, doctor_name, specialty, entity_type, listing_slug,
+            "SELECT id, place_id, name, doctor_name, specialty, {$slugCols}
                     city, state, area, address, gmaps_url, rating, reviews, types
              FROM directory_doctors
              WHERE is_active = 1 AND status = 'OPERATIONAL'
