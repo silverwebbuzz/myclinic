@@ -147,7 +147,7 @@ require __DIR__ . '/partials/header.php';
         box-shadow: 0 4px 14px rgba(13, 60, 32, .06);
         font-size: 14.5px; font-weight: 600; color: #0b1b2e;
     }
-    .pr-hero-badges svg { width: 20px; height: 20px; color: #1a9e52; }
+    .pr-hero-badges svg { width: 20px; height: 20px; color: #1aa37a; }
     .pr-hero-grid {
         display: grid;
         grid-template-columns: minmax(0, 1fr) minmax(0, 560px);
@@ -163,7 +163,7 @@ require __DIR__ . '/partials/header.php';
         border-radius: 999px;
         font-size: 18px; font-weight: 700; color: #0b1b2e;
     }
-    .pr-hero-pill i { font-style: normal; color: #1a9e52; margin: 0 4px; }
+    .pr-hero-pill i { font-style: normal; color: #1aa37a; margin: 0 4px; }
     .pr-hero h1 {
         font-size: clamp(38px, 4.4vw, 64px);
         font-weight: 900;
@@ -175,9 +175,9 @@ require __DIR__ . '/partials/header.php';
     .pr-hero h1 span { display: block; color: #0b1b2e; }
     .pr-hero h1 em {
         display: inline-block;
-        color: #0c7a3a;
+        color: #1aa37a;
         padding-bottom: 12px;
-        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'%3E%3Cpath d='M70 10C140 3 220 2 296 5' stroke='%230c7a3a' stroke-width='3.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") no-repeat right bottom / 75% 12px;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 14' preserveAspectRatio='none'%3E%3Cpath d='M70 10C140 3 220 2 296 5' stroke='%231aa37a' stroke-width='3.5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") no-repeat right bottom / 75% 12px;
     }
     .pr-hero .pr-lede { font-size: 18px; line-height: 1.6; color: #2c3a46; max-width: 640px; margin: 0 0 24px; }
     .pr-offer {
@@ -203,7 +203,7 @@ require __DIR__ . '/partials/header.php';
         box-shadow: 0 3px 10px rgba(13, 60, 32, .05);
         font-size: 14px; font-weight: 500; color: #0b1b2e;
     }
-    .pr-trust span::before { content: '✓'; color: #1a9e52; font-weight: 900; }
+    .pr-trust span::before { content: '✓'; color: #1aa37a; font-weight: 900; }
     .pr-hero-devices { display: block; width: 100%; max-width: 720px; height: auto; }
 
     /* Plan card */
@@ -222,7 +222,7 @@ require __DIR__ . '/partials/header.php';
         left: 70px;
         display: inline-flex; align-items: center; gap: 10px;
         padding: 10px 30px 10px 22px;
-        background: linear-gradient(90deg, #0a6b3e, #12924f);
+        background: #1aa37a;
         clip-path: polygon(4% 0, 100% 0, 96% 100%, 0 100%);
         color: #fff;
         font-size: 19px;
@@ -238,7 +238,7 @@ require __DIR__ . '/partials/header.php';
         background: #effaf3;
         border: 1px solid #cfeedd;
         border-radius: 999px;
-        color: #0c7a3a; font-size: 14.5px; font-weight: 700;
+        color: #1aa37a; font-size: 14.5px; font-weight: 700;
         white-space: nowrap;
     }
     .pr-plan-off svg { width: 18px; height: 18px; }
@@ -249,12 +249,12 @@ require __DIR__ . '/partials/header.php';
         display: flex; align-items: baseline; gap: 12px;
         margin: 0 92px 0 -12px;
         padding: 14px 26px;
-        background: linear-gradient(90deg, #0b6e40, #11935a);
+        background: #1aa37a;
         border-radius: 0 999px 999px 0;
         border-top-left-radius: 26px;
         border-bottom-left-radius: 26px;
         color: #fff;
-        box-shadow: 0 12px 26px rgba(11, 110, 64, .28);
+        box-shadow: 0 12px 26px rgba(26, 163, 122, .28);
     }
     .pr-plan-amt b { font-size: clamp(52px, 5.4vw, 72px); font-weight: 900; letter-spacing: -0.04em; line-height: 1; }
     .pr-plan-amt span { font-size: 21px; font-weight: 700; white-space: nowrap; }
@@ -274,7 +274,7 @@ require __DIR__ . '/partials/header.php';
     .pr-plan-bill div { display: flex; justify-content: space-between; gap: 12px; padding: 8px 22px; }
     .pr-plan-bill div + div { border-top: 1px solid #e8f3ed; }
     .pr-plan-bill .pr-total { background: linear-gradient(90deg, #d9f3e5, #e8f8ef); font-size: 19px; font-weight: 800; padding: 10px 22px; }
-    .pr-plan-bill .pr-total span:last-child { color: #0c7a3a; font-size: 22px; }
+    .pr-plan-bill .pr-total span:last-child { color: #1aa37a; font-size: 22px; }
     .pr-plan-inc { display: flex; align-items: center; gap: 14px; margin: 0 0 18px; }
     .pr-plan-inc::before, .pr-plan-inc::after { content: ""; flex: 1; height: 1px; background: #bfe6d0; }
     .pr-plan-inc span {
@@ -283,9 +283,9 @@ require __DIR__ . '/partials/header.php';
         border: 1.5px solid #bfe6d0;
         border-radius: 999px;
         background: #f2fbf6;
-        color: #0b4f2c; font-weight: 800; font-size: 16px; letter-spacing: .02em; text-transform: uppercase;
+        color: #1aa37a; font-weight: 800; font-size: 16px; letter-spacing: .02em; text-transform: uppercase;
     }
-    .pr-plan-inc svg { width: 22px; height: 22px; color: #12924f; }
+    .pr-plan-inc svg { width: 22px; height: 22px; color: #1aa37a; }
     .pr-plan-list {
         list-style: none;
         padding: 0;
@@ -295,7 +295,7 @@ require __DIR__ . '/partials/header.php';
         column-rule: 1px solid #dcefe4;
     }
     .pr-plan-list li { break-inside: avoid; display: flex; align-items: flex-start; gap: 12px; margin-bottom: 12px; font-size: 15px; line-height: 1.35; color: #0b1b2e; }
-    .pr-plan-list svg { flex-shrink: 0; width: 24px; height: 24px; color: #12924f; }
+    .pr-plan-list svg { flex-shrink: 0; width: 24px; height: 24px; color: #1aa37a; }
     .pr-btn {
         display: flex;
         align-items: center;
@@ -308,13 +308,13 @@ require __DIR__ . '/partials/header.php';
         font-weight: 700;
         text-decoration: none;
         transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
-        border: 2px solid #0F9B6E;
+        border: 2px solid #1aa37a;
     }
-    .pr-btn-solid { background: #0F9B6E; color: #fff; }
-    .pr-btn-solid:hover { background: #0B7F5A; border-color: #0B7F5A; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(15, 155, 110, .3); }
-    .pr-btn-line { background: #fff; color: #0B7F5A; }
+    .pr-btn-solid { background: #1aa37a; color: #fff; }
+    .pr-btn-solid:hover { background: #1aa37a; border-color: #1aa37a; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(26, 163, 122, .3); }
+    .pr-btn-line { background: #fff; color: #1aa37a; }
     .pr-btn-line:hover { background: #f0faf5; transform: translateY(-2px); }
-    .pr-plan-cta { padding: 16px 24px; font-size: 22px; font-weight: 800; border: 0; background: linear-gradient(90deg, #0b6e40, #12924f); box-shadow: 0 12px 26px rgba(11, 110, 64, .28); }
+    .pr-plan-cta { padding: 16px 24px; font-size: 22px; font-weight: 800; border: 0; background: #1aa37a; box-shadow: 0 12px 26px rgba(26, 163, 122, .28); }
     .pr-plan-cta span { font-size: 26px; }
     .pr-plan-fine { font-size: 14px; color: #2c3a46; text-align: center; margin: 14px 0 0; }
     .pr-plan-fine i { font-style: normal; margin: 0 6px; }
@@ -325,6 +325,12 @@ require __DIR__ . '/partials/header.php';
     .pr-head { text-align: center; max-width: 660px; margin: 0 auto 48px; }
     .pr-head h2 { font-size: clamp(26px, 3.6vw, 40px); font-weight: 800; letter-spacing: -0.025em; color: #0d1f12; margin: 12px 0 12px; }
     .pr-head p { font-size: 16px; line-height: 1.7; color: #4e6e56; margin: 0; }
+    /* Site-wide eyebrow is #2a9d6a; this page uses the single brand green. */
+    .pr-head .hp-eyebrow { color: #1aa37a; }
+    .pr-head .hp-eyebrow::before, .pr-head .hp-eyebrow::after { background: #1aa37a; }
+    /* Shared closing banner (partials/footer.php): on this page its greens are #1aa37a only. */
+    .rc-section .rc-btn-primary { background: #1aa37a; box-shadow: 0 10px 24px rgba(26, 163, 122, .4); }
+    .rc-section .rc-copy h2 span { color: #1aa37a; }
 
     /* ── Everything included ── */
     /* Three tinted bands, each with a tab label and four linked cards whose
@@ -422,39 +428,39 @@ require __DIR__ . '/partials/header.php';
     .pr-addon-desc { font-size: 14.5px; line-height: 1.6; color: #4a5468; margin: 0 0 18px; }
     .pr-addon-price { margin: 0 0 16px; color: #6b7487; font-size: 15px; }
     .pr-addon-price strong { font-size: 26px; font-weight: 800; letter-spacing: -0.02em; color: #111a2e; }
-    .pr-addon-link { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 700; color: #0B7F5A; text-decoration: none; }
+    .pr-addon-link { display: inline-flex; align-items: center; gap: 6px; font-size: 15px; font-weight: 700; color: #1aa37a; text-decoration: none; }
     .pr-addon-link span { transition: transform .2s ease; }
     .pr-addon-link:hover span { transform: translateX(3px); }
     .pr-grow-visual svg { display: block; width: 100%; height: auto; overflow: visible; }
     .pr-net-lines { stroke: #b9c3d6; }
-    .pr-net-branch { color: #2f9c74; }
+    .pr-net-branch { color: #1aa37a; }
     .pr-net-main { color: #3d5a80; }
 
     /* ── How it works: step cards + device preview ── */
     .pr-how { background: radial-gradient(900px 520px at 85% 60%, #e3f7ec 0%, rgba(227,247,236,0) 70%), linear-gradient(180deg, #f7fbf9 0%, #fff 100%); overflow: hidden; }
     .pr-how-pill { display: inline-flex; align-items: center; gap: 10px; padding: 8px 20px 8px 8px; border-radius: 999px; background: #e3f5eb; color: #0d1f12; font-weight: 700; font-size: 16px; }
-    .pr-how-pill i { width: 30px; height: 30px; border-radius: 50%; background: #0F9B6E; display: grid; place-items: center; }
+    .pr-how-pill i { width: 30px; height: 30px; border-radius: 50%; background: #1aa37a; display: grid; place-items: center; }
     .pr-how .pr-head { max-width: 860px; }
     .pr-how .pr-head h2 { font-size: clamp(28px, 4.4vw, 50px); }
-    .pr-how .pr-head h2 em { font-style: normal; color: #0F9B6E; }
+    .pr-how .pr-head h2 em { font-style: normal; color: #1aa37a; }
     .pr-how-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 40px; align-items: center; max-width: 1200px; margin: 0 auto; }
     .pr-steps { list-style: none; margin: 0; padding: 0 0 0 46px; position: relative; display: flex; flex-direction: column; gap: 20px; }
     .pr-step { position: relative; display: flex; align-items: center; gap: 18px; background: rgba(255,255,255,.9); border: 1.5px solid #e3efe8; border-radius: 22px; padding: 16px 22px 16px 16px; box-shadow: 0 10px 30px rgba(13, 31, 18, .06); transition: transform .2s ease, box-shadow .2s ease; }
-    .pr-step:hover { transform: translateX(4px); box-shadow: 0 14px 34px rgba(15, 155, 110, .12); }
-    .pr-step::before { content: ""; position: absolute; z-index: 1; left: -28px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: #0F9B6E; box-shadow: 0 0 0 4px #fff; }
+    .pr-step:hover { transform: translateX(4px); box-shadow: 0 14px 34px rgba(26, 163, 122, .12); }
+    .pr-step::before { content: ""; position: absolute; z-index: 1; left: -28px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: #1aa37a; box-shadow: 0 0 0 4px #fff; }
     /* Curved dashed connector: a "(" arc from this step's dot to the next one's. */
-    .pr-step:not(:last-child)::after { content: ""; position: absolute; left: -45px; top: 50%; width: 24px; height: calc(100% + 20px); box-sizing: border-box; border: 2px dashed #5fbf8f; border-right: 0; border-radius: 100% 0 0 100% / 50% 0 0 50%; pointer-events: none; }
-    .pr-step-ic { width: 76px; height: 76px; flex-shrink: 0; border-radius: 50%; background: #e3f5eb; color: #0B7F5A; display: grid; place-items: center; }
+    .pr-step:not(:last-child)::after { content: ""; position: absolute; left: -45px; top: 50%; width: 24px; height: calc(100% + 20px); box-sizing: border-box; border: 2px dashed #1aa37a; border-right: 0; border-radius: 100% 0 0 100% / 50% 0 0 50%; pointer-events: none; }
+    .pr-step-ic { width: 76px; height: 76px; flex-shrink: 0; border-radius: 50%; background: #e3f5eb; color: #1aa37a; display: grid; place-items: center; }
     .pr-step-ic svg { width: 36px; height: 36px; }
     .pr-step-t { display: flex; align-items: baseline; gap: 12px; margin-bottom: 4px; }
-    .pr-step-t span { font-size: 17px; font-weight: 800; color: #0F9B6E; }
+    .pr-step-t span { font-size: 17px; font-weight: 800; color: #1aa37a; }
     .pr-step b { font-size: 19px; font-weight: 800; color: #0d1f12; letter-spacing: -0.01em; }
     .pr-step p { font-size: 14.5px; color: #4e6e56; line-height: 1.55; margin: 0; }
     .pr-how-visual { position: relative; }
     .pr-how-visual::before { content: ""; position: absolute; inset: 6% -4% 0 8%; border-radius: 48% 52% 46% 54%; background: #d5f2e2; opacity: .7; z-index: 0; }
     .pr-how-visual img { position: relative; z-index: 1; display: block; width: 100%; height: auto; filter: drop-shadow(0 30px 40px rgba(13, 31, 18, .16)); }
     .pr-steps-done { text-align: center; margin-top: 40px; font-size: 14.5px; color: #3a5742; }
-    .pr-steps-done b { color: #0B7F5A; }
+    .pr-steps-done b { color: #1aa37a; }
 
     /* ── FAQ ── */
     /* Doctor + help card on the left, icon accordion on the right. */
@@ -470,16 +476,16 @@ require __DIR__ . '/partials/header.php';
     }
     .pr-faq-pill { display: flex; align-items: center; justify-content: center; gap: 0; margin: 0; }
     .pr-faq-pill::before, .pr-faq-pill::after { content: ""; width: 90px; height: 2px; }
-    .pr-faq-pill::before { background: linear-gradient(90deg, transparent, #1fae5b); }
-    .pr-faq-pill::after { background: linear-gradient(90deg, #1fae5b, transparent); }
-    .pr-faq-pill span { padding: 5px 20px; border: 2px solid #1fae5b; border-radius: 999px; background: #eefaf2; color: #0f8a43; font-weight: 800; font-size: 15px; letter-spacing: .04em; }
+    .pr-faq-pill::before { background: linear-gradient(90deg, transparent, #1aa37a); }
+    .pr-faq-pill::after { background: linear-gradient(90deg, #1aa37a, transparent); }
+    .pr-faq-pill span { padding: 5px 20px; border: 2px solid #1aa37a; border-radius: 999px; background: #eefaf2; color: #1aa37a; font-weight: 800; font-size: 15px; letter-spacing: .04em; }
     .pr-faq-sec .pr-head { max-width: 760px; }
     .pr-faq-sec .pr-head h2 { color: #0b1b2e; }
     .pr-faq-sec .pr-head h2 em {
         font-style: italic;
-        color: #0c7a3a;
+        color: #1aa37a;
         padding-bottom: 6px;
-        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 8.5C50 4 120 3 197 5.5' stroke='%2322b45e' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") no-repeat left bottom / 100% 10px;
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M3 8.5C50 4 120 3 197 5.5' stroke='%231aa37a' stroke-width='5' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") no-repeat left bottom / 100% 10px;
     }
     .pr-faq-grid {
         display: grid;
@@ -512,16 +518,16 @@ require __DIR__ . '/partials/header.php';
         box-shadow: 0 8px 22px rgba(13, 60, 32, .12);
         display: grid;
         place-items: center;
-        color: #1fae5b;
+        color: #1aa37a;
     }
     .pr-faq-help-ic svg { width: 38px; height: 38px; }
     .pr-faq-help b { display: block; font-size: 21px; line-height: 1.3; color: #0b1b2e; margin-bottom: 18px; }
     .pr-faq-help-btn {
         display: inline-flex; align-items: center; gap: 8px;
         padding: 12px 32px;
-        border: 2px solid #1a9e52;
+        border: 2px solid #1aa37a;
         border-radius: 999px;
-        color: #0c7a3a; font-weight: 700; font-size: 16px; text-decoration: none;
+        color: #1aa37a; font-weight: 700; font-size: 16px; text-decoration: none;
         transition: background .2s ease;
     }
     .pr-faq-help-btn:hover { background: #eefaf2; }
@@ -548,7 +554,7 @@ require __DIR__ . '/partials/header.php';
     }
     .pr-faq summary::-webkit-details-marker { display: none; }
     .pr-faq summary:hover { background: #f7fcf9; }
-    .pr-faq-ic { flex-shrink: 0; width: 30px; height: 30px; color: #1fae5b; display: grid; place-items: center; }
+    .pr-faq-ic { flex-shrink: 0; width: 30px; height: 30px; color: #1aa37a; display: grid; place-items: center; }
     .pr-faq-ic svg { width: 28px; height: 28px; }
     .pr-faq-q { flex: 1; }
     .pr-faq-chev { width: 22px; height: 22px; flex-shrink: 0; color: #0b1b2e; transition: transform .2s ease; }
@@ -557,32 +563,13 @@ require __DIR__ . '/partials/header.php';
     .pr-faq details p {
         margin: 16px 24px 20px 70px;
         padding-left: 14px;
-        border-left: 3px solid #1fae5b;
+        border-left: 3px solid #1aa37a;
         font-size: 15px;
         line-height: 1.75;
         color: #2c3a46;
     }
-    .pr-faq mark { background: #c9f2d7; color: #0a5c2c; font-weight: 700; padding: 1px 8px; border-radius: 999px; }
+    .pr-faq mark { background: #c9f2d7; color: #1aa37a; font-weight: 700; padding: 1px 8px; border-radius: 999px; }
 
-    /* ── Final CTA ── */
-    .pr-cta {
-        max-width: 1000px;
-        margin: 0 auto;
-        border-radius: 28px;
-        padding: 52px 40px;
-        text-align: center;
-        color: #fff;
-        background: linear-gradient(120deg, #03382A, #076B4C 55%, #0F9B6E);
-        box-shadow: 0 24px 60px rgba(3, 56, 42, .25);
-    }
-    .pr-cta h2 { font-size: clamp(26px, 3.6vw, 38px); font-weight: 800; letter-spacing: -0.02em; margin: 0 0 12px; }
-    .pr-cta p { font-size: 16px; opacity: .88; margin: 0 auto 28px; max-width: 560px; line-height: 1.7; }
-    .pr-cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
-    .pr-cta .pr-btn { width: auto; min-width: 200px; }
-    .pr-cta .pr-btn-solid { background: #fff; color: #03382A; border-color: #fff; }
-    .pr-cta .pr-btn-solid:hover { background: #e8f6ef; border-color: #e8f6ef; box-shadow: none; }
-    .pr-cta .pr-btn-line { background: transparent; color: #fff; border-color: rgba(255, 255, 255, .55); }
-    .pr-cta .pr-btn-line:hover { background: rgba(255, 255, 255, .1); }
 
     @media (max-width: 1000px) {
         .pr-inc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -610,7 +597,6 @@ require __DIR__ . '/partials/header.php';
         .pr-plan { padding: 46px 18px 22px; }
         .pr-section { padding: 64px 0; }
         .pr-band { padding: 56px 16px 20px; border-radius: 22px; }
-        .pr-cta { padding: 40px 22px; border-radius: 22px; }
     }
     @media (max-width: 480px) {
         .pr-inc-grid { grid-template-columns: 1fr; gap: 14px; }
@@ -879,20 +865,6 @@ $faqAnswer = static function (string $a) use ($faqMarks): string {
     </div>
 </section>
 
-<!-- ═══════ FINAL CTA ═══════ -->
-<section class="pr-section">
-    <div class="wrap">
-        <div class="pr-cta reveal">
-            <h2>Ready to run your clinic beautifully?</h2>
-            <p>Sign up in a few minutes and start using eClinicPro right away — <?= e($trialText) ?>, no card needed.</p>
-            <div class="pr-cta-actions">
-                <a href="<?= e($signupUrl) ?>" class="pr-btn pr-btn-solid"><?= $offer ? 'Start free till 31 Dec →' : 'Start free trial →' ?></a>
-                <a href="/book-a-demo" data-open-demo-modal class="pr-btn pr-btn-line">Book a free demo</a>
-            </div>
-        </div>
-    </div>
-</section>
-
 <script type="application/ld+json">
 <?= json_encode([
     '@context' => 'https://schema.org',
@@ -906,7 +878,7 @@ $faqAnswer = static function (string $a) use ($faqMarks): string {
 </script>
 
 <?php
-$hideFinalCta = true;
+// The shared "Ready to run your clinic beautifully?" banner (partials/footer.php) closes this page.
 $demoDefaultSpecialty = 'General practice';
 $demoSpecKey = 'pricing';
 require __DIR__ . '/partials/demo-modal.php';

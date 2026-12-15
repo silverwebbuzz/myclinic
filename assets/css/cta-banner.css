@@ -26,7 +26,7 @@
 .rc-ctas { display: flex; justify-content: center; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
 .rc-btn { display: inline-flex; align-items: center; gap: 10px; padding: 13px 22px; border-radius: 980px; font-size: 15px; font-weight: 700; white-space: nowrap; transition: transform .15s, background .15s; }
 .rc-btn svg { width: 18px; height: 18px; }
-.rc-btn-primary { background: linear-gradient(90deg, #1aa37a, #1aa37a); color: #fff; box-shadow: 0 10px 24px rgba(26, 163, 122, .4); }
+.rc-btn-primary { background: #39bd8e; color: #fff; box-shadow: 0 10px 24px rgba(57, 189, 142, .4); }
 .rc-btn-primary:hover { color: #fff; transform: translateY(-1px); }
 .rc-btn-ghost { border: 1.5px solid rgba(255, 255, 255, .85); color: #fff; }
 .rc-btn-ghost:hover { background: rgba(255, 255, 255, .1); color: #fff; }
