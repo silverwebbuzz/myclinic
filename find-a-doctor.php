@@ -85,7 +85,7 @@ if ($seoPath !== '') {
         echo '<div style="font-size:48px;">🩺</div>';
         echo '<h1 style="font-size:24px; font-weight:600; margin:16px 0 8px;">No doctors here yet</h1>';
         echo '<p style="color:#666; line-height:1.55;">We don\'t have enough listings for this combination right now. ';
-        echo '<a href="/find-a-doctor" style="color:#0F9B6E; font-weight:600;">Browse all doctors</a> instead.</p>';
+        echo '<a href="/find-a-doctor" style="color:#1aa37a; font-weight:600;">Browse all doctors</a> instead.</p>';
         echo '</main>';
         require __DIR__ . '/partials/footer.php';
         exit;

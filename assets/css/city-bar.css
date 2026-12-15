@@ -3,7 +3,7 @@
    "All cities" toggles the #nc-more panel of extra cities.
    ===================================================================== */
 
-.nc-section { --nc-green: #1aa37a; --nc-green-d: #12805f; --nc-ink: #0f1f3d; position: relative; z-index: 2; padding: 28px 0 8px; background: #fff; }
+.nc-section { --nc-green: #1aa37a; --nc-green-d: #1aa37a; --nc-ink: #0f1f3d; position: relative; z-index: 2; padding: 28px 0 8px; background: #fff; }
 .nc-section svg { flex: none; }
 
 .nc-bar { display: flex; align-items: center; gap: 22px; padding: 16px 18px 16px 26px; border-radius: 22px; background: #fff; border: 1px solid #edf1f4; box-shadow: 0 10px 30px rgba(15, 31, 61, .07); }

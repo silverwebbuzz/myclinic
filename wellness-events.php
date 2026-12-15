@@ -281,7 +281,7 @@ $q = static function (array $over) use ($when, $freeOnly, $onlineOnly, $category
             <svg viewBox="0 0 400 300" role="img" aria-label="Health check-up illustration">
               <defs>
                 <linearGradient id="weHeart" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF6F7F"/><stop offset="1" stop-color="#E23950"/></linearGradient>
-                <linearGradient id="weShield" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2FBF91"/><stop offset="1" stop-color="#14876A"/></linearGradient>
+                <linearGradient id="weShield" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1aa37a"/><stop offset="1" stop-color="#1aa37a"/></linearGradient>
               </defs>
               <rect width="400" height="300" rx="20" fill="#F1F9F5"/>
               <ellipse cx="205" cy="160" rx="150" ry="120" fill="#E2F4EC"/>

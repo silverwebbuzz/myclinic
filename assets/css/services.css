@@ -65,7 +65,7 @@
 .sv-t-peds .sv-copy, .sv-t-gyn .sv-copy { max-width: 48%; }
 
 /* Cardiology (dark green) */
-.sv-t-cardio { background: linear-gradient(100deg, #1aa37a 0%, #179a73 55%, #14906b 100%); color: #fff; }
+.sv-t-cardio { background: linear-gradient(100deg, #1aa37a 0%, #1aa37a 55%, #1aa37a 100%); color: #fff; }
 .sv-t-cardio .sv-ic svg { color: #fff; }
 .sv-t-cardio .sv-copy strong { font-size: 24px; color: #fff; }
 .sv-t-cardio .sv-copy span { color: rgba(255, 255, 255, .88); }
@@ -133,7 +133,7 @@
 .sv-btn { display: inline-flex; align-items: center; gap: 8px; padding: 11px 24px; border-radius: 980px; font-size: 14.5px; font-weight: 700; white-space: nowrap; transition: all .15s; }
 .sv-btn svg { width: 16px; height: 16px; stroke-width: 2.4; }
 .sv-btn-solid { background: var(--sv-green-d); color: #fff; box-shadow: 0 4px 12px rgba(26, 163, 122, .3); }
-.sv-btn-solid:hover { background: #12805f; color: #fff; }
+.sv-btn-solid:hover { background: #1aa37a; color: #fff; }
 .sv-btn-ghost { border: 1.5px solid var(--sv-green-d); color: var(--sv-green-d); background: #fff; }
 .sv-btn-ghost:hover { background: #E3F5EC; color: var(--sv-green-d); }
 

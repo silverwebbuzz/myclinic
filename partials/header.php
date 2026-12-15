@@ -88,7 +88,7 @@ $ecpPatientJson = $ecpPatient
     <?php if (!empty($noindex)): ?>
     <meta name="robots" content="noindex, nofollow" />
     <?php endif; ?>
-    <meta name="theme-color" content="#0F9B6E" />
+    <meta name="theme-color" content="#1aa37a" />
     <meta name="google-adsense-account" content="ca-pub-3947971704697505">
     <!-- Mitgo (Admitad) publisher site verification (affiliate programme) -->
     <meta name="mitgo-verification" content="b8370b47-60cf-4e62-9b3f-910793b4995b" />
@@ -200,7 +200,7 @@ $ecpPatientJson = $ecpPatient
          (:root, reset, body, .nav*, .logo*, .btn*, mobile burger). Keep in
          sync if those base rules change. -->
     <style id="ecp-critical-css">
-:root{--bg:#FFFFFF;--bg-2:#F5F5F7;--bg-3:#FAFAFB;--ink:#0A0A0A;--ink-2:#1C1C1E;--mute:#6E6E73;--line:rgba(0,0,0,.08);--line-2:rgba(0,0,0,.05);--teal-50:#E0F4EE;--teal-100:#C6EBDE;--teal-400:#2DC08A;--teal-600:#0F9B6E;--teal-700:#0B7F5A;--teal-800:#076B4C;--teal-950:#03382A;--blue-600:#1A6FC4;--blue-50:#E8F1FC;--red:#FF453A;--green:#30D158;--amber:#FF9F0A}
+:root{--bg:#FFFFFF;--bg-2:#F5F5F7;--bg-3:#FAFAFB;--ink:#0A0A0A;--ink-2:#1C1C1E;--mute:#6E6E73;--line:rgba(0,0,0,.08);--line-2:rgba(0,0,0,.05);--teal-50:#E0F4EE;--teal-100:#C6EBDE;--teal-400:#1aa37a;--teal-600:#1aa37a;--teal-700:#1aa37a;--teal-800:#1aa37a;--teal-950:#03382A;--blue-600:#1A6FC4;--blue-50:#E8F1FC;--red:#FF453A;--green:#1aa37a;--amber:#FF9F0A}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;font-feature-settings:"ss01","cv11";background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;scroll-behavior:smooth;overflow-x:hidden;max-width:100%}
 img,svg,video{max-width:100%}
@@ -227,7 +227,7 @@ body.patient-wide .nav-inner{max-width:1572px}
 @media (min-width:901px) and (max-width:1180px){.nav .nav-inner{gap:16px}.nav-links{gap:14px}.nav-link{font-size:14.5px}.logo{width:140px}.logo-img{max-width:140px}.nav .nav-cta .btn{padding:7px 12px;font-size:14px}.nav .nav-cta .nav-signin{padding:7px 10px;font-size:13px}}
 @media (min-width:901px) and (max-width:1040px){.nav .nav-cta .nav-signin{font-size:0;gap:0;padding:8px}}
 .nav .btn{padding:7px 16px;font-size:16px}
-.nav-signin{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--teal-700,#0b7a56);background:#fff;border:1px solid var(--teal-600);border-radius:999px;padding:7px 14px;cursor:pointer;line-height:1.2;transition:background .15s,color .15s}
+.nav-signin{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;color:var(--teal-700,#1aa37a);background:#fff;border:1px solid var(--teal-600);border-radius:999px;padding:7px 14px;cursor:pointer;line-height:1.2;transition:background .15s,color .15s}
 .nav-signin:hover{background:var(--teal-600);color:#fff}
 .nav-signin svg{flex-shrink:0}
 .nav .nav-cta .nav-ic{display:inline-flex;align-items:center;justify-content:center;gap:0;width:46px;height:46px;padding:0;border-radius:50%;font-size:0;flex:none;transition:background .15s,color .15s,transform .15s}
@@ -235,7 +235,7 @@ body.patient-wide .nav-inner{max-width:1572px}
 .nav .nav-cta .nav-signin.nav-ic{border:1.5px solid #1aa37a;color:#1aa37a;background:#fff}
 .nav .nav-cta .nav-signin.nav-ic:hover{background:#1aa37a;color:#fff}
 .nav-doc{background:#1aa37a;color:#fff;box-shadow:0 6px 16px rgba(26,163,122,.3)}
-.nav-doc:hover{background:#12805f;color:#fff}
+.nav-doc:hover{background:#1aa37a;color:#fff}
 .nav .nav-cta{gap:12px}
 @media (max-width:900px){.nav .nav-cta .nav-ic{width:40px;height:40px}.nav .nav-cta .nav-signin.nav-ic{display:none}}
 .nav-user{position:relative}
@@ -254,7 +254,7 @@ body.patient-wide .nav-inner{max-width:1572px}
 /* Safety net before Alpine + full CSS: hide cloaked UI; keep icons from exploding. */
 [x-cloak]{display:none!important}
 .hp-path-ic img{width:26px;height:auto;object-fit:contain}
-.security-item svg{width:20px;height:20px;flex-shrink:0;fill:none;stroke:#0c8b6f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.security-item svg{width:20px;height:20px;flex-shrink:0;fill:none;stroke:#1aa37a;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 /* Top bar (desktop only, > 900px). It sits fixed above the 80px .nav; the body is pushed down by
    its height so every page's existing "clear the 80px header" offsets still line up. Once the
    page scrolls, the bar slides away and .nav returns to top:0. Phones/tablets never show it. */

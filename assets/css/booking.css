@@ -5,7 +5,7 @@
    Below: 4 benefits, CTAs and a facts line.
    ===================================================================== */
 
-.bk-section { --bk-green: #1aa37a; --bk-green-d: #0f7a52; --bk-ink: #0b1b33; --bk-soft: #e6f6ee;
+.bk-section { --bk-green: #1aa37a; --bk-green-d: #1aa37a; --bk-ink: #0b1b33; --bk-soft: #e6f6ee;
     position: relative; padding: 80px 0 72px; color: var(--bk-ink); overflow: hidden;
     background: radial-gradient(ellipse 50% 60% at 18% 30%, #f1faf5 0%, rgba(241, 250, 245, 0) 70%), linear-gradient(180deg, #fff 0%, #f8fcfa 100%); }
 .bk-section svg { fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; flex: none; }
@@ -17,13 +17,13 @@
 .bk-pill svg { width: 18px; height: 18px; }
 .bk-title { margin: 20px 0 0; font-size: clamp(38px, 5vw, 64px); font-weight: 800; line-height: 1.04; letter-spacing: -2px; color: var(--bk-ink); }
 .bk-title span { position: relative; color: var(--bk-green-d); white-space: nowrap; }
-.bk-title span::after { content: ""; position: absolute; left: 45%; right: -2%; bottom: -.16em; height: .16em; border-radius: 50%; border-bottom: 4px solid #4ade80; transform: rotate(-2deg); }
+.bk-title span::after { content: ""; position: absolute; left: 45%; right: -2%; bottom: -.16em; height: .16em; border-radius: 50%; border-bottom: 4px solid #1aa37a; transform: rotate(-2deg); }
 .bk-sub { max-width: 540px; margin: 22px 0 0; font-size: 19px; line-height: 1.5; color: #1f2937; }
 
 .bk-steps { position: relative; display: grid; gap: 18px; margin: 30px 0 0; padding: 0; list-style: none; }
 .bk-steps li { position: relative; display: flex; align-items: center; gap: 22px; }
 .bk-steps li:not(:last-child)::before { content: ""; position: absolute; left: 25px; top: 56px; height: calc(100% - 38px); width: 3px; border-radius: 2px; background: var(--bk-green-d); }
-.bk-num { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(150deg, #1aa37a, #0b6b45); color: #fff; font-size: 18px; font-weight: 800; box-shadow: 0 6px 14px rgba(15, 122, 82, .3); flex: none; }
+.bk-num { display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(150deg, #1aa37a, #1aa37a); color: #fff; font-size: 18px; font-weight: 800; box-shadow: 0 6px 14px rgba(26, 163, 122, .3); flex: none; }
 .bk-step-ic { display: flex; align-items: center; justify-content: center; width: 74px; height: 70px; border-radius: 16px; background: var(--bk-soft); color: var(--bk-green-d); flex: none; }
 .bk-step-ic svg { width: 36px; height: 36px; stroke-width: 2.1; }
 .bk-step-t { font-size: 16px; line-height: 1.4; color: #374151; }
@@ -50,9 +50,9 @@
 .bk-ctas { display: flex; align-items: center; justify-content: center; gap: 32px; margin-top: 48px; }
 .bk-ctas-sep { width: 2px; height: 40px; background: #cfd8d4; }
 .bk-btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; border-radius: 980px; font-weight: 800; white-space: nowrap; transition: transform .15s, box-shadow .15s, background .15s; }
-.bk-btn-primary { padding: 18px 56px; background: linear-gradient(90deg, #0f7a52, #1aa37a); color: #fff; font-size: 22px; box-shadow: 0 12px 26px rgba(15, 122, 82, .3); }
+.bk-btn-primary { padding: 18px 56px; background: linear-gradient(90deg, #1aa37a, #1aa37a); color: #fff; font-size: 22px; box-shadow: 0 12px 26px rgba(26, 163, 122, .3); }
 .bk-btn-primary svg { width: 26px; height: 26px; stroke-width: 2.4; }
-.bk-btn-primary:hover { color: #fff; transform: translateY(-2px); box-shadow: 0 16px 32px rgba(15, 122, 82, .36); }
+.bk-btn-primary:hover { color: #fff; transform: translateY(-2px); box-shadow: 0 16px 32px rgba(26, 163, 122, .36); }
 .bk-btn-ghost { padding: 12px 30px; border: 1.5px solid var(--bk-green); background: #fff; color: var(--bk-green-d); font-size: 18px; text-decoration: underline; text-underline-offset: 4px; }
 .bk-btn-ghost svg { width: 28px; height: 28px; color: var(--bk-green-d); stroke-width: 1.8; }
 .bk-btn-ghost:hover { background: var(--bk-soft); color: var(--bk-green-d); }

@@ -260,7 +260,7 @@ window.ecpLoadRecaptcha = window.ecpLoadRecaptcha || (function () {
 }
 .auth-form input:focus {
   border-color: var(--teal-400);
-  box-shadow: 0 0 0 3px rgba(15,155,110,0.14);
+  box-shadow: 0 0 0 3px rgba(26, 163, 122,0.14);
 }
 .auth-form input:disabled { background: var(--bg-2); opacity: 0.7; }
 
@@ -273,7 +273,7 @@ window.ecpLoadRecaptcha = window.ecpLoadRecaptcha || (function () {
 }
 .auth-phone-field:focus-within {
   border-color: var(--teal-400);
-  box-shadow: 0 0 0 3px rgba(15,155,110,0.14);
+  box-shadow: 0 0 0 3px rgba(26, 163, 122,0.14);
 }
 .auth-cc {
   background: var(--bg-2);
@@ -325,7 +325,7 @@ window.ecpLoadRecaptcha = window.ecpLoadRecaptcha || (function () {
 }
 .auth-btn.primary:hover:not(:disabled) {
   background: var(--teal-700); border-color: var(--teal-700);
-  box-shadow: 0 4px 14px rgba(15,155,110,0.28);
+  box-shadow: 0 4px 14px rgba(26, 163, 122,0.28);
 }
 .auth-btn.ghost { background: transparent; border: 0; color: var(--ink-2); }
 .auth-btn.ghost:hover:not(:disabled) { color: var(--teal-700); }
@@ -380,7 +380,7 @@ window.ecpLoadRecaptcha = window.ecpLoadRecaptcha || (function () {
 .auth-welcome {
   background: var(--teal-50);
   color: var(--teal-800);
-  border: 1px solid rgba(15,155,110,0.15);
+  border: 1px solid rgba(26, 163, 122,0.15);
   padding: 14px 16px;
   border-radius: 12px;
   font-size: 14.5px;

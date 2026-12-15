@@ -6,8 +6,8 @@
    ===================================================================== */
 
 :root {
-    --fx-green: #149a68;
-    --fx-green-d: #0f7c54;
+    --fx-green: #1aa37a;
+    --fx-green-d: #1aa37a;
     --fx-green-t: #e9f7f0;
     --fx-ink: #0f1f3d;
     --fx-mute: #5f6b7a;
@@ -23,7 +23,7 @@
     position: relative;
     padding: 112px 0 22px;
     background:
-        radial-gradient(ellipse 60% 70% at 80% 20%, rgba(20, 154, 104, .10), transparent 70%),
+        radial-gradient(ellipse 60% 70% at 80% 20%, rgba(26, 163, 122, .10), transparent 70%),
         linear-gradient(180deg, #f3faf6 0%, #fff 100%);
 }
 .fdx-hero-grid { display: grid; grid-template-columns: 1.15fr 1fr; align-items: center; gap: 24px; }
@@ -38,7 +38,7 @@
 .fdx-hl { position: relative; display: inline-block; color: var(--fx-green); }
 .fdx-hl::after {
     content: ""; position: absolute; left: 2%; right: 2%; bottom: -6px; height: 8px;
-    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'%3E%3Cpath d='M2 6C50 1 140 1 198 5' fill='none' stroke='%23149a68' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 8' preserveAspectRatio='none'%3E%3Cpath d='M2 6C50 1 140 1 198 5' fill='none' stroke='%231aa37a' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center / 100% 100%;
 }
 .fdx-lede { max-width: 480px; margin: 0 0 22px; font-size: 17px; line-height: 1.55; color: var(--fx-mute); }
 .fdx-trust { display: flex; flex-wrap: wrap; gap: 26px; margin: 0; padding: 0; list-style: none; }
@@ -75,7 +75,7 @@
     border: 1px solid var(--fx-line); border-radius: 12px; background: #fff;
     transition: border-color .15s, box-shadow .15s;
 }
-.fdx-sfield:focus-within { border-color: var(--fx-green); box-shadow: 0 0 0 3px rgba(20, 154, 104, .12); }
+.fdx-sfield:focus-within { border-color: var(--fx-green); box-shadow: 0 0 0 3px rgba(26, 163, 122, .12); }
 .fdx-sfield > svg, .fdx-side-loc > svg {
     width: 19px; height: 19px; flex: none;
     fill: none; stroke: var(--fx-mute); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
@@ -266,7 +266,7 @@
 .fdx-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .fdx-tag {
     padding: 4px 11px; border-radius: 999px; background: var(--fx-green-t);
-    font-size: 12.5px; font-weight: 500; color: #1d5d43; text-decoration: none;
+    font-size: 12.5px; font-weight: 500; color: #1aa37a; text-decoration: none;
 }
 .fdx-tag.more { background: none; color: var(--fx-green); font-weight: 700; }
 .fdx-hours { margin-top: 8px; font-size: 12.5px; color: var(--fx-mute); }

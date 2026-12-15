@@ -10,7 +10,7 @@
 /* Plain text items with icons; the current section is a filled green pill; Search is an outlined pill on the right. */
 .whn-item { flex: none; display: inline-flex; align-items: center; gap: 7px; height: 36px; padding: 0 14px; border-radius: 980px; border: 1px solid transparent; background: transparent; color: var(--ink-2); font-size: 14px; font-weight: 600; white-space: nowrap; text-decoration: none; transition: background .15s, border-color .15s, color .15s; }
 .whn-item:hover { background: var(--teal-50); color: var(--teal-800); }
-.whn-item.is-active { background: var(--teal-700); border-color: var(--teal-700); color: #fff; box-shadow: 0 2px 8px rgba(11,127,90,.25); }
+.whn-item.is-active { background: var(--teal-700); border-color: var(--teal-700); color: #fff; box-shadow: 0 2px 8px rgba(26, 163, 122,.25); }
 .whn-item.is-home { font-weight: 700; }
 .whn-ic { font-size: 15px; line-height: 1; }
 .whn-sep { display: none; }
@@ -46,7 +46,7 @@
 .wh-signup li { display: flex; align-items: center; gap: 9px; }
 .wh-signup li .wh-ic { flex: none; color: #fff; fill: var(--teal-700); stroke: #fff; }
 .wh-signup-img { display: block; width: auto; height: 104px; max-width: 300px; object-fit: contain; mix-blend-mode: multiply; -webkit-mask-image: radial-gradient(ellipse 62% 70% at 50% 52%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 62% 70% at 50% 52%, #000 55%, transparent 100%); }
-.wh-signup .btn { border-radius: 980px; padding: 13px 34px; background: var(--teal-800); border-color: var(--teal-800); font-weight: 700; box-shadow: 0 4px 14px rgba(7,107,76,.25); }
+.wh-signup .btn { border-radius: 980px; padding: 13px 34px; background: var(--teal-800); border-color: var(--teal-800); font-weight: 700; box-shadow: 0 4px 14px rgba(26, 163, 122,.25); }
 .wh-signup .btn:hover { background: var(--teal-700); }
 @media (max-width: 900px) {
   .wh-signup { grid-template-columns: minmax(0, 1fr) auto; padding: 20px 22px; }

@@ -45,8 +45,8 @@
       var style = document.createElement('style');
       style.textContent =
         '.flatpickr-day.selected,.flatpickr-day.selected:hover,.flatpickr-day.startRange,.flatpickr-day.endRange' +
-        '{background:#0F9B6E;border-color:#0F9B6E}' +
-        '.flatpickr-day.today{border-color:#0F9B6E}' +
+        '{background:#1aa37a;border-color:#1aa37a}' +
+        '.flatpickr-day.today{border-color:#1aa37a}' +
         '.flatpickr-calendar{font-family:inherit}' +
         'input.ecp-dp-alt[readonly]{background-color:inherit}';
       document.head.appendChild(style);

@@ -7,7 +7,7 @@
 /* --hh-h: slide height on desktop. Viewport minus the 80px nav and the 64px slider footer, so the controls stay on screen. */
 .hh {
   --ink: #090f20;
-  --green: #006955;
+  --green: #1aa37a;
   --mint: #d9f3e9;
   --muted: #73798b;
   --gold: #d9b66d;
@@ -238,7 +238,7 @@ section#top {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #36a88b
+  background: #1aa37a
 }
 
 .hh-badge .hh-divider {
@@ -305,7 +305,7 @@ section#top {
   background: #fff;
   border: 1px solid #c1e6d8;
   border-radius: 50px;
-  box-shadow: 0 7px 25px #0069550b;
+  box-shadow: 0 7px 25px #1aa37a0b;
   position: relative;
   z-index: 4
 }
@@ -438,7 +438,7 @@ section#top {
   position: absolute;
   inset: 0;
   border-radius: 50%;
-  background: radial-gradient(circle, #60bda0 0, #b7e8d7 55%, #eafff6 56%, #b4e4d3 62%, transparent 63%);
+  background: radial-gradient(circle, #1aa37a 0, #b7e8d7 55%, #eafff6 56%, #b4e4d3 62%, transparent 63%);
   box-shadow: 0 0 0 15px #fff6, 0 0 0 30px #bce7d940, 0 0 0 50px #ffffff66
 }
 
@@ -461,10 +461,10 @@ section#top {
   width: 40px;
   height: 40px;
   background: #fff;
-  color: #049a76;
+  color: #1aa37a;
   border-radius: 50%;
   font-size: 28px;
-  box-shadow: 0 5px 15px #16805e15
+  box-shadow: 0 5px 15px #1aa37a15
 }
 
 .hh-orbit:after {
@@ -487,7 +487,7 @@ section#top {
   content: "";
   position: absolute;
   inset: 2%;
-  border: 2px solid #4fbf9c;
+  border: 2px solid #1aa37a;
   border-radius: 50%;
   opacity: 0;
   pointer-events: none
@@ -508,7 +508,7 @@ section#top {
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  filter: drop-shadow(0 18px 28px #0069551f)
+  filter: drop-shadow(0 18px 28px #1aa37a1f)
 }
 
 .hh-active .hh-avatar img {
@@ -526,7 +526,7 @@ section#top {
   border: 1px solid #fff;
   border-radius: 23px;
   padding: 17px 16px;
-  box-shadow: 0 10px 28px #135c4810;
+  box-shadow: 0 10px 28px #1aa37a10;
   max-width: 260px;
   animation: hh-float 6s ease-in-out infinite
 }
@@ -538,7 +538,7 @@ section#top {
   place-items: center;
   border-radius: 50%;
   background: #d8f2e9;
-  color: #007f67;
+  color: #1aa37a;
   flex-shrink: 0
 }
 
@@ -624,7 +624,7 @@ section#top {
 
 .hh-revenue small {
   font-size: 9px;
-  color: #0a9d72
+  color: #1aa37a
 }
 
 .hh-bars {
@@ -638,7 +638,7 @@ section#top {
 .hh-bars i {
   width: 8px;
   height: var(--h);
-  background: linear-gradient(#0aa574, #b8ebd9);
+  background: linear-gradient(#1aa37a, #b8ebd9);
   border-radius: 2px
 }
 
@@ -709,7 +709,7 @@ section#top {
   height: 24px;
   display: block;
   margin: 0 auto 6px;
-  color: #09856a
+  color: #1aa37a
 }
 
 .hh-appointment {
@@ -988,7 +988,7 @@ section#top {
 .hh-timer span {
   display: block;
   height: 100%;
-  background: #008567;
+  background: #1aa37a;
   transform: scaleX(0);
   transform-origin: left
 }
