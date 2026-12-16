@@ -8,6 +8,7 @@
 // $modules below and pricing.php together.
 // =====================================================================
 require_once __DIR__ . '/partials/helpers.php';
+require_once __DIR__ . '/partials/clinic-software-previews.php';
 
 // Plan name + price come from the app admin (/admin/plans → 'standard').
 $plan = ecp_standard_plan();
@@ -34,9 +35,11 @@ $walkthrough = array_values(array_filter(
 ));
 
 // The nine things the Standard plan includes (mirrors the /pricing card).
+// 'nav' = [icon, sidebar label, sidebar blurb] for the feature scroller.
 $modules = [
     [
-        'id' => 'records', 'icon' => '🗂️', 'name' => 'Patient Records',
+        'id' => 'records', 'name' => 'Patient Records',
+        'nav' => ['folder', 'Patient Records', 'Every patient’s history in one place'],
         'title' => 'Every patient’s story in one place',
         'body' => 'Register a patient once and every visit, vital, diagnosis and prescription builds up in their profile — found in seconds, never lost in a paper file.',
         'points' => [
@@ -45,10 +48,10 @@ $modules = [
             'Full visit history — complaints, diagnosis, notes and medicines',
             'Last visits, vitals and medications shown during every consult',
         ],
-        'img' => 'Patient-visit.png',
     ],
     [
-        'id' => 'appointments', 'icon' => '📅', 'name' => 'Appointments & walk-in queue',
+        'id' => 'appointments', 'name' => 'Appointments & walk-in queue',
+        'nav' => ['calendar', 'Appointments', 'Manage bookings and walk-ins'],
         'title' => 'Booked patients and walk-ins, in one queue',
         'body' => 'Book appointments in seconds and let walk-ins join the same queue with a token, so reception always knows who is next.',
         'points' => [
@@ -57,10 +60,10 @@ $modules = [
             'Walk-ins get a token and join today’s queue',
             'Colour-coded status: waiting, in consult, completed, no-show',
         ],
-        'img' => 'Walk-in.png',
     ],
     [
-        'id' => 'rx', 'icon' => '💊', 'name' => 'Prescriptions & Pharmacy',
+        'id' => 'rx', 'name' => 'Prescriptions & Pharmacy',
+        'nav' => ['rx', 'Prescriptions', 'Write, print or share in a few taps'],
         'title' => 'Clear prescriptions in a few taps',
         'body' => 'Write prescriptions from a built-in medicine list with dose, frequency and duration — then print them or share them with the patient.',
         'points' => [
@@ -69,10 +72,10 @@ $modules = [
             'Save your own templates for common conditions',
             'Print on your letterhead or send on WhatsApp',
         ],
-        'img' => 'Patient-visit.png',
     ],
     [
-        'id' => 'billing', 'icon' => '🧾', 'name' => 'Billing & invoicing (GST-ready)',
+        'id' => 'billing', 'name' => 'Billing & invoicing (GST-ready)',
+        'nav' => ['bill', 'Billing & Invoicing', 'GST invoices, ready to print'],
         'title' => 'Bill at the end of the consult',
         'body' => 'Charges, discounts and GST are settled right along with the visit, and every invoice is ready to print or download.',
         'points' => [
@@ -81,10 +84,10 @@ $modules = [
             'GST invoices as PDF',
             'Export to Excel or Tally for your accountant',
         ],
-        'img' => 'dashbord.png',
     ],
     [
-        'id' => 'clinical', 'icon' => '🩺', 'name' => 'Vitals, diagnosis & follow-ups',
+        'id' => 'clinical', 'name' => 'Vitals, diagnosis & follow-ups',
+        'nav' => ['pulse', 'Vitals & Follow-ups', 'Track progress and next visits'],
         'title' => 'Clinical notes that follow the patient',
         'body' => 'Record vitals and diagnosis during the visit and set the next follow-up, so no patient slips through the cracks.',
         'points' => [
@@ -93,10 +96,10 @@ $modules = [
             'Set follow-up dates at the end of a consult',
             'A follow-up list showing who is due and when',
         ],
-        'img' => 'Patient-visit.png',
     ],
     [
-        'id' => 'reports', 'icon' => '📊', 'name' => 'Daily reports & analytics',
+        'id' => 'reports', 'name' => 'Daily reports & analytics',
+        'nav' => ['chart', 'Reports & Analytics', 'See how your clinic did today'],
         'title' => 'Know how your clinic did today',
         'body' => 'Today by default, any date range on demand — what you collected, what you billed and what is still due.',
         'points' => [
@@ -105,22 +108,10 @@ $modules = [
             'GST per rate — taxable value and tax collected',
             'Invoice-level detail, downloadable as CSV',
         ],
-        'img' => 'Report.png',
     ],
     [
-        'id' => 'team', 'icon' => '👥', 'name' => 'Unlimited patients & staff',
-        'title' => 'Grow without paying per seat',
-        'body' => 'Add every doctor, nurse and receptionist in your clinic, and register as many patients as you see — the price stays the same.',
-        'points' => [
-            'Unlimited patient records',
-            'Unlimited staff user logins',
-            'Roles for doctor, nurse, receptionist and lab staff',
-            'Each person only sees what their role needs',
-        ],
-        'img' => 'Calender.png',
-    ],
-    [
-        'id' => 'profile', 'icon' => '🌐', 'name' => 'Public doctor profile',
+        'id' => 'profile', 'name' => 'Public doctor profile',
+        'nav' => ['profile', 'Public Doctor Profile', 'Be found and booked online'],
         'title' => 'Get found by new patients',
         'body' => 'Your clinic gets its own public profile on eclinicpro.com, where patients can find you and book an appointment.',
         'points' => [
@@ -129,10 +120,22 @@ $modules = [
             'Patients can book online from your profile',
             'Online bookings land straight in your calendar',
         ],
-        'img' => 'Book-an-appointment.png',
     ],
     [
-        'id' => 'reel', 'icon' => '🎬', 'name' => 'Instagram Reel every month',
+        'id' => 'team', 'name' => 'Unlimited patients & staff',
+        'nav' => ['users', 'Unlimited Patients & Staff', 'Grow without paying per seat'],
+        'title' => 'Grow without paying per seat',
+        'body' => 'Add every doctor, nurse and receptionist in your clinic, and register as many patients as you see — the price stays the same.',
+        'points' => [
+            'Unlimited patient records',
+            'Unlimited staff user logins',
+            'Roles for doctor, nurse, receptionist and lab staff',
+            'Each person only sees what their role needs',
+        ],
+    ],
+    [
+        'id' => 'reel', 'name' => 'Instagram Reel every month',
+        'nav' => ['reel', 'Instagram Reel', 'One Reel post every month'],
         'title' => '1 Instagram Reel post per month',
         'body' => 'Staying visible on social media takes time you don’t have. Every month, the plan includes one Instagram Reel post for your clinic.',
         'points' => [
@@ -140,14 +143,13 @@ $modules = [
             'Included in the plan — no extra charge',
             'Keeps your clinic visible to patients nearby',
         ],
-        'img' => null,
     ],
 ];
 
 $clinicTypes = [
-    ['🧑‍⚕️', 'Solo doctors', 'Run appointments, prescriptions and billing yourself — or with one receptionist — without paperwork.'],
-    ['🏥', 'Multi-doctor clinics', 'Every doctor gets their own schedule, while patient records, queue and billing stay shared.'],
-    ['🦷', 'Specialty clinics', 'Built for the way specialists work — dentistry, dermatology, pediatrics, physiotherapy, homeopathy and general practice.'],
+    ['solo', '24×7 Doctors', 'For your convenience, prescriptions, referrals and more.', 'Doctor writing notes at a clinic desk'],
+    ['multi', 'Multi-Specialty Clinic', 'Specialist doctors under one roof.', 'Two doctors discussing a report with a patient'],
+    ['specialty', 'Specialty Clinics', 'Cardiology, Pediatrics, Gynaecology, Diabetology, Pulmonology, and more.', 'Doctor talking with an older couple'],
 ];
 $specialtyLinks = [
     ['/gps', 'General practice'],
@@ -159,10 +161,10 @@ $specialtyLinks = [
 ];
 
 $challenges = [
-    ['📂', 'Paper files and lost records', 'Every visit, prescription and vital is saved to the patient’s digital profile and found in seconds.'],
-    ['⏳', 'Crowded waiting rooms', 'Appointments and walk-ins share one token queue, so patients know when it’s their turn.'],
-    ['🧮', 'Billing and GST headaches', 'GST invoices at the end of each visit, and daily reports your accountant can use directly.'],
-    ['📣', 'Hard to be found online', 'A public doctor profile on eclinicpro.com plus a monthly Instagram Reel keep new patients coming.'],
+    ['files', 'Paper files and lost records', 'Keep every visit, prescription and vital in a secure digital profile.'],
+    ['waiting', 'Crowded waiting rooms', 'Manage appointments and walk-ins with a smart token queue.'],
+    ['gst', 'Billing and GST headaches', 'Generate GST invoices and get daily reports instantly.'],
+    ['online', 'Hard to be found online', 'Get a professional clinic profile on eClinicPro.com and attract new patients.'],
 ];
 
 $steps = [
@@ -184,8 +186,9 @@ require __DIR__ . '/partials/header.php';
 ?>
 <script>if (window.ecpTrack) window.ecpTrack('ViewContent', { content_name: 'Clinic management software' });</script>
 
+<link rel="stylesheet" href="/assets/css/clinic-software.css?v=<?= @filemtime(__DIR__ . '/assets/css/clinic-software.css') ?: 1 ?>">
 <style>
-    .cms { --c-ink: #0d1f12; --c-body: #4e6e56; --c-mute: #6b8a72; --c-brand: #0F9B6E; --c-brand-d: #0B7F5A; --c-deep: #03382A; --c-soft: #e8f6ef; --c-line: #e3efe8; }
+    .cms { --c-ink: #0d1f12; --c-body: #4e6e56; --c-mute: #6b8a72; --c-brand: #1aa37a; --c-brand-d: #168c69; --c-deep: #03382A; --c-soft: #e8f6ef; --c-line: #e3efe8; }
     .cms-eyebrow { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--c-brand); margin-bottom: 12px; }
     .cms-h2 { font-size: clamp(26px, 3.6vw, 42px); font-weight: 800; letter-spacing: -0.025em; line-height: 1.15; color: var(--c-ink); margin: 0 0 14px; }
     .cms-lede { font-size: 16.5px; line-height: 1.75; color: var(--c-body); margin: 0; }
@@ -275,40 +278,10 @@ require __DIR__ . '/partials/header.php';
     .cms-chapters button:hover { border-color: #a8d8be; }
     .cms-chapters button.is-on { background: var(--c-brand); border-color: var(--c-brand); color: #fff; }
 
-    /* ── Module tabs ── */
-    .cms-tabs { display: grid; grid-template-columns: 300px 1fr; gap: 28px; max-width: 1160px; margin: 0 auto; align-items: start; }
-    .cms-tablist { display: flex; flex-direction: column; gap: 6px; position: sticky; top: 100px; }
-    .cms-tab { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; font: inherit; font-size: 15px; font-weight: 600; color: var(--c-body); background: #fff; border: 1.5px solid var(--c-line); border-radius: 12px; padding: 12px 14px; cursor: pointer; transition: all .2s ease; }
-    .cms-tab:hover { border-color: #a8d8be; color: var(--c-ink); }
-    .cms-tab .ic { width: 34px; height: 34px; border-radius: 10px; background: var(--c-soft); display: grid; place-items: center; font-size: 17px; flex-shrink: 0; }
-    .cms-tab[aria-selected="true"] { background: var(--c-deep); border-color: var(--c-deep); color: #fff; box-shadow: 0 10px 24px rgba(3, 56, 42, .2); }
-    .cms-tab[aria-selected="true"] .ic { background: rgba(255, 255, 255, .14); }
-    .cms-panel { background: #fff; border: 1.5px solid var(--c-line); border-radius: 22px; padding: 34px; box-shadow: 0 8px 30px rgba(3, 56, 42, .06); }
-    .cms-panel h3 { font-size: clamp(22px, 2.4vw, 28px); font-weight: 800; letter-spacing: -0.02em; color: var(--c-ink); margin: 0 0 10px; }
-    .cms-panel > p { font-size: 15.5px; line-height: 1.7; color: var(--c-body); margin: 0 0 20px; }
-    .cms-points { list-style: none; padding: 0; margin: 0 0 24px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 20px; }
-    .cms-points li { display: flex; gap: 10px; font-size: 14.5px; line-height: 1.5; color: #3a5742; }
-    .cms-points li::before { content: '✓'; flex-shrink: 0; width: 22px; height: 22px; border-radius: 50%; background: var(--c-soft); color: var(--c-brand); font-weight: 800; font-size: 12px; display: grid; place-items: center; }
-    .cms-shot { border-radius: 14px; overflow: hidden; border: 1px solid #dbe8e1; box-shadow: 0 14px 40px rgba(3, 56, 42, .12); }
-    .cms-shot img { display: block; width: 100%; height: auto; }
-    .cms-reel { display: flex; align-items: center; gap: 22px; padding: 26px; border-radius: 16px; background: linear-gradient(135deg, #fdf2f8, #f5f3ff 50%, #fff7ed); border: 1px solid #f1e4f0; }
-    .cms-reel-phone { width: 110px; aspect-ratio: 9 / 16; flex-shrink: 0; border-radius: 18px; background: linear-gradient(160deg, #f58529, #dd2a7b 50%, #8134af); display: grid; place-items: center; color: #fff; font-size: 34px; box-shadow: 0 12px 30px rgba(129, 52, 175, .3); }
-    .cms-reel p { margin: 0; font-size: 15px; line-height: 1.65; color: #4a3b52; }
-    .cms-reel b { color: #1f1027; }
-
-    /* ── Cards ── */
-    .cms-grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; max-width: 1120px; margin: 0 auto; }
-    .cms-grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; max-width: 1160px; margin: 0 auto; }
-    .cms-card { background: #fff; border: 1.5px solid var(--c-line); border-radius: 20px; padding: 28px 24px; transition: transform .2s ease, border-color .2s ease, box-shadow .2s ease; }
-    .cms-card:hover { transform: translateY(-4px); border-color: #a8d8be; box-shadow: 0 16px 40px rgba(3, 56, 42, .1); }
-    .cms-card .ic { width: 54px; height: 54px; border-radius: 16px; background: var(--c-soft); display: grid; place-items: center; font-size: 26px; margin-bottom: 16px; }
-    .cms-card h3 { font-size: 18px; font-weight: 700; color: var(--c-ink); margin: 0 0 8px; }
-    .cms-card p { font-size: 14.5px; line-height: 1.65; color: var(--c-mute); margin: 0; }
+    /* ── Specialty links ── */
     .cms-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 30px; }
     .cms-chips a { padding: 8px 16px; border-radius: 999px; background: #fff; border: 1.5px solid var(--c-line); color: var(--c-brand-d); font-size: 14px; font-weight: 600; text-decoration: none; }
     .cms-chips a:hover { border-color: var(--c-brand); background: #f0faf5; }
-    .cms-challenge { position: relative; overflow: hidden; }
-    .cms-challenge::after { content: ''; position: absolute; right: -40px; top: -40px; width: 110px; height: 110px; border-radius: 50%; background: var(--c-soft); opacity: .7; }
 
     /* ── Steps ── */
     .cms-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; max-width: 980px; margin: 0 auto; counter-reset: cmsstep; }
@@ -355,10 +328,6 @@ require __DIR__ . '/partials/header.php';
         .cms-hero-sub { margin-left: auto; margin-right: auto; }
         .cms-hero-ctas { justify-content: center; }
         .cms-art { max-width: 460px; }
-        .cms-tabs { grid-template-columns: 1fr; }
-        .cms-tablist { position: static; flex-direction: row; overflow-x: auto; padding-bottom: 6px; scroll-snap-type: x mandatory; }
-        .cms-tab { width: auto; flex-shrink: 0; scroll-snap-align: start; }
-        .cms-grid4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .cms-price { grid-template-columns: 1fr; }
     }
     @media (max-width: 760px) {
@@ -367,10 +336,8 @@ require __DIR__ . '/partials/header.php';
         .cms-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .cms-stat:nth-child(3) { border-left: 0; }
         .cms-stat:nth-child(n+3) { border-top: 1px solid rgba(255, 255, 255, .12); }
-        .cms-grid3, .cms-steps { grid-template-columns: 1fr; }
+        .cms-steps { grid-template-columns: 1fr; }
         .cms-step::after { display: none; }
-        .cms-points { grid-template-columns: 1fr; }
-        .cms-panel { padding: 24px 20px; }
         .cms-caption { left: 8px; right: 8px; bottom: 8px; padding: 8px 12px; }
         .cms-caption span { font-size: 12.5px; }
         .cms-caption b { font-size: 11px; }
@@ -379,10 +346,8 @@ require __DIR__ . '/partials/header.php';
         .cms-ribbon { font-size: 15px; padding: 10px 14px; }
         .cms-price { padding: 28px 22px; }
         .cms-cta { padding: 40px 22px; border-radius: 22px; }
-        .cms-reel { flex-direction: column; text-align: center; }
     }
     @media (max-width: 480px) {
-        .cms-grid4 { grid-template-columns: 1fr; }
         .cms-btn { width: 100%; }
         .cms-frame-url { display: none; }
     }
@@ -489,41 +454,42 @@ require __DIR__ . '/partials/header.php';
 </section>
 <?php endif; ?>
 
-<!-- ═══════ WHAT'S INCLUDED (tabs) ═══════ -->
-<section class="cms-sec alt" id="features">
+<!-- ═══════ KEY FEATURES (sidebar follows the scroll) ═══════ -->
+<section class="cms-sec2 cms-feat" id="features">
     <div class="wrap">
         <div class="cms-head reveal">
-            <span class="cms-eyebrow">Why eClinicPro</span>
+            <span class="cms-rule">WHY eCLINICPRO</span>
             <h2 class="cms-h2">Everything your clinic needs, in one plan</h2>
-            <p class="cms-lede">Nine things every eClinicPro clinic gets from day one. Pick one to see how it works.</p>
+            <p class="cms-lede">Manage patients, appointments, billing, and more — all in one simple, powerful platform.</p>
         </div>
 
-        <div class="cms-tabs reveal">
-            <div class="cms-tablist" role="tablist" aria-label="What is included">
+        <?php $total = count($modules); ?>
+        <div class="cms-scroller" id="cmsScroller">
+            <nav class="cms-nav" aria-label="Key features">
+                <h3>Key Features</h3>
+                <ol>
+                    <?php foreach ($modules as $i => $m): [$icon, $label, $blurb] = $m['nav']; ?>
+                        <li<?= $i === 0 ? ' class="is-on"' : '' ?>>
+                            <a href="#feature-<?= e($m['id']) ?>"<?= $i === 0 ? ' aria-current="true"' : '' ?>>
+                                <span class="ic"><?= cms_icon($icon) ?></span>
+                                <span><b><span><?= sprintf('%02d', $i + 1) ?></span><?= e($label) ?></b><small><?= e($blurb) ?></small></span>
+                            </a>
+                        </li>
+                    <?php endforeach; ?>
+                </ol>
+            </nav>
+
+            <div class="cms-fpanels">
                 <?php foreach ($modules as $i => $m): ?>
-                    <button type="button" class="cms-tab" role="tab" id="tab-<?= e($m['id']) ?>"
-                            aria-controls="panel-<?= e($m['id']) ?>" aria-selected="<?= $i === 0 ? 'true' : 'false' ?>" tabindex="<?= $i === 0 ? '0' : '-1' ?>">
-                        <span class="ic" aria-hidden="true"><?= $m['icon'] ?></span><?= e($m['name']) ?>
-                    </button>
-                <?php endforeach; ?>
-            </div>
-            <div>
-                <?php foreach ($modules as $i => $m): ?>
-                    <div class="cms-panel" role="tabpanel" id="panel-<?= e($m['id']) ?>" aria-labelledby="tab-<?= e($m['id']) ?>"<?= $i === 0 ? '' : ' hidden' ?>>
+                    <article class="cms-fpanel" id="feature-<?= e($m['id']) ?>">
+                        <span class="cms-count"><?= sprintf('%02d / %02d', $i + 1, $total) ?></span>
                         <h3><?= e($m['title']) ?></h3>
                         <p><?= e($m['body']) ?></p>
-                        <ul class="cms-points">
-                            <?php foreach ($m['points'] as $pt): ?><li><?= e($pt) ?></li><?php endforeach; ?>
+                        <ul class="cms-ticks">
+                            <?php foreach ($m['points'] as $pt): ?><li><?= cms_icon('check') ?><span><?= e($pt) ?></span></li><?php endforeach; ?>
                         </ul>
-                        <?php if ($m['img'] && is_file(__DIR__ . '/assets/img/screens/' . $m['img'])): ?>
-                            <div class="cms-shot"><img src="/assets/img/screens/<?= e($m['img']) ?>" alt="<?= e($m['name']) ?> in eClinicPro" loading="lazy" width="2377" height="1339"></div>
-                        <?php elseif ($m['id'] === 'reel'): ?>
-                            <div class="cms-reel">
-                                <div class="cms-reel-phone" aria-hidden="true">▶</div>
-                                <p><b>Your clinic on Instagram, every month.</b><br>One Reel post per month is part of your plan — a simple way to stay in front of patients in your area.</p>
-                            </div>
-                        <?php endif; ?>
-                    </div>
+                        <?= cms_preview($m['id']) ?>
+                    </article>
                 <?php endforeach; ?>
             </div>
         </div>
@@ -531,20 +497,22 @@ require __DIR__ . '/partials/header.php';
 </section>
 
 <!-- ═══════ CLINIC TYPES ═══════ -->
-<section class="cms-sec">
+<section class="cms-sec2">
     <div class="wrap">
         <div class="cms-head reveal">
-            <span class="cms-eyebrow">Built for your clinic</span>
-            <h2 class="cms-h2">From a one-doctor practice to a busy multi-doctor clinic</h2>
-            <p class="cms-lede">The same simple system scales with you — add doctors and staff anytime at no extra cost.</p>
+            <span class="cms-rule">OUR EXPERTISE &amp; CARE</span>
+            <h2 class="cms-h2">From a One-Doctor Practice to a Busy Multi-Doctor Clinic</h2>
+            <p class="cms-lede">The one place from which all your healthcare and wellness needs are cared for.</p>
         </div>
-        <div class="cms-grid3 reveal">
-            <?php foreach ($clinicTypes as [$ic, $name, $desc]): ?>
-                <div class="cms-card">
-                    <div class="ic" aria-hidden="true"><?= $ic ?></div>
-                    <h3><?= e($name) ?></h3>
-                    <p><?= e($desc) ?></p>
-                </div>
+        <div class="cms-types reveal">
+            <?php foreach ($clinicTypes as [$img, $name, $desc, $alt]): ?>
+                <article class="cms-type">
+                    <img src="/assets/img/clinic-software/<?= e($img) ?>.webp" alt="<?= e($alt) ?>" loading="lazy" width="560" height="297">
+                    <div>
+                        <h3><?= e($name) ?></h3>
+                        <p><?= e($desc) ?></p>
+                    </div>
+                </article>
             <?php endforeach; ?>
         </div>
         <div class="cms-chips reveal">
@@ -555,22 +523,31 @@ require __DIR__ . '/partials/header.php';
     </div>
 </section>
 
-<!-- ═══════ CHALLENGES ═══════ -->
-<section class="cms-sec alt">
+<!-- ═══════ PROBLEMS WE SOLVE ═══════ -->
+<section class="cms-sec2 cms-prob">
     <div class="wrap">
         <div class="cms-head reveal">
-            <span class="cms-eyebrow">Problems we solve</span>
-            <h2 class="cms-h2">The everyday clinic headaches, sorted</h2>
+            <span class="cms-rule">PROBLEMS WE SOLVE</span>
+            <h2 class="cms-h2">The everyday clinic headaches, <span class="cms-sorted">sorted.<svg viewBox="0 0 160 12" preserveAspectRatio="none" aria-hidden="true"><path d="M1 8C50 0 110 0 159 8l-3 4C108 4 52 4 1 8z" fill="currentColor"/></svg></span></h2>
+            <p class="cms-lede">Common challenges at clinics, and how eClinicPro takes care of them.</p>
         </div>
-        <div class="cms-grid4 reveal">
-            <?php foreach ($challenges as [$ic, $name, $desc]): ?>
-                <div class="cms-card cms-challenge">
-                    <div class="ic" aria-hidden="true"><?= $ic ?></div>
-                    <h3><?= e($name) ?></h3>
-                    <p><?= e($desc) ?></p>
-                </div>
+        <?php
+        // Dashed curve from each card's dot to the next card (the last one links back up).
+        $links = [['0 0 40 59', 'M0 0Q40 4 40 59'], ['0 0 84 59', 'M84 0Q8 4 0 59'], ['0 0 40 59', 'M0 0Q40 4 40 59'], ['0 0 48 59', 'M48 59Q4 55 0 0']];
+        ?>
+        <ol class="cms-probs reveal">
+            <?php foreach ($challenges as $i => [$art, $name, $desc]): ?>
+                <li>
+                    <span class="num" aria-hidden="true"><?= sprintf('%02d', $i + 1) ?></span>
+                    <span class="art"><?= cms_problem_art($art) ?></span>
+                    <div class="tx">
+                        <h3><?= e($name) ?></h3>
+                        <p><?= e($desc) ?></p>
+                    </div>
+                    <span class="link" aria-hidden="true"><svg viewBox="<?= $links[$i][0] ?>"><path d="<?= $links[$i][1] ?>"/></svg></span>
+                </li>
             <?php endforeach; ?>
-        </div>
+        </ol>
     </div>
 </section>
 
@@ -675,29 +652,28 @@ require __DIR__ . '/partials/header.php';
 </script>
 
 <script>
-    /* ─── Feature tabs (roving tabindex, arrow keys) ─── */
+    /* ─── Key features: highlight the sidebar item for the panel on screen ─── */
     (function () {
-        const tabs = Array.from(document.querySelectorAll('.cms-tab'));
-        if (!tabs.length) return;
-        function select(tab, focus) {
-            tabs.forEach(t => {
-                const on = t === tab;
-                t.setAttribute('aria-selected', on ? 'true' : 'false');
-                t.tabIndex = on ? 0 : -1;
-                document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+        const root = document.getElementById('cmsScroller');
+        if (!root || !('IntersectionObserver' in window)) return;
+        const panels = Array.from(root.querySelectorAll('.cms-fpanel'));
+        const items = Array.from(root.querySelectorAll('.cms-nav li'));
+        const strip = root.querySelector('.cms-nav ol');
+        function activate(n) {
+            items.forEach((li, i) => {
+                li.classList.toggle('is-on', i === n);
+                li.classList.toggle('is-done', i < n);
+                const a = li.firstElementChild;
+                if (i === n) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
             });
-            if (focus) tab.focus();
-            tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+            // On small screens the list is a horizontal strip: keep the active pill in view.
+            if (strip.scrollWidth > strip.clientWidth) strip.scrollTo({ left: items[n].offsetLeft - 20, behavior: 'smooth' });
         }
-        tabs.forEach((tab, i) => {
-            tab.addEventListener('click', () => select(tab, false));
-            tab.addEventListener('keydown', e => {
-                const next = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-                if (next === undefined) return;
-                e.preventDefault();
-                select(tabs[(i + next + tabs.length) % tabs.length], true);
-            });
-        });
+        // A thin line 40% down the viewport; whichever panel crosses it is active.
+        const io = new IntersectionObserver(entries => {
+            entries.forEach(en => { if (en.isIntersecting) activate(panels.indexOf(en.target)); });
+        }, { rootMargin: '-40% 0px -59% 0px' });
+        panels.forEach(p => io.observe(p));
     })();
 
     /* ─── Auto-play walkthrough: plays while on screen, pausable ─── */
