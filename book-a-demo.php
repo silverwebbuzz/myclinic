@@ -159,237 +159,119 @@ function ecp_demo_emails(array $form, bool $modalRequest = false): void
 require __DIR__ . '/partials/header.php';
 ?>
 
-<section style="padding: 140px 0 100px; background-image: url('/assets/img/logos/book-a-demo-bg.png'); background-size: cover; background-position: center;">
-    <div class="wrap">
-        <div style="display: grid; grid-template-columns: 1fr 1.05fr; gap: 80px; align-items: start;" class="demo-grid">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700&display=swap">
+<link rel="stylesheet" href="/assets/css/book-a-demo.css?v=<?= @filemtime(__DIR__ . '/assets/css/book-a-demo.css') ?: 1 ?>">
 
-            <!-- ============ SIDEBAR ============ -->
-            <div class="reveal">
-                <span class="eyebrow">15-minute demo</span>
-                <h1 class="h-display" style="font-size: 42px; letter-spacing: -1.2px; margin-top: 14px; margin-bottom: 18px;">
-                    <b>A 15-minute look at your clinic on <span style="color: var(--teal-700); font-weight: 700;">eClinicPro.</span></b>
-                </h1>
-                <p class="lede" style="font-size: 17px; margin-bottom: 28px;">
-                    Tell us about your clinic. We'll set up a tailored demo using your specialty's templates and walk you through it live.
-                </p>
+<section class="bd">
+    <div class="wrap bd-grid">
 
-                <!-- <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 32px;">
-                    <?php
-                    $points = [
-                        ['✓', 'Tailored to your specialty', 'GP, dental, homeo, derma, peds, physio — we configure the demo to match.'],
-                        ['🎥', 'Live walk-through', 'Real screens, real workflow. Bring your hardest question.'],
-                        ['📋', 'Migration plan', "We'll show you exactly how to move your existing records."],
-                        ['🛡️', 'No pressure', 'No sales pitch. No follow-up calls unless you ask for them.'],
-                    ];
-                    foreach ($points as [$ic, $t, $d]): ?>
-                    <div style="display: flex; gap: 14px; align-items: flex-start;">
-                        <div style="width: 32px; height: 32px; border-radius: 8px; background: var(--teal-50); color: var(--teal-700); display: grid; place-items: center; flex-shrink: 0; font-size: 14px;">
-                            <?= $ic ?>
-                        </div>
-                        <div>
-                            <div style="font-size: 15px; font-weight: 500;"><?= e($t) ?></div>
-                            <div style="font-size: 13.5px; color: var(--mute); margin-top: 2px; line-height: 1.55;"><?= e($d) ?></div>
-                        </div>
-                    </div>
-                    <?php endforeach; ?>
-                </div> -->
+        <!-- ============ PITCH ============ -->
+        <div>
+            <p class="bd-kicker">Personalised product demo</p>
+            <h1>See how eClinicPro fits the way your clinic works.</h1>
+            <p class="bd-lede">Get a personalised 15-minute walkthrough of eClinicPro, tailored to your specialty, daily workflow and clinic requirements.</p>
 
-                <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 32px;">
-                    <?php
-                    $points = [
-                        [
-                            // Check icon
-                            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/>
-            <path d="M8 12.5l2.5 2.5L16 9.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>',
-                            'Tailored to your specialty',
-                            'GP, dental, homeo, derma, peds, physio — we configure the demo to match.',
-                            '#dcfce7',
-                            '#15803d'
-                        ],
-                        [
-                            // User icon
-                            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="8" r="4" stroke="currentColor" stroke-width="2"/>
-            <path d="M4 20c0-3.3 3.6-6 8-6s8 2.7 8 6" stroke="currentColor" stroke-width="2"/>
-        </svg>',
-                            'Live walk-through',
-                            'Real screens, real workflow. Bring your hardest question.',
-                            '#f3e8ff',
-                            '#7e22ce'
-                        ],
-                        [
-                            // Clipboard icon
-                            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-            <rect x="6" y="4" width="12" height="16" rx="2" stroke="currentColor" stroke-width="2"/>
-            <path d="M9 4h6v3H9z" stroke="currentColor" stroke-width="2"/>
-        </svg>',
-                            'Migration plan',
-                            "We'll show you exactly how to move your existing records.",
-                            '#ffedd5',
-                            '#c2410c'
-                        ],
-                        [
-                            // Shield icon
-                            '<svg width="16" height="16" viewBox="0 0 24 24" fill="none">
-            <path d="M12 3l7 3v6c0 5-3.5 7.5-7 9-3.5-1.5-7-4-7-9V6l7-3z"
-                  stroke="currentColor" stroke-width="2"/>
-        </svg>',
-                            'No pressure',
-                            'No sales pitch. No follow-up calls unless you ask for them.',
-                            '#dbeafe',
-                            '#1d4ed8'
-                        ],
-                    ];
+            <ul class="bd-points">
+                <?php
+                $points = [
+                    ['<circle cx="12" cy="7" r="4.2"/><path d="M4 21v-1.5A5.5 5.5 0 0 1 9.5 14h5a5.5 5.5 0 0 1 5.5 5.5V21z"/><path d="M9 14v7M15 14v7M9 17.5h6"/>',
+                        'Tailored to your specialty', 'GP, dental, homeopathy, dermatology, pediatrics and physiotherapy.'],
+                    ['<rect x="2" y="5" width="14" height="14" rx="2"/><path d="m16 10.5 6-3.5v10l-6-3.5"/>',
+                        'Live product walkthrough', 'Explore real screens and practical clinic workflows.'],
+                    ['<path d="M3 7.5h18M17 3.5l4 4-4 4M21 16.5H3M7 12.5l-4 4 4 4"/>',
+                        'Migration guidance', 'Understand how to move your existing patient records.'],
+                    ['<circle cx="12" cy="12" r="10"/><path d="M12 6v6l3.5 2.5"/>',
+                        'No-pressure conversation', 'No sales pitch. No follow-up calls unless you ask.'],
+                ];
+                foreach ($points as [$icon, $title, $text]): ?>
+                    <li>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><?= $icon ?></svg>
+                        <div><b><?= e($title) ?></b><span><?= e($text) ?></span></div>
+                    </li>
+                <?php endforeach; ?>
+            </ul>
 
-                    foreach ($points as [$ic, $t, $d, $bg, $color]): ?>
-
-                        <div style="display: flex; gap: 14px; align-items: flex-start;">
-                            <div style="
-        width: 40px;
-        height: 40px;
-        border-radius: 8px;
-        background: <?= $bg ?>;
-        color: <?= $color ?>;
-        display: grid;
-        place-items: center;
-        flex-shrink: 0;
-    ">
-                                <?= str_replace('<svg', '<svg style="stroke:currentColor"', $ic) ?>
-                                <!-- <?= $ic ?> -->
-                            </div>
-
-                            <div>
-                                <div style="font-size: 15px; font-weight: 500;">
-                                    <?= e($t) ?>
-                                </div>
-                                <div style="font-size: 13.5px; color: var(--mute); margin-top: 2px; line-height: 1.55;">
-                                    <?= e($d) ?>
-                                </div>
-                            </div>
-                        </div>
-                    <?php endforeach; ?>
-                </div>
-
-                <div style="margin-top: 40px; padding: 20px 22px; background: var(--bg-2); border-radius: 14px;">
-                    <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
-                        <div style="width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #C6EBDE, #2DC08A); display: grid; place-items: center; color: #fff; font-size: 14px; font-weight: 500;">NK</div>
-                        <div>
-                            <div style="font-size: 14px; font-weight: 500;">Naomi Kestler</div>
-                            <div style="font-size: 12px; color: var(--mute);">Customer Success · eClinicPro</div>
-                        </div>
-                    </div>
-                    <p style="font-size: 13px; color: var(--mute); line-height: 1.55; font-style: italic;">
-                        "I run demos for clinics in 14 time zones. Bring your messy spreadsheet, your old EMR, your weirdest specialty workflow — I love them all."
-                    </p>
-                </div>
-            </div>
-
-            <!-- ============ FORM / CONFIRMATION ============ -->
-            <div class="reveal">
-                <?php if ($submitted): ?>
-                    <script>if (window.ecpTrack) window.ecpTrack('Schedule');</script>
-
-                    <div style="background: #fff; border-radius: 18px; border: 0.5px solid var(--line); padding: 56px; text-align: center;">
-                        <div style="width: 64px; height: 64px; border-radius: 50%; background: var(--teal-50); color: var(--teal-700); display: grid; place-items: center; margin: 0 auto 22px; font-size: 28px;">✓</div>
-                        <h2 style="font-size: 28px; font-weight: 300; letter-spacing: -0.6px; margin-bottom: 12px;">Request received.</h2>
-                        <p style="font-size: 15px; color: var(--mute); max-width: 380px; margin: 0 auto 24px; line-height: 1.6;">
-                            Thanks, <strong style="color: var(--ink);"><?= e($form['name']) ?></strong>. We'll email
-                            <strong style="color: var(--ink);"><?= e($form['email']) ?></strong> within 24 hours with available demo times.
-                        </p>
-                        <p style="font-size: 13px; color: var(--mute); margin-bottom: 28px;">
-                            In the meantime, feel free to <a href="<?= e(ecp_portal_url('/register')) ?>" style="color: var(--teal-600);">start a free account</a> and explore.
-                        </p>
-                        <a href="/" class="btn btn-dark">Back to home</a>
-                    </div>
-
-                <?php else: ?>
-
-                    <div style="background: #fff; border-radius: 18px; border: 0.5px solid var(--line); padding: 32px;">
-                        <div style="margin-bottom: 24px; padding-bottom: 20px; border-bottom: 0.5px solid var(--line);">
-                            <div style="font-size: 16px;color: #0b7f5a;text-transform: uppercase;letter-spacing: 0.05em;font-weight: 700;">Request a demo</div>
-                            <div style="font-size: 20px;font-weight: 700;margin-top: 4px;">Tell us about your clinic</div>
-                            <div style="font-size: 13px; color: var(--mute); margin-top: 2px;">We'll reply within a working day with available times.</div>
-                        </div>
-
-                        <?php if ($formError): ?>
-                            <div style="margin-bottom: 18px; padding: 12px 14px; background: #fee; border: 1px solid #fcc; border-radius: 10px; color: #b00; font-size: 13.5px;">
-                                ⚠️ <?= e($formError) ?>
-                            </div>
-                        <?php endif; ?>
-
-                        <form method="post" action="/book-a-demo">
-                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 14px;" class="demo-fields">
-                                <div>
-                                    <label style="font-size: 12px; font-weight: 500; color: var(--ink-2); display: block; margin-bottom: 6px;">
-                                        Your name <span style="color: var(--red, #c00);">*</span>
-                                    </label>
-                                    <input type="text" name="name" required value="<?= e($form['name']) ?>" placeholder="Dr. Jane Patel"
-                                        style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 0.5px solid var(--line); font-family: inherit; font-size: 14px;">
-                                </div>
-                                <div>
-                                    <label style="font-size: 12px; font-weight: 500; color: var(--ink-2); display: block; margin-bottom: 6px;">
-                                        Work email <span style="color: var(--red, #c00);">*</span>
-                                    </label>
-                                    <input type="email" name="email" required value="<?= e($form['email']) ?>" placeholder="jane@clinic.com"
-                                        style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 0.5px solid var(--line); font-family: inherit; font-size: 14px;">
-                                </div>
-                                <div>
-                                    <label style="font-size: 12px; font-weight: 500; color: var(--ink-2); display: block; margin-bottom: 6px;">Phone <span style="color: var(--mute); font-weight: 400;">(optional)</span></label>
-                                    <input type="tel" name="phone" value="<?= e($form['phone']) ?>" placeholder="+91 ..."
-                                        style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 0.5px solid var(--line); font-family: inherit; font-size: 14px;">
-                                </div>
-                                <div>
-                                    <label style="font-size: 12px; font-weight: 500; color: var(--ink-2); display: block; margin-bottom: 6px;">Clinic name</label>
-                                    <input type="text" name="clinic_name" value="<?= e($form['clinic_name']) ?>" placeholder="Patel Family Care"
-                                        style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 0.5px solid var(--line); font-family: inherit; font-size: 14px;">
-                                </div>
-                                <div style="grid-column: span 2;">
-                                    <label style="font-size: 12px; font-weight: 500; color: var(--ink-2); display: block; margin-bottom: 6px;">Specialty</label>
-                                    <select name="specialty" style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 0.5px solid var(--line); font-family: inherit; font-size: 14px; background: #fff;">
-                                        <?php foreach (
-                                            [
-                                                'gp' => 'General practice',
-                                                'dental' => 'Dental',
-                                                'homeopathy' => 'Homeopathy',
-                                                'derma' => 'Dermatology',
-                                                'peds' => 'Pediatrics',
-                                                'physio' => 'Physiotherapy',
-                                                'other' => 'Other',
-                                            ] as $v => $l
-                                        ): ?>
-                                            <option value="<?= $v ?>" <?= $form['specialty'] === $v ? 'selected' : '' ?>><?= e($l) ?></option>
-                                        <?php endforeach; ?>
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div style="margin-top: 14px;">
-                                <label style="font-size: 12px; font-weight: 500; color: var(--ink-2); display: block; margin-bottom: 6px;">
-                                    Anything we should prepare for? <span style="color: var(--mute); font-weight: 400;">(optional)</span>
-                                </label>
-                                <textarea name="message" rows="3" placeholder="Currently on Practo, moving 2,000 records. Want to focus on dental charting and recall."
-                                    style="width: 100%; padding: 10px 14px; border-radius: 10px; border: 0.5px solid var(--line); font-family: inherit; font-size: 14px; resize: vertical;"><?= e($form['message']) ?></textarea>
-                            </div>
-
-                            <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 22px;">
-                                Request demo →
-                            </button>
-                            <p style="font-size: 12px; color: var(--mute); text-align: center; margin-top: 14px;">
-                                By submitting you agree to be contacted about your demo. We won't sell your info to anyone — ever.
-                            </p>
-                        </form>
-                    </div>
-
-                <?php endif; ?>
-            </div>
+            <figure class="bd-host">
+                <figcaption>
+                    <img src="/assets/img/naomi-kestler.png" alt="" width="52" height="52">
+                    <div><b>Naomi Kestler</b><small>Customer Success · eClinicPro</small></div>
+                </figcaption>
+                <blockquote>“I run demos for clinics in 14 time zones. Bring your messy spreadsheet, your old EMR, your weirdest specialty workflow — I love them all.”</blockquote>
+            </figure>
         </div>
+
+        <!-- ============ FORM / CONFIRMATION ============ -->
+        <?php if ($submitted): ?>
+            <div class="bd-card bd-done" role="status">
+                <script>if (window.ecpTrack) window.ecpTrack('Schedule');</script>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>
+                <h2>Request received.</h2>
+                <p>Thanks, <strong><?= e($form['name']) ?></strong>. We’ll email <strong><?= e($form['email']) ?></strong> within one working day with available demo times.</p>
+                <p>In the meantime, you can <a href="<?= e(ecp_portal_url('/register')) ?>">start a free account</a> and explore.</p>
+                <a href="/" class="bd-submit">Back to home</a>
+            </div>
+        <?php else: ?>
+            <div class="bd-card">
+                <h2>Let’s get your clinic started.</h2>
+                <p class="bd-card-lede">Tell us a little about your clinic. We’ll reply within one working day with available demo times.</p>
+
+                <?php if ($formError): ?>
+                    <div class="bd-error" role="alert"><?= e($formError) ?></div>
+                <?php endif; ?>
+
+                <form method="post" action="/book-a-demo">
+                    <div class="bd-fields">
+                        <div>
+                            <label for="bd-name">Your name <i aria-hidden="true">*</i></label>
+                            <input type="text" id="bd-name" name="name" required autocomplete="name" value="<?= e($form['name']) ?>">
+                        </div>
+                        <div>
+                            <label for="bd-email">Work email <i aria-hidden="true">*</i></label>
+                            <input type="email" id="bd-email" name="email" required autocomplete="email" value="<?= e($form['email']) ?>">
+                        </div>
+                        <div>
+                            <label for="bd-phone">Phone number (optional)</label>
+                            <input type="tel" id="bd-phone" name="phone" autocomplete="tel" value="<?= e($form['phone']) ?>">
+                        </div>
+                        <div>
+                            <label for="bd-clinic">Clinic name</label>
+                            <input type="text" id="bd-clinic" name="clinic_name" autocomplete="organization" value="<?= e($form['clinic_name']) ?>">
+                        </div>
+                        <div class="bd-wide">
+                            <label for="bd-specialty">Specialty</label>
+                            <select id="bd-specialty" name="specialty">
+                                <?php foreach ([
+                                    'gp' => 'General Practice',
+                                    'dental' => 'Dental',
+                                    'homeopathy' => 'Homeopathy',
+                                    'derma' => 'Dermatology',
+                                    'peds' => 'Pediatrics',
+                                    'physio' => 'Physiotherapy',
+                                    'other' => 'Other',
+                                ] as $v => $l): ?>
+                                    <option value="<?= $v ?>" <?= $form['specialty'] === $v ? 'selected' : '' ?>><?= e($l) ?></option>
+                                <?php endforeach; ?>
+                            </select>
+                        </div>
+                        <div class="bd-wide">
+                            <label for="bd-message">Anything we should prepare for? (optional)</label>
+                            <textarea id="bd-message" name="message" rows="4" placeholder="Tell us about your current software, workflow challenges or specific questions..."><?= e($form['message']) ?></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="bd-submit">
+                        Request My Demo
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16M14 6l6 6-6 6"/></svg>
+                    </button>
+                    <p class="bd-fine">By submitting, you agree to be contacted about your demo. Your information stays private.</p>
+                </form>
+            </div>
+        <?php endif; ?>
     </div>
 </section>
 
 <!-- Trust strip -->
-<section style="padding-bottom: 80px;">
+<section style="padding: 48px 0;">
     <div class="wrap" style="text-align: center;">
         <p style="font-size: 13px; color: var(--mute); margin-bottom: 20px;">
             <?= ecp_num(ecp_active_clinic_count()) ?> clinics use eClinicPro across <?= ecp_num(ecp_country_count()) ?> countries
@@ -403,19 +285,6 @@ require __DIR__ . '/partials/header.php';
         </div>
     </div>
 </section>
-
-<style>
-    @media (max-width: 800px) {
-        .demo-grid {
-            grid-template-columns: 1fr !important;
-            gap: 40px !important;
-        }
-
-        .demo-fields {
-            grid-template-columns: 1fr !important;
-        }
-    }
-</style>
 
 <?php
 $hideFinalCta = true;

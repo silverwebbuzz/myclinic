@@ -1,415 +1,146 @@
 <?php
 // =====================================================================
 // product-tour.php — visual walk-through of every major screen
+// The screens themselves are drawn in partials/product-tour-screens.php.
 // =====================================================================
 require_once __DIR__ . '/partials/helpers.php';
+require_once __DIR__ . '/partials/product-tour-screens.php';
 
 $pageTitle = 'Product Tour — eClinicPro';
 $metaDesc = 'A guided walk-through of every screen — from the daily dashboard to specialty tools, business reporting, and patient experience.';
 $activePage = 'tour';
 
+// Chapter: [anchor, nav label, title, blurb, layout, screens]
+//   layout: 'cards' = boxed tiles; is-2 / is-3 / is-rx / is-1 = screen with caption below
+// Screen: [id in pt_screen(), design width, extra class, title, caption]
 $chapters = [
-    [
-        'id' => 'daily', 'label' => 'Daily flow',
-        'title' => 'A day at the clinic.',
-        'blurb' => 'The screens you live in. Designed for speed, scannability, and the rhythm of a busy clinic.',
-        'screens' => [
-            ['1.1', "Today's dashboard", "Open the app and see exactly what your day looks like. Today's queue, waiting times, key metrics, modules in use. No setup needed — it just knows.", '📊',
-                [['⚡', 'Live queue', 'Updates as patients arrive and move through.'], ['📈', 'Daily KPIs', 'Average wait, revenue, retention — at a glance.'], ['🔍', 'Smart greeting', 'AI surfaces the patients needing attention first.']]],
-            ['1.2', 'Weekly calendar', 'Drag to reschedule. Click empty space to book. Multi-doctor, multi-room — colour-coded by visit type. Walk-ins join the queue, scheduled visits appear here.', '📅',
-                [['📅', 'Drag & drop', 'Reschedule with a single drag. Conflicts auto-block.'], ['🔔', 'Follow-ups', 'Due and overdue follow-ups flagged for you.'], ['🎥', 'Mixed slots', 'In-person and telemedicine in one calendar.']]],
-        ],
-    ],
-    [
-        'id' => 'record', 'label' => 'Patient record',
-        'title' => 'The patient, top to bottom.',
-        'blurb' => 'Every visit, prescription, lab, photo, payment — one record, instantly searchable.',
-        'screens' => [
-            ['2.1', 'Patient profile', 'Everything about a patient on one screen. Tabs along the top let you drill into visits, prescriptions, vitals, files, and bills. Allergy and chronic-condition flags follow you everywhere.', '👤',
-                [['🛡️', 'Allergy flags', 'Surface across every Rx and procedure screen.'], ['📋', 'Visit history', 'Twelve months on one scrollable timeline.'], ['🖼️', 'Files & images', 'Inline preview for PDFs, X-rays, scans.']]],
-            ['2.2', 'Visit notes', 'SOAP, free-form, or specialty templates. Voice-dictate or type. Auto-saves every 2 seconds. The vitals strip stays pinned so you always have the numbers in view.', '📝',
-                [['📋', 'SOAP or free', 'Pick the format. Templates by specialty.'], ['⚡', 'Voice dictation', 'English, Hindi & Gujarati. Edit before signing.'], ['✓', 'Auto-save', 'Every 2 seconds. Nothing ever lost.']]],
-            ['2.3', 'Vitals trends', 'Every reading flows into a chart you can review during a 30-second walk into the room. Target bands shaded. Trend direction called out. Patient sees the same view on their app.', '📈',
-                [['📊', 'Target bands', 'The system knows what your patient should be at.'], ['📈', 'Auto trends', 'Improving, stable, worsening — labelled clearly.'], ['🌐', 'Shared view', 'Patient sees the same chart in their app.']]],
-        ],
-    ],
-    [
-        'id' => 'rx', 'label' => 'Prescriptions',
-        'title' => 'From writing to delivery.',
-        'blurb' => 'A drug DB that catches interactions and allergies. A delivery channel patients actually use.',
-        'screens' => [
-            ['3.1', 'Prescription writer', 'Type three letters of a drug. The 200,000-item DB suggests with dosage, interaction, and allergy warnings. Common Rx templates are one tap away. Sign with biometric, send anywhere.', '℞',
-                [['🔍', 'Smart search', 'Drug DB autocompletes with dose and form.'], ['🛡️', 'Allergy check', 'Cross-references the patient automatically.'], ['✓', 'Refill control', 'Set refill count per drug, per patient.']]],
-            ['3.2', 'WhatsApp Rx delivery', "Finish the visit with “Complete & send WhatsApp” and a clean prescription PDF reaches the patient's WhatsApp, with your name and clinic on it. Prefer paper? Print it, or do both in the same click. 100 WhatsApp prescriptions a month are included. No more 11pm photo requests.", '💬',
-                [['💬', '100 a month included', 'Top up from your panel anytime. Packs never expire.'], ['📋', 'Findings + diagnosis', 'Examination findings, diagnosis, vitals and medicines on one clean pad.'], ['📊', 'Delivered & read', 'See when each prescription is delivered and read.']]],
-        ],
-    ],
-    [
-        'id' => 'clinical', 'label' => 'Specialty tools',
-        'title' => 'Built for your specialty.',
-        'blurb' => "The modules that make eClinicPro feel made for you. Add the ones you need; ignore the rest.",
-        'screens' => [
-            ['4.1', 'Dental chart', 'Tooth-by-tooth visual chart. Tap a tooth — see every note, image, and procedure since the first visit. FDI, Palmer, or Universal numbering — pick at setup.', '🦷',
-                [['🦷', 'Per-tooth log', 'Every action attached to the right tooth.'], ['🖼️', 'Image attach', 'X-ray or intraoral photo, drag and drop.'], ['🧾', 'Plan + quote', 'Auto-generates multi-visit quote PDF.']]],
-            ['4.2', 'Photo timeline (derma)', 'Body-map photo logging, side-by-side compare, lesion measurement. Tap a body region, attach photos — they organize by area and date, forever.', '🖼️',
-                [['🖼️', 'Body map', 'Photos pinned to anatomical zones.'], ['🔍', 'Compare any two', 'Slide wipe between visits.'], ['📐', 'Measurement', 'Area, diameter, asymmetry tracked.']]],
-            ['4.3', 'Growth charts (peds)', 'WHO percentile bands for weight, height, head circumference, BMI. Auto-plotted at every visit. Vaccine due dates woven in. Weight-based dosing flows from the latest measurement.', '🌱',
-                [['🌱', 'WHO bands', 'Country-specific schedules supported.'], ['📅', 'Vaccine due', 'Due and overdue doses flagged for every child.'], ['℞', 'Weight dosing', 'Rx dose calculates from latest weight.']]],
-            ['4.4', 'Repertory (homeo)', 'Long-form case taking — mental generals, physical generals, particulars, modalities. A 3,200-remedy database with antidote rules and miasm tags. Built with classical homeopaths.', '🧫',
-                [['🧫', '3,200 remedies', 'Searchable with potency and antidotes.'], ['📋', 'Case taking', 'Real long-form template, editable per case.'], ['🛡️', 'Antidote alerts', 'Warns when an antidote shows up in chart.']]],
-            ['4.5', 'Exercise plans (physio)', 'Drag from a 600-video library into a 7-day program. Share it with the patient; they tap to play and check off as they go. Adherence rolls back into your view.', '🤸',
-                [['🎥', '600+ videos', '8 languages of voice-over.'], ['💬', 'Follow-along', 'Patient checks off exercises in chat.'], ['📊', 'Adherence', "See who's doing it, who isn't."]]],
-        ],
-    ],
-    [
-        'id' => 'business', 'label' => 'The business',
-        'title' => 'Run the business of medicine.',
-        'blurb' => 'Invoices, payments, pharmacy stock, revenue analytics — without an accountant or a spreadsheet.',
-        'screens' => [
-            ['5.1', 'Analytics & reports', 'Revenue, visits, retention, top procedures — month-over-month, year-over-year. KPIs at the top, charts that respond to your filters, exports to CSV with one click.', '📊',
-                [['📊', 'KPI grid', 'Revenue, visits, new patients, no-shows.'], ['📈', 'Cohort retention', 'See who came back, and why.'], ['📋', 'Export', 'CSV, PDF, or scheduled email reports.']]],
-            ['5.2', 'Pharmacy inventory', 'Every SKU, every batch, every expiry — tracked. Low-stock and expiring-soon alerts surface before they bite. Reorder drafts assemble themselves from your usage patterns.', '💊',
-                [['💊', 'Batch tracking', 'Lot numbers and expiry per pack.'], ['⚡', 'Smart alerts', 'Low stock + expiring within 30 days.'], ['🧾', 'Auto-reorder', 'Drafts the PO so you just confirm.']]],
-            ['5.3', 'Invoicing & payments', 'Every visit generates an invoice. Multi-currency, GST/VAT-ready. Pay by card, UPI, bank transfer, Apple/Google Pay, or cash. Reconciled automatically against the calendar.', '🧾',
-                [['🧾', 'Multi-currency', 'Pay in local currency, settle in yours.'], ['💳', 'Many methods', 'Card, UPI, bank, wallet, cash.'], ['✓', 'Auto-reconcile', 'Payments match visits automatically.']]],
-        ],
-    ],
-    [
-        'id' => 'patient', 'label' => 'Patient experience',
-        'title' => 'What your patients see.',
-        'blurb' => "The white-labeled side of eClinicPro. Branded with your clinic's name, designed to make patients want to come back.",
-        'screens' => [
-            ['6.1', 'QR patient card', 'Every patient gets a printable card with an encrypted QR. Tap with any phone or webcam to load the full chart in under 200ms. Cuts check-in time by 80%.', '📱',
-                [['📱', '200ms load', 'Faster than typing a name.'], ['🛡️', 'Encrypted', 'No PHI in the QR itself.'], ['📋', 'Wallet card', 'Printable or Apple/Google Wallet.']]],
-            ['6.2', 'Patient mobile portal', "Records, prescriptions, bills, upcoming visits, vital trends — in one app, branded with your clinic's name. Patients tap to request refills, see results, message your front desk.", '📱',
-                [['🌐', 'White-labeled', 'Your clinic name and brand.'], ['℞', 'Refill request', 'One tap. You approve on your end.'], ['📊', 'Their own data', 'Vitals, growth, lab results — theirs.']]],
-            ['6.3', 'Telemedicine', "HD video in the browser — no app install, works on 3G. The patient's record is right there on screen during the call. Sign and send the Rx without leaving the room.", '🎥',
-                [['🎥', 'In-browser HD', 'No app for the patient to install.'], ['📋', 'Chart in-call', 'Vitals, allergies, last visit visible.'], ['℞', 'Sign mid-call', 'Rx goes out before the call ends.']]],
-        ],
-    ],
-    [
-        'id' => 'setup', 'label' => 'Setup & control',
-        'title' => 'Tune the system to your clinic.',
-        'blurb' => 'Pick your specialty and the right tools appear automatically. One simple plan — no module juggling, no surprise bills.',
-        'screens' => [
-            ['7.1', 'Specialty setup', 'Choose your specialty once. The visit screen, vitals, and case forms adapt to how you actually work — homeopathy case-taking, dental charting, pediatric growth, and more. Change it any time from Settings.', '🛠️',
-                [['✓', 'Smart defaults', 'The right sections show for your specialty.'], ['🧾', 'One plan', ecp_plan_price_label() . ' — everything included.'], ['🛡️', 'Your control', 'Toggle optional sections on or off per clinic.']]],
-        ],
-    ],
+    ['daily', 'Daily Flow', 'A Day at the Clinic.', 'The screens you live in. Designed for speed, scannability, and the rhythm of a busy clinic.', 'is-2', [
+        ['dashboard', 620, 'is-wide', 'Today’s Dashboard', 'From the first patient of the morning to the last bill of the evening, see the queue, waiting times and collections as they change.'],
+        ['calendar', 620, 'is-cal', 'Weekly Calendar', 'Appointments, walk-ins and video visits for every doctor in one calendar. Drag to reschedule, click an empty slot to book.'],
+    ]],
+    ['record', 'Patient Record', 'The Patient, Top to Bottom.', 'Every visit, prescription, lab, photo, payment — one record, instantly searchable.', 'is-3', [
+        ['profile', 400, 'is-tall', 'Patient Profile', 'Visits, prescriptions, vitals, files and bills on one screen, with allergies always in view.'],
+        ['notes', 400, 'is-tall', 'Visit Notes', 'SOAP, free-form or specialty templates, with vitals pinned at the top and auto-save as you type.'],
+        ['vitals', 400, 'is-tall', 'Vitals Trends', 'BP, pulse and weight charted over time, with target ranges and past readings side by side.'],
+    ]],
+    ['rx', 'Prescriptions', 'From Writing to Delivery.', 'A drug DB that catches interactions and allergies. A delivery channel patients actually use.', 'is-rx', [
+        ['rx', 780, 'is-wide', 'Prescription Writer', 'Write a complete digital prescription in under 60 seconds, with drug search, dosage templates, and allergy and interaction checks built in.'],
+        ['whatsapp', 380, 'is-wa', 'WhatsApp Rx Delivery', 'The prescription PDF reaches your patient’s WhatsApp, and you can see when it is delivered and read. 100 a month are included.'],
+    ]],
+    ['clinical', 'Specialty Tools', 'Built for Your Specialty.', 'The modules that make eClinicPro feel made for you. Add the ones you need; ignore the rest.', 'cards', [
+        ['dental', 400, 'is-stage', 'Dental Chart', 'Tooth-by-tooth charting with FDI, Palmer or Universal numbering, plus the treatment plan and quote.'],
+        ['derma', 400, 'is-stage', 'Photo Timeline (Derma)', 'Clinical photos filed by body area and date, ready to compare side by side.'],
+        ['growth', 400, 'is-stage', 'Growth Charts (Peds)', 'WHO percentile curves for height and weight, with vaccines due shown alongside.'],
+        ['repertory', 400, 'is-stage', 'Repertory (Homeo)', 'Full case-taking and symptom repertorisation with a 3,200-remedy database.'],
+        ['physio', 400, 'is-stage', 'Exercise Plans (Physio)', 'Build a 7-day exercise program from the video library and see what the patient completed.'],
+    ]],
+    ['business', 'The Business', 'Run the Business of Medicine.', 'Invoices, payments, pharmacy stock and revenue analytics — without an accountant or a spreadsheet.', 'cards', [
+        ['analytics', 400, 'is-stage', 'Analytics & Reports', 'Revenue, visits, no-shows and patient retention, month over month, with one-click export.'],
+        ['pharmacy', 400, 'is-stage', 'Pharmacy Inventory', 'Stock, batch numbers and expiry dates, with alerts for low stock and items about to expire.'],
+        ['billing', 400, 'is-stage', 'Invoicing & Payments', 'GST invoices with the CGST and SGST split done for you. Record UPI, card or cash.'],
+    ]],
+    ['patient', 'Patient Experience', 'What Your Patients See.', 'The white-labeled side of eClinicPro. Branded with your clinic’s name, designed to make patients want to come back.', 'cards', [
+        ['qr', 400, 'is-stage', 'QR Patient Card', 'A printable card with an encrypted QR code. Scan it and the chart opens in under 200 ms.'],
+        ['portal', 400, 'is-stage', 'Patient Mobile Portal', 'Bookings, prescriptions, reports and bills in one place, under your clinic’s name.'],
+        ['tele', 400, 'is-stage', 'Telemedicine', 'HD video consultations in the browser, with the patient’s chart and your notes beside the call.'],
+    ]],
+    ['setup', 'Setup & Control', 'Tune the System to Your Clinic.', 'Pick your specialty and the right tools appear automatically. One simple plan — no module juggling.', 'is-1', [
+        ['setup', 960, 'is-wide is-setup', 'Specialty Setup', 'Choose who can see what, add your letterhead, and set fees and timings. Change any of it later from Settings.'],
+    ]],
 ];
+$screenCount = array_sum(array_map(static fn ($c) => count($c[5]), $chapters));
+$register = ecp_portal_url('/register');
 
 require __DIR__ . '/partials/header.php';
-
-// Flat list of every screen, so the hero can show an honest count instead of
-// the hard-coded "twenty-plus".
-$screenCount = array_sum(array_map(fn($c) => count($c['screens']), $chapters));
 ?>
+<link rel="stylesheet" href="/assets/css/product-tour.css?v=<?= @filemtime(__DIR__ . '/assets/css/product-tour.css') ?: 1 ?>">
 
-<!-- ============ TOUR HERO ============ -->
-<section class="pt-hero">
-    <div class="pt-hero-glow" aria-hidden="true"></div>
-    <div class="wrap pt-hero-inner">
-        <span class="eyebrow">Product tour</span>
-        <h1 class="h-display pt-hero-h">A guided walk through every screen.</h1>
-        <p class="lede pt-hero-sub">
-            <?= count($chapters) ?> chapters, <?= $screenCount ?> screens. See exactly how eClinicPro feels in
-            your hands — from the daily queue to specialty tools, billing and the patient app.
-        </p>
-        <div class="pt-hero-cta">
-            <a href="<?= e(ecp_portal_url('/register')) ?>" class="btn btn-primary btn-lg">Start 30-day free trial</a>
-            <a href="/clinic-management-software" class="btn btn-ghost-dark btn-lg">See all features</a>
+<div class="pt">
+    <div class="pt-hero">
+        <div class="wrap">
+            <div>
+                <span class="pt-pill">Product tour</span>
+                <h1>A Guided Walk Through Every Screen.</h1>
+                <p class="pt-hero-sub"><?= count($chapters) ?> chapters, <?= $screenCount ?> screens. See exactly how eClinicPro feels in your hands — from the daily queue to specialty tools, billing and the patient app.</p>
+                <p class="pt-plan">One plan. Everything included — <b><?= e(ecp_plan_price_label()) ?></b> + GST</p>
+                <div class="pt-btns">
+                    <a href="<?= e($register) ?>" class="pt-btn is-main">Start 30-Day Free Trial</a>
+                    <a href="/clinic-management-software" class="pt-btn">See All Features</a>
+                </div>
+                <p class="pt-small">Explore every part of your clinic workflow, step by step.</p>
+            </div>
+            <div class="pt-hero-art">
+                <?= pt_frame(760, 'eClinicPro scheduling screen with the patient queue, calendar and payments', pt_screen('hero'), 'is-wide') ?>
+                <div class="pt-hero-pop"><?= pt_frame(250, 'GST invoice marked as paid', pt_screen('invoice-pop')) ?></div>
+            </div>
         </div>
     </div>
-</section>
 
-<!-- Sticky chapter TOC — offset to clear the 80px fixed nav. -->
-<div class="pt-toc">
-    <div class="wrap pt-toc-inner">
-        <?php foreach ($chapters as $i => $c): ?>
-        <a href="#<?= e($c['id']) ?>" class="spec-tab pt-toc-tab">
-            <span class="pt-toc-num"><?= $i + 1 ?></span><?= e($c['label']) ?>
-        </a>
-        <?php endforeach; ?>
-    </div>
-</div>
-
-<!-- Chapters -->
-<?php foreach ($chapters as $cIdx => $c): ?>
-<section id="<?= e($c['id']) ?>" class="pt-chapter">
-    <div class="wrap">
-        <div class="pt-chapter-head reveal">
-            <span class="eyebrow">Chapter <?= $cIdx + 1 ?></span>
-            <h2 class="h-section pt-chapter-title"><?= e($c['title']) ?></h2>
-            <p class="lede"><?= e($c['blurb']) ?></p>
+    <div class="pt-navlabel"><div class="wrap"><p>Tour chapters</p></div></div>
+    <nav class="pt-nav" aria-label="Tour chapters">
+        <div class="wrap">
+            <ol>
+                <?php foreach ($chapters as $i => [$id, $label]): ?>
+                    <li><a href="#<?= $id ?>"<?= $i === 0 ? ' aria-current="true"' : '' ?>><b><?= sprintf('%02d', $i + 1) ?></b><?= e($label) ?></a></li>
+                <?php endforeach; ?>
+            </ol>
         </div>
+    </nav>
 
-        <?php foreach ($c['screens'] as $sIdx => $s): list($num, $title, $desc, $icon, $bullets) = $s; ?>
-        <div class="pt-screen reveal <?= $sIdx % 2 ? 'is-flip' : '' ?>">
-            <div class="pt-screen-meta">
-                <span class="pt-screen-num"><?= e($num) ?></span>
-                <h3 class="pt-screen-title"><?= e($title) ?></h3>
-                <p class="pt-screen-desc"><?= e($desc) ?></p>
-
-                <div class="pt-bullets">
-                    <?php foreach ($bullets as [$bIcon, $bTitle, $bSub]): ?>
-                    <div class="pt-bullet">
-                        <div class="pt-bullet-ico"><?= $bIcon ?></div>
-                        <div>
-                            <b class="pt-bullet-title"><?= e($bTitle) ?></b>
-                            <span class="pt-bullet-sub"><?= e($bSub) ?></span>
-                        </div>
-                    </div>
+    <?php foreach ($chapters as $i => [$id, $label, $title, $blurb, $layout, $screens]): ?>
+        <section id="<?= $id ?>" class="pt-chapter">
+            <div class="wrap">
+                <div class="pt-chead">
+                    <p class="pt-kicker">Chapter <?= sprintf('%02d', $i + 1) ?> / <?= e($label) ?></p>
+                    <h2><?= e($title) ?></h2>
+                    <p><?= e($blurb) ?></p>
+                </div>
+                <div class="<?= $layout === 'cards' ? 'pt-cards' : 'pt-grid ' . $layout ?>">
+                    <?php foreach ($screens as [$sid, $width, $class, $name, $caption]): ?>
+                        <article class="<?= $layout === 'cards' ? 'pt-card' : 'pt-item' ?>">
+                            <?= pt_frame($width, $name . ' screen in eClinicPro', pt_screen($sid), $class) ?>
+                            <div class="pt-cap"><h3><?= e($name) ?></h3><p><?= e($caption) ?></p></div>
+                        </article>
                     <?php endforeach; ?>
                 </div>
             </div>
+        </section>
+    <?php endforeach; ?>
 
-            <!-- Browser-chrome mockup frame: reads as a real product window. -->
-            <div class="pt-frame">
-                <div class="pt-frame-bar">
-                    <span class="pt-dot"></span><span class="pt-dot"></span><span class="pt-dot"></span>
-                    <span class="pt-frame-url">eclinicpro.com · Screen <?= e($num) ?></span>
-                </div>
-                <div class="pt-frame-body">
-                    <div class="pt-frame-icon"><?= $icon ?></div>
-                    <div class="pt-frame-label"><?= e($title) ?></div>
-                    <div class="pt-frame-rows">
-                        <span class="pt-frame-row w70"></span>
-                        <span class="pt-frame-row w90"></span>
-                        <span class="pt-frame-row w55"></span>
-                    </div>
-                </div>
+    <div class="pt-end">
+        <div class="wrap">
+            <p class="pt-kicker">That’s the whole tour.</p>
+            <h2>Try It on Your Own Clinic.</h2>
+            <p>One plan, everything included — <?= e(ecp_plan_price_label()) ?> + GST.<br>30-day free trial, no card required.</p>
+            <div class="pt-btns">
+                <a href="<?= e($register) ?>" class="pt-btn is-main">Start 30-Day Free Trial</a>
+                <a href="/book-a-demo" class="pt-btn">Schedule a 15-Minute Demo</a>
             </div>
-        </div>
-        <?php endforeach; ?>
-    </div>
-</section>
-<?php endforeach; ?>
-
-<!-- ============ CLOSING CTA ============ -->
-<section class="pt-end">
-    <div class="wrap pt-end-inner reveal">
-        <h2 class="h-section pt-end-h">That’s the whole tour. Try it on your own clinic.</h2>
-        <p class="lede pt-end-sub">One plan, everything included — <?= e(ecp_plan_price_label()) ?> + GST. 30-day free trial, no card required.</p>
-        <div class="pt-hero-cta">
-            <a href="<?= e(ecp_portal_url('/register')) ?>" class="btn btn-primary btn-lg">Start 30-day free trial</a>
-            <a href="/#pricing" class="btn btn-ghost-dark btn-lg">See pricing</a>
+            <p class="pt-small">Join <?= ecp_num(ecp_active_clinic_count()) ?> clinics across India. Start free in 2 minutes.</p>
         </div>
     </div>
-</section>
+</div>
 
-<style>
-/* ===== Product tour — scoped styles (16px body baseline) ===== */
-.pt-hero {
-    position: relative;
-    padding: 150px 0 64px;
-    text-align: center;
-    overflow: hidden;
-}
-.pt-hero-glow {
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 50% 0%, rgba(15, 155, 110, 0.08) 0%, transparent 60%);
-    pointer-events: none;
-}
-.pt-hero-inner { position: relative; max-width: 820px; }
-.pt-hero .eyebrow { display: block; margin-bottom: 16px; }
-.pt-hero-h { font-size: clamp(40px, 5.5vw, 60px); letter-spacing: -1.3px; }
-.pt-hero-sub {
-    font-size: 19px;
-    margin: 22px auto 0;
-    max-width: 660px;
-}
-.pt-hero-cta {
-    display: flex;
-    gap: 12px;
-    justify-content: center;
-    flex-wrap: wrap;
-    margin-top: 30px;
-}
+<script>
+// Highlight the chapter being read, and keep its tab in view on phones.
+(function () {
+    var list = document.querySelector('.pt-nav ol');
+    if (!list || !('IntersectionObserver' in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+            if (!en.isIntersecting) return;
+            list.querySelectorAll('a').forEach(function (a) {
+                if (a.hash !== '#' + en.target.id) { a.removeAttribute('aria-current'); return; }
+                a.setAttribute('aria-current', 'true');
+                list.scrollTo({ left: a.offsetLeft - (list.clientWidth - a.offsetWidth) / 2 });
+            });
+        });
+    }, { rootMargin: '-35% 0px -64% 0px' });
+    document.querySelectorAll('.pt-chapter').forEach(function (s) { io.observe(s); });
+})();
+</script>
 
-/* Sticky chapter nav */
-.pt-toc {
-    position: sticky;
-    top: 80px;
-    z-index: 50;
-    background: rgba(255, 255, 255, 0.85);
-    backdrop-filter: saturate(180%) blur(20px);
-    -webkit-backdrop-filter: saturate(180%) blur(20px);
-    border-block: 0.5px solid var(--line);
-    padding: 12px 0;
-}
-.pt-toc-inner {
-    display: flex;
-    gap: 4px;
-    overflow-x: auto;
-    justify-content: center;
-    flex-wrap: wrap;
-}
-.pt-toc-tab { white-space: nowrap; }
-.pt-toc-num {
-    color: var(--teal-600);
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    margin-right: 7px;
-}
-
-/* Chapter */
-.pt-chapter {
-    padding: 80px 0;
-    border-top: 0.5px solid var(--line);
-}
-.pt-chapter-head {
-    max-width: 720px;
-    margin: 0 auto 56px;
-    text-align: center;
-}
-.pt-chapter-title { margin: 10px 0 14px; }
-
-/* Screen row */
-.pt-screen {
-    display: grid;
-    grid-template-columns: 1fr 1.25fr;
-    gap: 56px;
-    padding: 48px 0;
-    align-items: center;
-    border-top: 0.5px solid var(--line);
-}
-.pt-screen:first-of-type { border-top: 0; }
-.pt-screen.is-flip .pt-screen-meta { order: 2; }
-.pt-screen.is-flip .pt-frame { order: 1; }
-
-.pt-screen-num {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 13px;
-    color: var(--teal-600);
-    letter-spacing: 0.04em;
-}
-.pt-screen-title {
-    font-size: 28px;
-    font-weight: 500;
-    letter-spacing: -0.5px;
-    margin: 8px 0 0;
-}
-.pt-screen-desc {
-    margin-top: 14px;
-    font-size: 16px;
-    color: var(--ink-2);
-    line-height: 1.65;
-}
-
-.pt-bullets {
-    margin-top: 26px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-}
-.pt-bullet { display: flex; gap: 12px; align-items: flex-start; }
-.pt-bullet-ico {
-    width: 30px;
-    height: 30px;
-    border-radius: 8px;
-    background: var(--teal-50);
-    color: var(--teal-700);
-    display: grid;
-    place-items: center;
-    font-size: 14px;
-    flex-shrink: 0;
-}
-.pt-bullet-title {
-    font-size: 15px;
-    font-weight: 600;
-    display: block;
-    color: var(--ink);
-}
-.pt-bullet-sub {
-    font-size: 14px;
-    color: var(--mute);
-    line-height: 1.5;
-}
-
-/* Mockup frame */
-.pt-frame {
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    overflow: hidden;
-    background: #fff;
-    box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.18);
-}
-.pt-frame-bar {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-    padding: 12px 16px;
-    background: var(--bg-2);
-    border-bottom: 1px solid var(--line);
-}
-.pt-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: rgba(0, 0, 0, 0.14);
-}
-.pt-frame-url {
-    margin-left: 10px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: var(--mute);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-.pt-frame-body {
-    padding: 44px 36px 48px;
-    min-height: 300px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    background: linear-gradient(160deg, var(--bg-3) 0%, #fff 100%);
-}
-.pt-frame-icon {
-    font-size: 64px;
-    line-height: 1;
-    margin-bottom: 18px;
-}
-.pt-frame-label {
-    font-size: 16px;
-    font-weight: 600;
-    color: var(--ink);
-}
-.pt-frame-rows {
-    width: min(280px, 80%);
-    margin-top: 22px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-.pt-frame-row {
-    height: 9px;
-    border-radius: 999px;
-    background: var(--line);
-}
-.pt-frame-row.w90 { width: 90%; }
-.pt-frame-row.w70 { width: 70%; }
-.pt-frame-row.w55 { width: 55%; background: var(--teal-100); }
-
-/* Closing CTA */
-.pt-end {
-    padding: 88px 0 110px;
-    border-top: 0.5px solid var(--line);
-    background: var(--bg-2);
-    text-align: center;
-}
-.pt-end-inner { max-width: 700px; }
-.pt-end-h { letter-spacing: -0.6px; }
-.pt-end-sub { font-size: 18px; margin: 16px auto 0; }
-
-@media (max-width: 800px) {
-    .pt-screen { grid-template-columns: 1fr; gap: 28px; }
-    .pt-screen.is-flip .pt-screen-meta { order: 0; }
-    .pt-screen.is-flip .pt-frame { order: 0; }
-}
-</style>
-
-<?php require __DIR__ . '/partials/footer.php'; ?>
+<?php
+$hideFinalCta = true; // the page has its own closing banner
+require __DIR__ . '/partials/footer.php';
+?>
