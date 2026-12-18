@@ -12,7 +12,8 @@
 // Claims kept to what is built (Phase 0, 1, 2B, 2C-1, 2D, 2E): no lab
 // integration, no compliance guarantee, no payment handling, no health
 // camps / hazard-driven screening yet (those sit in the roadmap block).
-// Standalone marketing page, same pattern as for-patients.php.
+// Styles: assets/css/corporate.css (this page only). Product mockups are
+// drawn in HTML/CSS in $cpMocks below.
 // =====================================================================
 require_once __DIR__ . '/partials/helpers.php';
 
@@ -24,18 +25,18 @@ $loginUrl = ecp_portal_url('/company/login');
 
 // ── Overview cards (icon, title, one-liner, anchor) ──
 $cpFeatures = [
-    ['👷', 'Workforce & structure', 'Branches, departments, job roles and every employee, contractor or temp, imported from Excel.', 'workforce'],
-    ['📋', 'Screening programmes', 'The right checks for each job, from country × industry templates you can adjust.', 'screening'],
-    ['⏰', 'Automatic due dates', 'Pre-employment, periodic, exit and return-to-work checks worked out for every person.', 'screening'],
-    ['🏥', 'Clinic & group bookings', 'Book real slots at partner clinics, one person or a whole crew of up to 40 at once.', 'bookings'],
-    ['📝', 'Pre-exam questionnaire', 'Employees answer health questions online before the visit. Only the doctor sees answers.', 'questionnaire'],
-    ['✅', 'Verifiable certificates', 'Signed fitness certificates with a QR code anyone can scan to check they are genuine.', 'certificates'],
-    ['🩹', 'Return to work & incidents', 'Log absences and workplace incidents; the follow-up fitness check is created for you.', 'incidents'],
-    ['⚠️', 'Risk register', 'Hazards by branch and job, a 5 × 5 risk matrix, owners, review dates and exposed headcount.', 'risks'],
-    ['📨', 'Reminders & digests', 'Emails to employees before checks fall due, and a Monday summary for HR.', 'reminders'],
-    ['📊', 'Reports & spend', 'Compliance by branch, department, job or programme in Excel or PDF, plus clinic statements.', 'reports'],
-    ['🔐', 'Roles, 2FA & audit log', 'Seven ready-made roles, branch-only access, two-factor sign-in and a full activity log.', 'security'],
-    ['🔒', 'Medical privacy by design', 'You see fitness for work. Diagnoses, results and notes never reach your account.', 'privacy'],
+    ['users', 'Workforce & structure', 'Branches, departments, job roles and every employee, contractor or temp, imported from Excel.', 'workforce'],
+    ['clipboard', 'Screening programmes', 'The right checks for each job, from country × industry templates you can adjust.', 'screening'],
+    ['clock', 'Automatic due dates', 'Pre-employment, periodic, exit and return-to-work checks worked out for every person.', 'screening'],
+    ['plus', 'Clinic & group bookings', 'Book real slots at partner clinics, one person or a whole crew of up to 40 at once.', 'bookings'],
+    ['form', 'Pre-exam questionnaire', 'Employees answer health questions online before the visit. Only the doctor sees answers.', 'questionnaire'],
+    ['badge', 'Verifiable certificates', 'Signed fitness certificates with a QR code anyone can scan to check they are genuine.', 'certificates'],
+    ['bandage', 'Return to work & incidents', 'Log absences and workplace incidents; the follow-up fitness check is created for you.', 'incidents'],
+    ['alert', 'Risk register', 'Hazards by branch and job, a 5 × 5 risk matrix, owners, review dates and exposed headcount.', 'risks'],
+    ['mail', 'Reminders & digests', 'Emails to employees before checks fall due, and a Monday summary for HR.', 'reminders'],
+    ['chart', 'Reports & spend', 'Compliance by branch, department, job or programme in Excel or PDF, plus clinic statements.', 'reports'],
+    ['shieldkey', 'Roles, 2FA & audit log', 'Seven ready-made roles, branch-only access, two-factor sign-in and a full activity log.', 'security'],
+    ['lock', 'Medical privacy by design', 'You see fitness for work. Diagnoses, results and notes never reach your account.', 'privacy'],
 ];
 
 // ── Module deep-dives: [anchor, eyebrow, title, intro, bullets[]] ──
@@ -153,12 +154,12 @@ $cpModules = [
 ];
 
 $cpEmployee = [
-    ['📱', 'No app to install', 'Booking details and reminders arrive by email. Employees can sign in with their phone number if they want more.'],
-    ['🗂️', 'Their checks, their way', 'A Work health tab in their eClinicPro account and app shows what is due, booked and done.'],
-    ['📝', 'Questionnaire on the phone', 'Answer the pre-exam questions from home, so the visit is quicker.'],
-    ['📤', 'Upload test reports', 'Send lab or X-ray reports straight to the examining doctor.'],
-    ['📄', 'Keep their certificates', 'Download their fitness certificates any time from their own account.'],
-    ['🤝', 'They choose what to share', 'The employee decides whether the fitness outcome is shared with the employer.'],
+    ['phone', 'No app to install', 'Booking details and reminders arrive by email. Employees can sign in with their phone number if they want more.'],
+    ['folder', 'Their checks, their way', 'A Work health tab in their eClinicPro account and app shows what is due, booked and done.'],
+    ['form', 'Questionnaire on the phone', 'Answer the pre-exam questions from home, so the visit is quicker.'],
+    ['upload', 'Upload test reports', 'Send lab or X-ray reports straight to the examining doctor.'],
+    ['doc', 'Keep their certificates', 'Download their fitness certificates any time from their own account.'],
+    ['share', 'They choose what to share', 'The employee decides whether the fitness outcome is shared with the employer.'],
 ];
 
 $cpSteps = [
@@ -188,11 +189,11 @@ $cpClinic = [
 ];
 
 $cpRoadmap = [
-    ['🚐', 'On-site health camps', 'Partner clinics run screening days at your site, with a camp schedule for each branch.'],
-    ['☢️', 'Hazard-based screening', 'Link checks directly to the hazards in your risk register, e.g. everyone exposed to noise gets audiometry.'],
-    ['🧪', 'Lab partner network', 'Lab orders and results that flow straight to the examining doctor.'],
-    ['🌍', 'More countries', 'Reviewed screening templates for the UAE and other Gulf countries, then Africa and Europe.'],
-    ['💪', 'Workplace wellness', 'Optional wellness programmes for office and field teams.'],
+    ['van', 'On-site health camps', 'Partner clinics run screening days at your site, with a camp schedule for each branch.'],
+    ['radiation', 'Hazard-based screening', 'Link checks directly to the hazards in your risk register, e.g. everyone exposed to noise gets audiometry.'],
+    ['flask', 'Lab partner network', 'Lab orders and results that flow straight to the examining doctor.'],
+    ['globe', 'More countries', 'Reviewed screening templates for the UAE and other Gulf countries, then Africa and Europe.'],
+    ['heart', 'Workplace wellness', 'Optional wellness programmes for office and field teams.'],
 ];
 
 $cpFaqs = [
@@ -237,192 +238,208 @@ ob_start(); ?>
 <?php
 $extraHead = ob_get_clean();
 
+// ── Line icons (24×24, stroke = currentColor) ──
+$wfIco = [
+    'users' => '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',
+    'clipboard' => '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',
+    'clock' => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    'plus' => '<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/>',
+    'form' => '<rect x="4" y="3" width="13" height="18" rx="2"/><path d="M8 8h5M8 12h5M8 16h2M15.5 14.5 20 10l1.5 1.5-4.5 4.5H15.5Z"/>',
+    'badge' => '<path d="M12 3 14.4 5l3.1-.2.7 3 2.6 1.8-1.2 2.9 1.2 2.9-2.6 1.8-.7 3-3.1-.2L12 21l-2.4-2-3.1.2-.7-3L3.2 14.4l1.2-2.9-1.2-2.9 2.6-1.8.7-3 3.1.2Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/>',
+    'bandage' => '<rect x="2.5" y="8" width="19" height="8" rx="4" transform="rotate(-45 12 12)"/><path d="M10.5 10.5h.01M13.5 13.5h.01M10.5 13.5h.01M13.5 10.5h.01"/>',
+    'alert' => '<path d="M12 4 2.5 20h19L12 4Z"/><path d="M12 10v4M12 17h.01"/>',
+    'mail' => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>',
+    'chart' => '<path d="M4 20h16"/><rect x="5" y="11" width="3" height="7" rx=".5"/><rect x="10.5" y="6" width="3" height="12" rx=".5"/><rect x="16" y="13" width="3" height="5" rx=".5"/>',
+    'shieldkey' => '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><circle cx="12" cy="11" r="2"/><path d="M12 13v3"/>',
+    'lock' => '<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+    'phone' => '<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',
+    'folder' => '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/>',
+    'upload' => '<path d="M12 16V4M7.5 8.5 12 4l4.5 4.5"/><path d="M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>',
+    'doc' => '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+    'share' => '<circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="m8.2 10.8 7.6-3.6M8.2 13.2l7.6 3.6"/>',
+    'van' => '<path d="M3 6h11v10H3zM14 9h4l3 3.5V16h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+    'radiation' => '<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="1.6"/><path d="M12 3.5v5M4.6 16.3l4.3-2.5M19.4 16.3l-4.3-2.5"/>',
+    'flask' => '<path d="M9 3h6M10 3v6L4.5 18.5A1.6 1.6 0 0 0 6 21h12a1.6 1.6 0 0 0 1.5-2.5L14 9V3"/><path d="M7 15h10"/>',
+    'globe' => '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3Z"/>',
+    'heart' => '<path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20Z"/>',
+    'check' => '<circle cx="12" cy="12" r="9"/><path d="m8.5 12 2.5 2.5 4.5-5"/>',
+    'eyeoff' => '<path d="M3 3l18 18M10.6 6.1A9.8 9.8 0 0 1 12 6c5 0 8.5 4.5 9 6-.3.9-1.5 2.7-3.4 4.1M6.6 7.6C4.6 9 3.3 11 3 12c.5 1.5 4 6 9 6 1.4 0 2.7-.3 3.9-.9"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/>',
+    'qr' => '<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2v2h-2zM18 14h2M14 18h2v2M18 18h2v2"/>',
+    'shield' => '<path d="M12 3 4.5 6v5.5c0 4.6 3.2 8.4 7.5 9.5 4.3-1.1 7.5-4.9 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/>',
+    'sheet' => '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M4 15h16M10 4v16"/>',
+    'building' => '<rect x="4" y="3" width="10" height="18" rx="1"/><path d="M14 9h6v12h-6M7.5 7h3M7.5 11h3M7.5 15h3M17 13h.01M17 17h.01"/>',
+    'filecheck' => '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/><path d="M14 3v5h5M9 14.5l2 2 4-4"/>',
+    'rules' => '<path d="M4 7h9M4 12h9M4 17h6"/><path d="m15.5 15.5 4 4M19.5 15.5l-4 4M15 8l2 2 3.5-4"/>',
+    'calendar' => '<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M8 14h2M14 14h2M8 17h2"/>',
+    'sync' => '<path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 13a8 8 0 0 0 14.5 4.5L20 16"/><path d="M4 4v4h4M20 20v-4h-4"/>',
+    'arrow' => '<path d="M5 12h14M13 6l6 6-6 6"/>',
+    'chev' => '<path d="m6 9 6 6 6-6"/>',
+    // industries
+    'hardhat' => '<path d="M3 17h18v2H3zM5 17a7 7 0 0 1 14 0"/><path d="M10 10V6h4v4"/>',
+    'factory' => '<path d="M3 20V10l5 3V10l5 3V10l5 3V5h3v15Z"/><path d="M7 17h2M12 17h2M17 17h1"/>',
+    'ship' => '<path d="M3 15l2 5h14l2-5H3ZM6 15V9h12v6M12 4v5"/><path d="M2 21c2 0 2-1 4-1s2 1 4 1"/>',
+    'flame' => '<path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-6 0 2 1 3 2 3-.5-3 0-6 1-8Z"/>',
+    'mountain' => '<path d="m2 20 7-12 4 6 3-4 6 10Z"/>',
+    'box' => '<path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5Z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/>',
+    'truck' => '<path d="M2 6h12v10H2zM14 9h4l3 3.5V16h-7"/><circle cx="6" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+    'utensils' => '<path d="M6 3v8a2 2 0 0 0 2 2v8M10 3v8a2 2 0 0 1-2 2M8 3v6M17 21V3c-2 1.5-3 4-3 7v4h3"/>',
+    'hospital' => '<rect x="4" y="3" width="16" height="18" rx="1"/><path d="M12 7v6M9 10h6M10 21v-4h4v4"/>',
+    'briefcase' => '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2M3 13h18"/>',
+];
+$i = static fn(string $k, string $cls = ''): string =>
+    '<svg' . ($cls !== '' ? ' class="' . $cls . '"' : '') . ' viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $wfIco[$k] . '</svg>';
+
+// Industry → icon (same order as $cpIndustries)
+$cpIndIcons = ['hardhat', 'factory', 'ship', 'flame', 'mountain', 'flask', 'box', 'truck', 'utensils', 'shield', 'hospital', 'briefcase'];
+$cpStepIcons = ['filecheck', 'rules', 'building', 'calendar', 'badge'];
+// Feature cards drawn as highlighted (core / privacy)
+$cpFeatureTag = [2 => 'Core', 11 => 'Privacy'];
+
+// Status chip helper for the mockups
+$chip = static fn(string $t, string $kind = ''): string => '<span class="wf-chip' . ($kind !== '' ? ' is-' . $kind : '') . '">' . e($t) . '</span>';
+
+// ── Illustrated product mockups, one per module (decorative, labelled for screen readers) ──
+$cpMocks = [
+    'workforce' => ['Employee and contractor directory with branch and staff counts',
+        '<div class="wf-mock-head"><b>Employee &amp; Contractor Directory</b>' . $chip('Excel / CSV Ready', 'line') . '</div>
+        <div class="wf-kpis is-3"><div><small>Branches</small><b>4</b></div><div><small>Staff</small><b>640</b></div><div><small>Countries</small><b>2</b></div></div>
+        <ul class="wf-rows">
+            <li><div><b>A. Deshpande · Pune · Welder</b><span>Fabrication · Shop Floor B</span></div>' . $chip('Permanent', 'soft') . '</li>
+            <li><div><b>K. Sharma · Mumbai · Crane Op</b><span>Yard Operations</span></div>' . $chip('Contractor', 'plain') . '</li>
+            <li><div><b>F. Al-Rashid · Dubai · Fleet Driver</b><span>Logistics · UAE branch</span></div>' . $chip('Temp Staff', 'plain') . '</li>
+        </ul>
+        <div class="wf-mock-foot">' . $i('lock') . 'Employee IDs encrypted · every reveal logged</div>'],
+    'screening' => ['Due-date and screening programme tracker with overdue, due soon and done counts',
+        '<div class="wf-mock-head"><b>Due-Date &amp; Screening Programme Tracker</b>' . $chip('Auto-Scheduled', 'line') . '</div>
+        <div class="wf-tabs"><span class="is-on">Overdue (4)</span><span>Due Soon (18)</span><span>Later (410)</span><span>Done (612)</span><span>Waived (2)</span></div>
+        <ul class="wf-rows">
+            <li><div><b>India · Welders &amp; Fabrication</b><span>Audiometry, Spirometry, Vision</span></div>' . $chip('12 mo', 'line') . '</li>
+            <li><div><b>India · Work at Height &amp; Cranes</b><span>Vertigo, BP, ECG, Vision</span></div>' . $chip('6 mo', 'line') . '</li>
+            <li><div><b>Food Handlers &amp; Office Staff</b><span>Pre-employment + Periodic</span></div>' . $chip('12–24 mo', 'plain') . '</li>
+        </ul>'],
+    'bookings' => ['Group booking at a partner clinic with booked and open time slots',
+        '<div class="wf-mock-head"><div><b>Group Booking · Chakan Occupational Clinic</b><span class="wf-sub">Verified OH physicians · Rate card linked</span></div>' . $chip('Up to 40 / batch', 'line') . '</div>
+        <div class="wf-slots"><div class="is-full"><small>09:00 AM</small><b>10 slots booked</b></div><div class="is-full"><small>10:30 AM</small><b>10 slots booked</b></div><div><small>12:00 PM</small><b>Open slots</b></div></div>
+        <div class="wf-mock-foot is-box">Auto-syncs with the clinic calendar · reschedule any time' . $i('sync') . '</div>'],
+    'questionnaire' => ['Pre-exam questionnaire visible only to the doctor; HR sees only that it is done',
+        '<div class="wf-mock-head"><b>Pre-Exam Questionnaire</b>' . $chip('Doctor Only', 'line') . '</div>
+        <ul class="wf-qa">
+            <li>History of asthma or breathing issues?<span>No</span></li>
+            <li class="is-yes">Recent ringing in ears / noise exposure?<span>Yes</span></li>
+            <li>Current prescription medication?<span>No</span></li>
+        </ul>
+        <div class="wf-mock-foot is-box is-center">' . $i('eyeoff') . 'HR sees: Questionnaire done (answers hidden)</div>'],
+    'certificates' => ['Digital fitness certificate with restriction, validity and QR verification',
+        '<div class="wf-cert">
+            <div class="wf-mock-head"><div><small class="wf-mono">Digital Fitness Certificate</small><b class="wf-cert-id">ECP-CERT-2026-8841</b></div>' . $chip('Fit with Restrictions', 'line') . '</div>
+            <div class="wf-cert-grid"><div><small>Restriction</small><b>No work at height</b></div><div><small>Valid to</small><b class="wf-mono">15 Dec 2027</b></div></div>
+            <div class="wf-mock-foot is-box">' . $i('qr') . 'Signed by the examining doctor · Public QR verification' . $chip('Genuine', 'soft') . '</div>
+        </div>'],
+    'reports-upload' => ['Doctor review queue for uploaded lab and X-ray reports',
+        '<div class="wf-mock-head"><b>Doctor Review Queue</b>' . $chip('Encrypted Upload', 'line') . '</div>
+        <ul class="wf-rows">
+            <li><div><b>Chest_Xray_PA.pdf</b><span>Uploaded by clinic</span></div>' . $chip('Reviewed', 'soft') . '</li>
+            <li><div><b>CBC_Lipid_Panel.pdf</b><span>Uploaded by employee</span></div><span class="wf-mono">HR sees: Received</span></li>
+        </ul>'],
+    'incidents' => ['Absence and incident follow-up queue with automatically created checks',
+        '<div class="wf-mock-head"><b>Absence &amp; Incident Follow-Up Queue</b>' . $chip('Auto-Created', 'line') . '</div>
+        <ul class="wf-rows">
+            <li><div><b>Incident #INC-204 · Chemical Exposure</b><span>Post-incident fitness check · Pune Plant</span></div>' . $chip('Due Today', 'line') . '</li>
+            <li><div><b>Absence #RTW-108 · Injury (14 days)</b><span>Return-to-work check · No diagnosis stored</span></div>' . $chip('Scheduled', 'plain') . '</li>
+        </ul>'],
+    'risks' => ['Workplace risk register with a 5 by 5 matrix and exposed headcount',
+        '<div class="wf-mock-head"><b>Workplace Risk Register · 5 × 5 Matrix</b>' . $chip('Audit Export', 'line') . '</div>
+        <div class="wf-risk">
+            <div class="wf-matrix" aria-hidden="true">' . implode('', array_map(static function (int $n): string {
+                $r = intdiv($n, 5); $c = $n % 5; $score = (5 - $r) * ($c + 1);
+                $lvl = $score >= 15 ? 'h' : ($score >= 8 ? 'm' : 'l');
+                $dot = in_array($n, [7, 13], true) ? '<i></i>' : '';
+                return '<span class="is-' . $lvl . '">' . $dot . '</span>';
+            }, range(0, 24))) . '</div>
+            <ul class="wf-rows">
+                <li><div><b>Physical Noise &gt; 85 dB · Fabrication</b><span>84 exposed · 2 overdue audiometry</span></div>' . $chip('Controlled', 'line') . '</li>
+                <li><div><b>Chemical Solvent Vapour · Coating</b><span>36 exposed · 100% screening current</span></div>' . $chip('Controlled', 'line') . '</li>
+            </ul>
+        </div>'],
+];
+// Modules shown as alternating text + mockup rows (the rest become the dark three-card band)
+$cpTrio = ['reminders', 'reports', 'security'];
+
 require __DIR__ . '/partials/header.php';
 ?>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="/assets/css/corporate.css?v=<?= @filemtime(__DIR__ . '/assets/css/corporate.css') ?: 1 ?>">
 
-<style>
-    html { scroll-behavior: smooth; }
-    .cp-hero { padding: 104px 0 68px; text-align: center; position: relative; overflow: hidden; background: #f0f4f1; }
-    .cp-hero-glow { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(26, 122, 78, 0.08) 0%, transparent 65%); pointer-events: none; }
-    .cp-hero-inner { position: relative; max-width: 820px; margin: 0 auto; }
-    .cp-hero h1 { font-size: clamp(30px, 5vw, 48px); line-height: 1.08; letter-spacing: -0.02em; margin: 0 0 18px; }
-    .cp-hero h1 .accent { color: #1a7a4e; }
-    .cp-hero .lede { font-size: clamp(16px, 2.2vw, 19px); color: #475569; max-width: 660px; margin: 0 auto 30px; line-height: 1.55; }
-    .cp-ctas { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    .cp-note { margin-top: 16px; font-size: 13px; color: #64748b; }
-    .cp-signin { margin-top: 6px; font-size: 13px; color: #64748b; }
-    .cp-signin a { color: #1a7a4e; }
-    .cp-trust { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin: 34px auto 0; max-width: 760px; font-size: 14px; color: #334155; }
-    .cp-trust span::before { content: '✓'; color: #1a7a4e; font-weight: 700; margin-right: 6px; }
-
-    .cp-jump { position: sticky; top: 80px; z-index: 20; background: rgba(255,255,255,0.96); backdrop-filter: blur(6px); border-bottom: 1px solid #e6ece8; }
-    .cp-jump .wrap { display: flex; gap: 6px; overflow-x: auto; padding-top: 10px; padding-bottom: 10px; scrollbar-width: none; }
-    .cp-jump .wrap::-webkit-scrollbar { display: none; }
-    .cp-jump a { flex-shrink: 0; font-size: 13.5px; color: #334155; text-decoration: none; padding: 6px 12px; border-radius: 999px; border: 1px solid #e6ece8; background: #fff; }
-    .cp-jump a:hover { border-color: #1a7a4e; color: #1a7a4e; }
-
-    .cp-section { padding: 66px 0; scroll-margin-top: 140px; }
-    .cp-section.alt { background: #f7faf8; }
-    .cp-head { text-align: center; max-width: 680px; margin: 0 auto 44px; }
-    .cp-head h2 { font-size: clamp(24px, 3.4vw, 34px); letter-spacing: -0.02em; margin: 8px 0 12px; }
-    .cp-head p { color: #55606f; font-size: 16px; line-height: 1.55; margin: 0; }
-
-    .cp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 18px; }
-    .cp-card { display: block; text-decoration: none; color: inherit; background: #fff; border: 1px solid #e6ece8; border-radius: 16px; padding: 22px 20px; transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
-    a.cp-card:hover { transform: translateY(-3px); box-shadow: 0 12px 30px rgba(26,122,78,0.08); border-color: #cfe0d6; }
-    .cp-ic { width: 48px; height: 48px; display: grid; place-items: center; font-size: 24px; border-radius: 13px; background: linear-gradient(135deg, #e8f5ee, #d6ebdf); margin-bottom: 14px; }
-    .cp-card h3 { font-size: 17px; margin: 0 0 7px; letter-spacing: -0.01em; color: #0f172a; }
-    .cp-card p { color: #55606f; font-size: 14.5px; line-height: 1.55; margin: 0; }
-    .cp-card .more { display: inline-block; margin-top: 10px; font-size: 13.5px; color: #1a7a4e; font-weight: 600; }
-
-    .cp-mod { display: grid; grid-template-columns: 1fr 1.15fr; gap: 40px; align-items: start; max-width: 1060px; margin: 0 auto; }
-    .cp-mod.flip .cp-mod-text { order: 2; }
-    .cp-mod-text h2 { font-size: clamp(22px, 3vw, 30px); letter-spacing: -0.02em; margin: 8px 0 14px; line-height: 1.18; }
-    .cp-mod-text p { color: #55606f; font-size: 16px; line-height: 1.6; margin: 0; }
-    .cp-mod-list { background: #fff; border: 1px solid #e6ece8; border-radius: 16px; padding: 10px 22px; margin: 0; list-style: none; }
-    .cp-mod-list li { padding: 11px 0 11px 30px; position: relative; color: #334155; font-size: 15px; line-height: 1.5; border-top: 1px solid #f1f5f9; }
-    .cp-mod-list li:first-child { border-top: 0; }
-    .cp-mod-list li::before { content: '✓'; position: absolute; left: 2px; top: 11px; width: 20px; height: 20px; border-radius: 50%; background: #e8f5ee; color: #047857; font-size: 12px; font-weight: 700; display: grid; place-items: center; }
-
-    .cp-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px; counter-reset: step; }
-    .cp-step { padding: 24px 20px 22px; background: #fff; border: 1px solid #e6ece8; border-radius: 16px; }
-    .cp-step::before { counter-increment: step; content: counter(step); display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: #1a7a4e; color: #fff; font-weight: 700; font-size: 17px; margin-bottom: 14px; }
-    .cp-step h3 { font-size: 17px; margin: 0 0 7px; }
-    .cp-step p { color: #55606f; font-size: 14px; line-height: 1.5; margin: 0; }
-
-    .cp-split { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; max-width: 920px; margin: 0 auto; }
-    .cp-box { border-radius: 16px; padding: 24px 24px 18px; border: 1px solid #e6ece8; background: #fff; }
-    .cp-box h3 { font-size: 17px; margin: 0 0 12px; }
-    .cp-box ul { margin: 0; padding: 0; list-style: none; }
-    .cp-box li { padding: 7px 0 7px 26px; position: relative; color: #334155; font-size: 15px; border-top: 1px solid #f1f5f9; }
-    .cp-box li:first-child { border-top: 0; }
-    .cp-box.yes li::before { content: '✓'; position: absolute; left: 2px; color: #047857; font-weight: 700; }
-    .cp-box.no li::before { content: '✕'; position: absolute; left: 2px; color: #b91c1c; font-weight: 700; }
-    .cp-box.yes { border-color: #bbe5d2; }
-    .cp-box.no { border-color: #f3c8c8; background: #fffafa; }
-
-    .cp-checks { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; max-width: 1060px; margin: 0 auto; }
-    .cp-checks .grp { background: #fff; border: 1px solid #e6ece8; border-radius: 16px; padding: 20px; }
-    .cp-checks h3 { font-size: 15px; text-transform: uppercase; letter-spacing: .04em; color: #1a7a4e; margin: 0 0 12px; }
-    .cp-checks .tags { display: flex; flex-wrap: wrap; gap: 7px; }
-    .cp-checks .tags span { font-size: 13.5px; background: #f3f7f5; border-radius: 8px; padding: 5px 10px; color: #334155; }
-    .cp-fine { text-align: center; color: #64748b; font-size: 13.5px; margin: 20px auto 0; max-width: 680px; }
-
-    .cp-chips { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; max-width: 900px; margin: 0 auto; }
-    .cp-chip { background: #fff; border: 1px solid #e6ece8; border-radius: 999px; padding: 9px 16px; font-size: 14.5px; color: #334155; }
-
-    .cp-clinic { max-width: 1000px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1.1fr; gap: 32px; align-items: center;
-                 background: #fff; border: 1px solid #e6ece8; border-radius: 18px; padding: 32px; }
-    .cp-clinic h2 { margin: 8px 0 10px; font-size: clamp(22px, 3vw, 28px); letter-spacing: -0.02em; }
-    .cp-clinic p { margin: 0 0 20px; color: #55606f; font-size: 15.5px; line-height: 1.55; }
-    .cp-clinic ul { margin: 0; padding: 0; list-style: none; }
-    .cp-clinic li { padding: 8px 0 8px 26px; position: relative; color: #334155; font-size: 15px; border-top: 1px solid #f1f5f9; }
-    .cp-clinic li:first-child { border-top: 0; }
-    .cp-clinic li::before { content: '✓'; position: absolute; left: 2px; color: #047857; font-weight: 700; }
-
-    .cp-road { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
-    .cp-road .item { background: #fff; border: 1px dashed #cbd5e1; border-radius: 16px; padding: 20px; position: relative; }
-    .cp-road .badge { position: absolute; top: 14px; right: 14px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; background: #fef3c7; color: #92400e; padding: 3px 8px; border-radius: 999px; }
-    .cp-road .ic { font-size: 26px; margin-bottom: 10px; }
-    .cp-road h3 { font-size: 16px; margin: 0 0 6px; }
-    .cp-road p { color: #55606f; font-size: 14px; line-height: 1.5; margin: 0; }
-
-    .cp-faq { max-width: 780px; margin: 0 auto; display: flex; flex-direction: column; gap: 12px; }
-    .cp-faq details { background: #fff; border: 1px solid #e6ece8; border-radius: 14px; overflow: hidden; }
-    .cp-faq details[open] { border-color: #cfe0d6; box-shadow: 0 8px 24px rgba(26,122,78,0.06); }
-    .cp-faq summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 20px; font-size: 16px; font-weight: 600; color: #0f172a; }
-    .cp-faq summary::-webkit-details-marker { display: none; }
-    .cp-faq .chev { flex-shrink: 0; color: #64748b; transition: transform .2s ease; }
-    .cp-faq details[open] .chev { transform: rotate(180deg); color: #1a7a4e; }
-    .cp-faq .a { padding: 0 20px 18px; }
-    .cp-faq .a p { margin: 0; color: #55606f; font-size: 15px; line-height: 1.6; }
-
-    .cp-final { text-align: center; background: linear-gradient(135deg, #10603b, #1a7a4e); color: #fff; border-radius: 22px; padding: 56px 28px; }
-    .cp-final h2 { font-size: clamp(24px, 3.4vw, 34px); margin: 0 0 12px; letter-spacing: -0.02em; color: #fff; }
-    .cp-final p { color: rgba(255,255,255,0.9); font-size: 17px; margin: 0 auto 26px; max-width: 540px; line-height: 1.5; }
-    .cp-final .btn-primary { background: #fff; color: #10603b; }
-    .cp-final .btn-ghost { color: #fff; border-color: rgba(255,255,255,0.5); }
-
-    @media (max-width: 860px) {
-        .cp-mod, .cp-clinic { grid-template-columns: 1fr; gap: 20px; }
-        .cp-mod.flip .cp-mod-text { order: 0; }
-    }
-    @media (max-width: 720px) {
-        .cp-hero { padding: 84px 0 52px; }
-        .cp-section { padding: 48px 0; }
-        .cp-split { grid-template-columns: 1fr; }
-        .cp-clinic { padding: 22px; }
-        .cp-mod-list { padding: 6px 16px; }
-        #features .cp-grid, #employees .cp-grid { gap: 10px; }
-        #features .cp-card, #employees .cp-card { display: grid; grid-template-columns: 42px 1fr; column-gap: 14px; padding: 14px 16px; }
-        #features .cp-ic, #employees .cp-ic { width: 42px; height: 42px; font-size: 21px; margin: 0; grid-row: span 2; }
-        #features .cp-card h3, #employees .cp-card h3 { font-size: 16px; margin: 0 0 3px; }
-        #features .cp-card p, #employees .cp-card p { font-size: 14px; }
-        #features .cp-card .more, #employees .cp-card .more { display: none; }
-        .cp-final { padding: 40px 20px; border-radius: 18px; }
-        .cp-faq summary { font-size: 15px; padding: 16px; }
-        .cp-faq .a { padding: 0 16px 16px; }
-    }
-</style>
+<div class="wf">
 
 <!-- ═══════════════ HERO ═══════════════ -->
-<section class="cp-hero">
-    <div class="cp-hero-glow"></div>
-    <div class="wrap cp-hero-inner reveal">
-        <span class="hp-eyebrow">For companies · Workforce Health</span>
-        <h1>Every worker’s health check, <span class="accent">on time</span>, without seeing anyone’s medical records</h1>
-        <p class="lede">
-            Occupational health software for HR and safety teams: the right checks for each job, due dates that run
-            themselves, bookings at partner clinics, return-to-work checks, a risk register, and fitness certificates you can verify.
-        </p>
-        <div class="cp-ctas">
-            <a href="<?= e($trialUrl) ?>" class="btn btn-primary btn-lg">Start free 30-day trial</a>
-            <a href="/book-a-demo" class="btn btn-ghost btn-lg">Book a demo →</a>
+<section class="wf-hero">
+    <div class="wrap">
+        <div class="wf-hero-copy">
+            <span class="wf-tag"><?= $i('building') ?>For companies · Workforce Health</span>
+            <h1>Every worker’s health check, on time, without seeing anyone’s medical records</h1>
+            <p class="wf-lede">Occupational health software for HR and safety teams: the right checks for each job, due dates that run themselves, bookings at partner clinics, return-to-work checks, a risk register, and fitness certificates you can verify.</p>
+            <div class="wf-btns">
+                <a href="<?= e($trialUrl) ?>" class="wf-btn is-main">Start free 30-day trial</a>
+                <a href="/book-a-demo" class="wf-btn">Book a demo <?= $i('arrow') ?></a>
+            </div>
+            <p class="wf-note">No card needed · India first, Gulf-ready · One site or many branches</p>
+            <p class="wf-note">Already registered? <a href="<?= e($loginUrl) ?>">Sign in to your company account</a></p>
+            <ul class="wf-trust">
+                <li><?= $i('eyeoff') ?>Employer never sees medical data</li>
+                <li><?= $i('qr') ?>QR-verifiable certificates</li>
+                <li><?= $i('shield') ?>Two-factor sign-in</li>
+                <li><?= $i('sheet') ?>Excel import in minutes</li>
+            </ul>
         </div>
-        <p class="cp-note">No card needed · India first, Gulf-ready · One site or many branches</p>
-        <p class="cp-signin">Already registered? <a href="<?= e($loginUrl) ?>">Sign in to your company account</a></p>
-        <div class="cp-trust">
-            <span>Employer never sees medical data</span>
-            <span>QR-verifiable certificates</span>
-            <span>Two-factor sign-in</span>
-            <span>Excel import in minutes</span>
+
+        <div class="wf-app" role="img" aria-label="Company portal showing workforce size, upcoming checks, valid certificates and upcoming bookings by team">
+            <div class="wf-app-bar">
+                <span class="wf-dots"><i></i><i></i><i></i></span>
+                <span class="wf-url"><?= $i('lock') ?>eclinicpro.com/corporate</span>
+                <span class="wf-chip is-line">Pune Plant</span>
+            </div>
+            <div class="wf-app-body">
+                <ul class="wf-side"><li class="is-on">Workforce</li><li>Screening</li><li>Upcoming checks</li><li>Bookings</li><li>Certificates</li><li>Branches</li></ul>
+                <div class="wf-app-main">
+                    <div class="wf-kpis is-3">
+                        <div><small>Workforce</small><b>640</b></div>
+                        <div><small>Upcoming</small><b>24 Due</b></div>
+                        <div><small>Certificates</small><b>612 Valid</b></div>
+                    </div>
+                    <div class="wf-panel">
+                        <div class="wf-panel-head"><b>Bookings &amp; Upcoming Checks</b><span class="wf-mono">4 Branches</span></div>
+                        <ul class="wf-rows is-flat">
+                            <li><div><b>Welders · Shop Floor B</b><span>Audiometry &amp; Spirometry · 14 staff</span></div><?= $chip('Booked', 'line') ?></li>
+                            <li><div><b>Crane Operators · Yard</b><span>Certificate valid · Due in 21d</span></div><?= $chip('Due Soon', 'plain') ?></li>
+                            <li><div><b>Food Handlers · Canteen</b><span>QR-verified · Fit for work</span></div><?= $chip('Done', 'line') ?></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </section>
 
-<nav class="cp-jump" aria-label="Page sections">
+<!-- ═══════════════ WHAT YOU GET ═══════════════ -->
+<section class="wf-sec is-dark" id="features">
     <div class="wrap">
-        <a href="#features">Overview</a>
-        <a href="#workforce">Workforce</a>
-        <a href="#screening">Screening</a>
-        <a href="#bookings">Bookings</a>
-        <a href="#certificates">Certificates</a>
-        <a href="#incidents">Return to work</a>
-        <a href="#risks">Risk register</a>
-        <a href="#reports">Reports</a>
-        <a href="#security">Security</a>
-        <a href="#employees">For employees</a>
-        <a href="#privacy">Privacy</a>
-        <a href="#clinics">For clinics</a>
-        <a href="#faq">FAQ</a>
-    </div>
-</nav>
-
-<!-- ═══════════════ OVERVIEW ═══════════════ -->
-<section class="cp-section" id="features">
-    <div class="wrap">
-        <div class="cp-head reveal">
-            <span class="hp-eyebrow">What you get</span>
+        <div class="wf-head">
+            <span class="wf-eyebrow">What you get</span>
             <h2>Occupational health, from hiring to exit, without the spreadsheets</h2>
             <p>Everything HR, HSE and site managers need to keep every person fit for their job, and to prove it to auditors, clients and regulators.</p>
         </div>
-        <div class="cp-grid">
-            <?php foreach ($cpFeatures as [$ic, $title, $body, $anchor]): ?>
-                <a class="cp-card reveal" href="#<?= e($anchor) ?>">
-                    <div class="cp-ic"><?= $ic ?></div>
+        <div class="wf-feats">
+            <?php foreach ($cpFeatures as $n => [$ic, $title, $body, $anchor]):
+                $tag = $cpFeatureTag[$n] ?? null; ?>
+                <a class="wf-feat<?= $tag ? ' is-key' : '' ?>" href="#<?= e($anchor) ?>">
+                    <span class="wf-feat-top">
+                        <span class="wf-ico"><?= $i($ic) ?></span>
+                        <span class="wf-num"><?= sprintf('%02d', $n + 1) ?><?= $tag ? ' · ' . e($tag) : '' ?></span>
+                    </span>
                     <h3><?= e($title) ?></h3>
                     <p><?= e($body) ?></p>
-                    <span class="more">Learn more →</span>
+                    <span class="wf-more">Learn more →</span>
                 </a>
             <?php endforeach; ?>
         </div>
@@ -430,87 +447,115 @@ require __DIR__ . '/partials/header.php';
 </section>
 
 <!-- ═══════════════ HOW IT WORKS ═══════════════ -->
-<section class="cp-section alt">
+<section class="wf-sec is-soft">
     <div class="wrap">
-        <div class="cp-head reveal">
-            <span class="hp-eyebrow">How it works</span>
+        <div class="wf-head is-center">
+            <span class="wf-tag">How it works</span>
             <h2>From spreadsheet to compliant in five steps</h2>
         </div>
-        <div class="cp-steps">
-            <?php foreach ($cpSteps as [$title, $body]): ?>
-                <div class="cp-step reveal"><h3><?= e($title) ?></h3><p><?= e($body) ?></p></div>
+        <ol class="wf-steps">
+            <?php foreach ($cpSteps as $n => [$title, $body]): ?>
+                <li<?= $n === count($cpSteps) - 1 ? ' class="is-last"' : '' ?>>
+                    <span class="wf-step-top"><span class="wf-step-n"><?= sprintf('%02d', $n + 1) ?></span><span class="wf-step-ic"><?= $i($cpStepIcons[$n]) ?></span></span>
+                    <h3><?= e($title) ?></h3>
+                    <p><?= e($body) ?></p>
+                </li>
             <?php endforeach; ?>
-        </div>
+        </ol>
     </div>
 </section>
 
 <!-- ═══════════════ MODULE DEEP-DIVES ═══════════════ -->
-<?php foreach ($cpModules as $i => [$anchor, $eyebrow, $title, $intro, $bullets]): ?>
-<section class="cp-section<?= $i % 2 === 1 ? ' alt' : '' ?>" id="<?= e($anchor) ?>">
+<?php
+$row = 0;
+foreach ($cpModules as [$anchor, $eyebrow, $title, $intro, $bullets]):
+    if (in_array($anchor, $cpTrio, true)) continue;
+    [$mockLabel, $mockHtml] = $cpMocks[$anchor];
+    $flip = $row % 2 === 1; $row++; ?>
+<section class="wf-sec wf-mod<?= $flip ? ' is-mint is-flip' : '' ?>" id="<?= e($anchor) ?>">
     <div class="wrap">
-        <div class="cp-mod<?= $i % 2 === 1 ? ' flip' : '' ?> reveal">
-            <div class="cp-mod-text">
-                <span class="hp-eyebrow"><?= e($eyebrow) ?></span>
-                <h2><?= e($title) ?></h2>
-                <p><?= e($intro) ?></p>
-            </div>
-            <ul class="cp-mod-list">
-                <?php foreach ($bullets as $b): ?><li><?= e($b) ?></li><?php endforeach; ?>
+        <div class="wf-mod-text">
+            <span class="wf-tag"><?= e($eyebrow) ?></span>
+            <h2><?= e($title) ?></h2>
+            <p class="wf-intro"><?= e($intro) ?></p>
+            <ul class="wf-ticks">
+                <?php foreach ($bullets as $b): ?><li><?= $i('check') ?><span><?= e($b) ?></span></li><?php endforeach; ?>
             </ul>
         </div>
+        <div class="wf-mock" role="img" aria-label="<?= e($mockLabel) ?>"><?= $mockHtml ?></div>
     </div>
 </section>
 <?php endforeach; ?>
 
-<!-- ═══════════════ FOR EMPLOYEES ═══════════════ -->
-<section class="cp-section" id="employees">
+<!-- ═══════════════ REMINDERS · REPORTS · SECURITY ═══════════════ -->
+<section class="wf-sec is-dark">
     <div class="wrap">
-        <div class="cp-head reveal">
-            <span class="hp-eyebrow">For your employees</span>
-            <h2>Simple for the people being checked</h2>
-            <p>Employees use their own free eClinicPro account, so their health records stay in their hands, not on a company spreadsheet.</p>
-        </div>
-        <div class="cp-grid">
-            <?php foreach ($cpEmployee as [$ic, $title, $body]): ?>
-                <div class="cp-card reveal">
-                    <div class="cp-ic"><?= $ic ?></div>
+        <div class="wf-trio">
+            <?php foreach ($cpModules as [$anchor, $eyebrow, $title, $intro, $bullets]):
+                if (!in_array($anchor, $cpTrio, true)) continue; ?>
+                <article class="wf-trio-card" id="<?= e($anchor) ?>">
+                    <span class="wf-tag is-soft"><?= e($eyebrow) ?></span>
                     <h3><?= e($title) ?></h3>
-                    <p><?= e($body) ?></p>
-                </div>
+                    <p class="wf-intro"><?= e($intro) ?></p>
+                    <ul class="wf-ticks is-sm">
+                        <?php foreach ($bullets as $b): ?><li><?= $i('check') ?><span><?= e($b) ?></span></li><?php endforeach; ?>
+                    </ul>
+                </article>
             <?php endforeach; ?>
+        </div>
+    </div>
+</section>
+
+<!-- ═══════════════ FOR EMPLOYEES ═══════════════ -->
+<section class="wf-sec" id="employees">
+    <div class="wrap wf-emp">
+        <div class="wf-phone" role="img" aria-label="Employee's Work health tab showing a booked check, a questionnaire to fill in and a downloadable certificate">
+            <div class="wf-phone-notch"></div>
+            <div class="wf-phone-head"><small>eClinicPro</small><b>Work health</b></div>
+            <div class="wf-phone-card is-main"><small>Next check</small><b>Audiometry &amp; Spirometry</b><span>Tue 14 Jan · 09:30 · Chakan clinic</span></div>
+            <div class="wf-phone-row"><?= $i('form') ?><span>Pre-exam questionnaire</span><?= $chip('To do', 'line') ?></div>
+            <div class="wf-phone-row"><?= $i('upload') ?><span>Upload test report</span><?= $chip('Optional', 'plain') ?></div>
+            <div class="wf-phone-row"><?= $i('badge') ?><span>Fitness certificate</span><?= $chip('Download', 'soft') ?></div>
+            <div class="wf-phone-share"><span>Share outcome with employer</span><i class="wf-tog"></i></div>
+        </div>
+        <div>
+            <div class="wf-head">
+                <span class="wf-eyebrow is-ink">For your employees</span>
+                <h2>Simple for the people being checked</h2>
+                <p>Employees use their own free eClinicPro account, so their health records stay in their hands, not on a company spreadsheet.</p>
+            </div>
+            <div class="wf-emp-grid">
+                <?php foreach ($cpEmployee as [$ic, $title, $body]): ?>
+                    <div class="wf-emp-card"><h3><?= e($title) ?></h3><p><?= e($body) ?></p></div>
+                <?php endforeach; ?>
+            </div>
         </div>
     </div>
 </section>
 
 <!-- ═══════════════ PRIVACY ═══════════════ -->
-<section class="cp-section alt" id="privacy">
+<section class="wf-sec is-dark" id="privacy">
     <div class="wrap">
-        <div class="cp-head reveal">
-            <span class="hp-eyebrow">Medical privacy</span>
+        <div class="wf-head is-center">
+            <span class="wf-eyebrow">Medical privacy</span>
             <h2>You see fitness for work. The doctor keeps the medical details.</h2>
             <p>Employees trust the process, and you never hold health data you shouldn’t. Clinical data is stored separately and never sent to company accounts.</p>
         </div>
-        <div class="cp-split reveal">
-            <div class="cp-box yes">
+        <div class="wf-split">
+            <div class="wf-split-card">
                 <h3>What your company sees</h3>
-                <ul>
-                    <li>Which checks are due, booked, overdue or done</li>
-                    <li>Fitness outcome, if the employee agrees</li>
-                    <li>Work restrictions, e.g. “no work at height”</li>
-                    <li>Certificate validity and expiry</li>
-                    <li>That a questionnaire was completed</li>
-                    <li>That a test report was received</li>
+                <ul class="wf-ticks is-sm">
+                    <?php foreach (['Which checks are due, booked, overdue or done', 'Fitness outcome, if the employee agrees', 'Work restrictions, e.g. “no work at height”', 'Certificate validity and expiry', 'That a questionnaire was completed', 'That a test report was received'] as $t): ?>
+                        <li><?= $i('check') ?><span><?= e($t) ?></span></li>
+                    <?php endforeach; ?>
                 </ul>
             </div>
-            <div class="cp-box no">
+            <div class="wf-split-card is-locked">
                 <h3>What stays with the doctor</h3>
-                <ul>
-                    <li>Diagnoses and medical history</li>
-                    <li>Test results and lab values</li>
-                    <li>Questionnaire answers</li>
-                    <li>Examination findings and notes</li>
-                    <li>Prescriptions</li>
-                    <li>Uploaded lab and X-ray reports</li>
+                <ul class="wf-ticks is-sm">
+                    <?php foreach (['Diagnoses and medical history', 'Test results and lab values', 'Questionnaire answers', 'Examination findings and notes', 'Prescriptions', 'Uploaded lab and X-ray reports'] as $t): ?>
+                        <li><?= $i('lock') ?><span><?= e($t) ?></span></li>
+                    <?php endforeach; ?>
                 </ul>
             </div>
         </div>
@@ -518,69 +563,77 @@ require __DIR__ . '/partials/header.php';
 </section>
 
 <!-- ═══════════════ CHECK LIBRARY ═══════════════ -->
-<section class="cp-section">
+<section class="wf-sec is-mint" id="checks">
     <div class="wrap">
-        <div class="cp-head reveal">
-            <span class="hp-eyebrow">Check library</span>
+        <div class="wf-head">
+            <span class="wf-tag">Check library</span>
             <h2>The checks you can schedule</h2>
             <p>Combine them into programmes for each job role, with your own frequencies.</p>
         </div>
-        <div class="cp-checks reveal">
+        <div class="wf-lib">
             <?php foreach ($cpChecks as $group => $items): ?>
-                <div class="grp">
-                    <h3><?= e($group) ?></h3>
-                    <div class="tags"><?php foreach ($items as $it): ?><span><?= e($it) ?></span><?php endforeach; ?></div>
+                <div class="wf-lib-card">
+                    <h3><?= e($group) ?> <span><?= count($items) ?></span></h3>
+                    <ul><?php foreach ($items as $it): ?><li><?= e($it) ?></li><?php endforeach; ?></ul>
                 </div>
             <?php endforeach; ?>
         </div>
-        <p class="cp-fine reveal">Checks are carried out by the clinics in your network. Which tests a clinic offers depends on the clinic.</p>
+        <p class="wf-fine">Checks are carried out by the clinics in your network. Which tests a clinic offers depends on the clinic.</p>
     </div>
 </section>
 
 <!-- ═══════════════ INDUSTRIES ═══════════════ -->
-<section class="cp-section alt">
+<section class="wf-sec">
     <div class="wrap">
-        <div class="cp-head reveal">
-            <span class="hp-eyebrow">Who it’s for</span>
+        <div class="wf-head is-center">
+            <span class="wf-eyebrow is-ink">Who it’s for</span>
             <h2>Built for workplaces where fitness matters</h2>
             <p>From a single factory to multi-site contractors with crews in more than one country.</p>
         </div>
-        <div class="cp-chips reveal">
-            <?php foreach ($cpIndustries as $ind): ?><span class="cp-chip"><?= e($ind) ?></span><?php endforeach; ?>
-        </div>
+        <ul class="wf-inds">
+            <?php foreach ($cpIndustries as $n => $ind): ?>
+                <li><?= $i($cpIndIcons[$n]) ?><span><?= e($ind) ?></span></li>
+            <?php endforeach; ?>
+        </ul>
     </div>
 </section>
 
 <!-- ═══════════════ FOR CLINICS ═══════════════ -->
-<section class="cp-section" id="clinics">
+<section class="wf-sec is-soft wf-mod is-flip" id="clinics">
     <div class="wrap">
-        <div class="cp-clinic reveal">
-            <div>
-                <span class="hp-eyebrow">For clinics</span>
-                <h2>Run an occupational health clinic?</h2>
-                <p>Join the eClinicPro network and receive bookings from companies near you, with no extra software to learn.</p>
-                <a href="/contact" class="btn btn-ghost">Talk to us →</a>
-            </div>
-            <ul>
-                <?php foreach ($cpClinic as $c): ?><li><?= e($c) ?></li><?php endforeach; ?>
+        <div class="wf-mod-text">
+            <span class="wf-eyebrow is-ink">For clinics</span>
+            <h2>Run an occupational health clinic?</h2>
+            <p class="wf-intro">Join the eClinicPro network and receive bookings from companies near you, with no extra software to learn.</p>
+            <ul class="wf-ticks">
+                <?php foreach ($cpClinic as $c): ?><li><?= $i('check') ?><span><?= e($c) ?></span></li><?php endforeach; ?>
             </ul>
+            <a href="/contact" class="wf-btn is-main">Talk to us <?= $i('arrow') ?></a>
+        </div>
+        <div class="wf-mock" role="img" aria-label="Clinic visit screen with an occupational exam panel, the questionnaire and a certificate ready to sign">
+            <div class="wf-mock-head"><div><b>Visit · Occupational Exam</b><span class="wf-sub">Company booking · Pune Plant · Welder</span></div><?= $chip('In your calendar', 'line') ?></div>
+            <ul class="wf-rows">
+                <li><div><b>Checks in this visit</b><span>Audiometry · Spirometry · Vision</span></div><?= $chip('3 of 3', 'soft') ?></li>
+                <li><div><b>Pre-exam questionnaire</b><span>1 “Yes” answer highlighted</span></div><?= $chip('Review', 'line') ?></li>
+                <li><div><b>Outcome</b><span>Fit with restrictions · No work at height</span></div><?= $chip('Sign + QR', 'line') ?></li>
+            </ul>
+            <div class="wf-mock-foot is-box"><?= $i('doc') ?>Monthly statement at the agreed company rate card</div>
         </div>
     </div>
 </section>
 
 <!-- ═══════════════ ROADMAP ═══════════════ -->
-<section class="cp-section alt" id="roadmap">
+<section class="wf-sec is-dark" id="roadmap">
     <div class="wrap">
-        <div class="cp-head reveal">
-            <span class="hp-eyebrow">What’s next</span>
+        <div class="wf-head">
+            <span class="wf-eyebrow">What’s next</span>
             <h2>On our roadmap</h2>
             <p>These are not available yet. Tell us which ones matter to you; early customers shape what we build first.</p>
         </div>
-        <div class="cp-road reveal">
+        <div class="wf-road">
             <?php foreach ($cpRoadmap as [$ic, $title, $body]): ?>
-                <div class="item">
-                    <span class="badge">Planned</span>
-                    <div class="ic"><?= $ic ?></div>
+                <div class="wf-road-card">
+                    <span class="wf-road-top"><span class="wf-chip is-line">Planned</span><?= $i($ic) ?></span>
                     <h3><?= e($title) ?></h3>
                     <p><?= e($body) ?></p>
                 </div>
@@ -590,20 +643,18 @@ require __DIR__ . '/partials/header.php';
 </section>
 
 <!-- ═══════════════ FAQ ═══════════════ -->
-<section class="cp-section" id="faq">
-    <div class="wrap">
-        <div class="cp-head reveal">
-            <span class="hp-eyebrow">Questions</span>
+<section class="wf-sec" id="faq">
+    <div class="wrap wf-faq">
+        <div class="wf-head">
+            <span class="wf-tag">Questions</span>
             <h2>Frequently asked questions</h2>
+            <p>Still unsure? <a href="/contact">Talk to our team</a> about your sites and job roles.</p>
         </div>
-        <div class="cp-faq reveal">
-            <?php foreach ($cpFaqs as $i => [$q, $a]): ?>
-                <details<?= $i === 0 ? ' open' : '' ?>>
-                    <summary>
-                        <span><?= e($q) ?></span>
-                        <svg class="chev" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
-                    </summary>
-                    <div class="a"><p><?= e($a) ?></p></div>
+        <div class="wf-faq-list">
+            <?php foreach ($cpFaqs as $n => [$q, $a]): ?>
+                <details<?= $n === 0 ? ' open' : '' ?>>
+                    <summary><?= e($q) ?><?= $i('chev') ?></summary>
+                    <p><?= e($a) ?></p>
                 </details>
             <?php endforeach; ?>
         </div>
@@ -611,18 +662,22 @@ require __DIR__ . '/partials/header.php';
 </section>
 
 <!-- ═══════════════ FINAL CTA ═══════════════ -->
-<section class="cp-section">
+<section class="wf-cta-sec">
     <div class="wrap">
-        <div class="cp-final reveal">
-            <h2>Get your workforce screening under control</h2>
-            <p>Start with a free 30-day trial, or let us show you around with your own job roles.</p>
-            <div class="cp-ctas">
-                <a href="<?= e($trialUrl) ?>" class="btn btn-primary btn-lg">Start free trial</a>
-                <a href="/book-a-demo" class="btn btn-ghost btn-lg">Book a demo</a>
+        <div class="wf-cta">
+            <div>
+                <h2>Get your workforce screening under control</h2>
+                <p>Start with a free 30-day trial, or let us show you around with your own job roles.</p>
+            </div>
+            <div class="wf-btns">
+                <a href="<?= e($trialUrl) ?>" class="wf-btn is-light">Start free trial</a>
+                <a href="/book-a-demo" class="wf-btn is-ghost">Book a demo <?= $i('arrow') ?></a>
             </div>
         </div>
     </div>
 </section>
+
+</div>
 
 <?php
 $hideFinalCta = true;
