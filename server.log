@@ -1,0 +1,2302 @@
+[Mon Dec 21 12:27:30 2026] PHP 8.2.12 Development Server (http://localhost:8080) started
+[Mon Dec 21 12:27:32 2026] [::1]:57487 Accepted
+[Mon Dec 21 12:27:35 2026] [::1]:57487 [200]: GET /register
+[Mon Dec 21 12:27:35 2026] [::1]:57487 Closing
+[Mon Dec 21 12:27:35 2026] [::1]:57497 Accepted
+[Mon Dec 21 12:27:36 2026] [::1]:57497 [200]: GET /health
+[Mon Dec 21 12:27:36 2026] [::1]:57497 Closing
+[Mon Dec 21 12:27:49 2026] [::1]:57506 Accepted
+[Mon Dec 21 12:27:49 2026] [::1]:57506 [200]: GET /
+[Mon Dec 21 12:27:49 2026] [::1]:57506 Closing
+[Mon Dec 21 12:27:49 2026] [::1]:57507 Accepted
+[Mon Dec 21 12:27:49 2026] [::1]:57507 [200]: GET /assets/landing/landing.css?v=1797489180
+[Mon Dec 21 12:27:49 2026] [::1]:57507 Closing
+[Mon Dec 21 12:27:50 2026] [::1]:57511 Accepted
+[Mon Dec 21 12:27:50 2026] [::1]:57511 [200]: GET /assets/landing/dashboard.webp
+[Mon Dec 21 12:27:50 2026] [::1]:57511 Closing
+[Mon Dec 21 12:27:56 2026] [::1]:57516 Accepted
+[Mon Dec 21 12:27:56 2026] [::1]:57516 [200]: GET /
+[Mon Dec 21 12:27:56 2026] [::1]:57516 Closing
+[Mon Dec 21 12:27:56 2026] [::1]:57517 Accepted
+[Mon Dec 21 12:27:56 2026] [::1]:57517 [200]: GET /assets/landing/landing.css?v=1797489180
+[Mon Dec 21 12:27:56 2026] [::1]:57517 Closing
+[Mon Dec 21 12:27:57 2026] [::1]:57521 Accepted
+[Mon Dec 21 12:27:57 2026] [::1]:57522 Accepted
+[Mon Dec 21 12:27:57 2026] [::1]:57521 [200]: GET /assets/landing/dashboard.webp
+[Mon Dec 21 12:27:57 2026] [::1]:57522 [200]: GET /assets/landing/stethoscope.webp
+[Mon Dec 21 12:27:57 2026] [::1]:57521 Closing
+[Mon Dec 21 12:27:57 2026] [::1]:57522 Closing
+[Mon Dec 21 12:27:57 2026] [::1]:57523 Accepted
+[Mon Dec 21 12:27:57 2026] [::1]:57523 [404]: GET /favicon.ico - No such file or directory
+[Mon Dec 21 12:27:57 2026] [::1]:57523 Closing
+[Mon Dec 21 12:27:59 2026] [::1]:57524 Accepted
+[Mon Dec 21 12:28:00 2026] [::1]:57524 [200]: GET /login
+[Mon Dec 21 12:28:00 2026] [::1]:57524 Closing
+[Mon Dec 21 12:28:00 2026] [::1]:57525 Accepted
+[Mon Dec 21 12:28:00 2026] [::1]:57525 [200]: GET /assets/app.css
+[Mon Dec 21 12:28:00 2026] [::1]:57529 Accepted
+[Mon Dec 21 12:28:00 2026] [::1]:57525 Closing
+[Mon Dec 21 12:28:00 2026] [::1]:57529 [200]: GET /assets/alpine.min.js
+[Mon Dec 21 12:28:00 2026] [::1]:57529 Closing
+[Mon Dec 21 12:28:02 2026] [::1]:57534 Accepted
+[Mon Dec 21 12:28:03 2026] [::1]:57534 [200]: GET /register
+[Mon Dec 21 12:28:03 2026] [::1]:57534 Closing
+[Mon Dec 21 12:28:03 2026] [::1]:57535 Accepted
+[Mon Dec 21 12:28:03 2026] [::1]:57535 [200]: GET /assets/app.css
+[Mon Dec 21 12:28:03 2026] [::1]:57535 Closing
+[Mon Dec 21 12:28:03 2026] [::1]:57539 Accepted
+[Mon Dec 21 12:28:03 2026] [::1]:57539 [200]: GET /assets/alpine.min.js
+[Mon Dec 21 12:28:03 2026] [::1]:57539 Closing
+[Mon Dec 21 12:28:10 2026] [::1]:57550 Accepted
+[Mon Dec 21 12:28:10 2026] [::1]:57550 [404]: GET /favicon.ico - No such file or directory
+[Mon Dec 21 12:28:10 2026] [::1]:57550 Closing
+[Mon Dec 21 12:28:26 2026] [::1]:57558 Accepted
+[Mon Dec 21 12:28:30 2026] [::1]:57558 [302]: POST /register/send-otp
+[Mon Dec 21 12:28:30 2026] [::1]:57558 Closing
+[Mon Dec 21 12:28:30 2026] [::1]:57559 Accepted
+[Mon Dec 21 12:28:30 2026] [::1]:57559 [200]: GET /register?phone=%2B919586306290
+[Mon Dec 21 12:28:30 2026] [::1]:57559 Closing
+[Mon Dec 21 12:28:30 2026] [::1]:57572 Accepted
+[Mon Dec 21 12:28:30 2026] [::1]:57573 Accepted
+[Mon Dec 21 12:28:30 2026] [::1]:57572 [200]: GET /assets/app.css
+[Mon Dec 21 12:28:30 2026] [::1]:57573 [200]: GET /assets/alpine.min.js
+[Mon Dec 21 12:28:30 2026] [::1]:57572 Closing
+[Mon Dec 21 12:28:30 2026] [::1]:57573 Closing
+[Mon Dec 21 12:29:31 2026] [::1]:57613 Accepted
+[Mon Dec 21 12:29:31 2026] [::1]:57613 [200]: GET /register
+[Mon Dec 21 12:29:31 2026] [::1]:57613 Closing
+[Mon Dec 21 12:29:31 2026] [::1]:57614 Accepted
+[Mon Dec 21 12:29:36 2026] [::1]:57614 [200]: GET /
+[Mon Dec 21 12:29:36 2026] [::1]:57614 Closing
+[Mon Dec 21 12:29:36 2026] [::1]:57621 Accepted
+[Mon Dec 21 12:29:36 2026] [::1]:57621 [200]: GET /assets/landing/landing.css?v=1797489180
+[Mon Dec 21 12:29:36 2026] [::1]:57621 Closing
+[Mon Dec 21 12:29:36 2026] [::1]:57622 Accepted
+[Mon Dec 21 12:29:36 2026] [::1]:57623 Accepted
+[Mon Dec 21 12:29:36 2026] [::1]:57622 [200]: GET /assets/landing/dashboard.webp
+[Mon Dec 21 12:29:36 2026] [::1]:57623 [200]: GET /assets/landing/stethoscope.webp
+[Mon Dec 21 12:29:36 2026] [::1]:57622 Closing
+[Mon Dec 21 12:29:36 2026] [::1]:57623 Closing
+[Mon Dec 21 12:29:52 2026] [::1]:57632 Accepted
+[Mon Dec 21 12:29:53 2026] [::1]:57632 [200]: GET /login
+[Mon Dec 21 12:29:53 2026] [::1]:57632 Closing
+[Mon Dec 21 12:29:53 2026] [::1]:57633 Accepted
+[Mon Dec 21 12:29:53 2026] [::1]:57633 [200]: GET /assets/app.css
+[Mon Dec 21 12:29:53 2026] [::1]:57633 Closing
+[Mon Dec 21 12:29:53 2026] [::1]:57637 Accepted
+[Mon Dec 21 12:29:53 2026] [::1]:57637 [200]: GET /assets/alpine.min.js
+[Mon Dec 21 12:29:53 2026] [::1]:57637 Closing
+[Mon Dec 21 12:29:55 2026] [::1]:57640 Accepted
+[Mon Dec 21 12:29:56 2026] [::1]:57640 [200]: GET /register
+[Mon Dec 21 12:29:56 2026] [::1]:57640 Closing
+[Mon Dec 21 12:29:56 2026] [::1]:57641 Accepted
+[Mon Dec 21 12:29:56 2026] [::1]:57641 [200]: GET /assets/app.css
+[Mon Dec 21 12:29:56 2026] [::1]:57641 Closing
+[Mon Dec 21 12:29:56 2026] [::1]:57645 Accepted
+[Mon Dec 21 12:29:56 2026] [::1]:57645 [200]: GET /assets/alpine.min.js
+[Mon Dec 21 12:29:56 2026] [::1]:57645 Closing
+[Mon Dec 21 12:30:00 2026] [::1]:57647 Accepted
+[Mon Dec 21 12:30:02 2026] [::1]:57647 [302]: POST /register/send-otp
+[Mon Dec 21 12:30:02 2026] [::1]:57647 Closing
+[Mon Dec 21 12:30:02 2026] [::1]:57648 Accepted
+[Mon Dec 21 12:30:03 2026] [::1]:57648 [200]: GET /register?phone=%2B919586306290
+[Mon Dec 21 12:30:03 2026] [::1]:57648 Closing
+[Mon Dec 21 12:30:03 2026] [::1]:57664 Accepted
+[Mon Dec 21 12:30:03 2026] [::1]:57665 Accepted
+[Mon Dec 21 12:30:03 2026] [::1]:57664 [200]: GET /assets/app.css
+[Mon Dec 21 12:30:03 2026] [::1]:57665 [200]: GET /assets/alpine.min.js
+[Mon Dec 21 12:30:03 2026] [::1]:57664 Closing
+[Mon Dec 21 12:30:03 2026] [::1]:57665 Closing
+[Mon Dec 21 12:30:13 2026] [::1]:57671 Accepted
+[Mon Dec 21 12:30:14 2026] [::1]:57671 [302]: POST /register/verify-otp
+[Mon Dec 21 12:30:14 2026] [::1]:57671 Closing
+[Mon Dec 21 12:30:14 2026] [::1]:57672 Accepted
+[Mon Dec 21 12:30:14 2026] [::1]:57672 [200]: GET /register
+[Mon Dec 21 12:30:14 2026] [::1]:57672 Closing
+[Mon Dec 21 12:30:14 2026] [::1]:57680 Accepted
+[Mon Dec 21 12:30:14 2026] [::1]:57681 Accepted
+[Mon Dec 21 12:30:14 2026] [::1]:57680 [200]: GET /assets/app.css
+[Mon Dec 21 12:30:14 2026] [::1]:57681 [200]: GET /assets/alpine.min.js
+[Mon Dec 21 12:30:14 2026] [::1]:57680 Closing
+[Mon Dec 21 12:30:14 2026] [::1]:57681 Closing
+[Mon Dec 21 12:30:14 2026] [::1]:57682 Accepted
+[Mon Dec 21 12:30:14 2026] [::1]:57682 [200]: GET /api/check-username?username=9586306290
+[Mon Dec 21 12:30:14 2026] [::1]:57682 Closing
+[Mon Dec 21 12:30:14 2026] [::1]:57684 Accepted
+[Mon Dec 21 12:30:14 2026] [::1]:57684 [200]: GET /api/check-username?username=9586306290
+[Mon Dec 21 12:30:14 2026] [::1]:57684 Closing
+[Mon Dec 21 12:32:29 2026] [::1]:57779 Accepted
+[Mon Dec 21 12:32:29 2026] [::1]:57779 [422]: POST /register
+[Mon Dec 21 12:32:29 2026] [::1]:57779 Closing
+[Mon Dec 21 12:32:29 2026] [::1]:57780 Accepted
+[Mon Dec 21 12:32:29 2026] [::1]:57780 [200]: GET /assets/app.css
+[Mon Dec 21 12:32:29 2026] [::1]:57780 Closing
+[Mon Dec 21 12:32:29 2026] [::1]:57783 Accepted
+[Mon Dec 21 12:32:29 2026] [::1]:57783 [200]: GET /assets/alpine.min.js
+[Mon Dec 21 12:32:29 2026] [::1]:57783 Closing
+[Mon Dec 21 12:32:29 2026] [::1]:57784 Accepted
+[Mon Dec 21 12:32:30 2026] [::1]:57784 [200]: GET /api/check-username?username=9586306290
+[Mon Dec 21 12:32:30 2026] [::1]:57784 Closing
+[Mon Dec 21 12:32:30 2026] [::1]:57786 Accepted
+[Mon Dec 21 12:32:30 2026] [::1]:57786 [200]: GET /api/check-username?username=9586306290
+[Mon Dec 21 12:32:30 2026] [::1]:57786 Closing
+[Mon Dec 21 12:32:44 2026] [::1]:57795 Accepted
+[Mon Dec 21 12:32:45 2026] [::1]:57795 [422]: POST /register
+[Mon Dec 21 12:32:45 2026] [::1]:57795 Closing
+[Mon Dec 21 12:32:45 2026] [::1]:57796 Accepted
+[Mon Dec 21 12:32:45 2026] [::1]:57796 [200]: GET /assets/app.css
+[Mon Dec 21 12:32:45 2026] [::1]:57796 Closing
+[Mon Dec 21 12:32:45 2026] [::1]:57799 Accepted
+[Mon Dec 21 12:32:45 2026] [::1]:57799 [200]: GET /assets/alpine.min.js
+[Mon Dec 21 12:32:45 2026] [::1]:57799 Closing
+[Mon Dec 21 12:32:45 2026] [::1]:57800 Accepted
+[Mon Dec 21 12:32:45 2026] [::1]:57800 [200]: GET /api/check-username?username=9586306290
+[Mon Dec 21 12:32:45 2026] [::1]:57800 Closing
+[Mon Dec 21 12:32:45 2026] [::1]:57802 Accepted
+[Mon Dec 21 12:32:45 2026] [::1]:57802 [200]: GET /api/check-username?username=9586306290
+[Mon Dec 21 12:32:45 2026] [::1]:57802 Closing
+[Mon Dec 21 12:33:03 2026] [::1]:57820 Accepted
+[Mon Dec 21 12:33:05 2026] [::1]:57820 [302]: POST /register
+[Mon Dec 21 12:33:05 2026] [::1]:57820 Closing
+[Mon Dec 21 12:33:05 2026] [::1]:57821 Accepted
+[Mon Dec 21 12:33:05 2026] [::1]:57821 [200]: GET /onboarding/clinic-setup
+[Mon Dec 21 12:33:05 2026] [::1]:57821 Closing
+[Mon Dec 21 12:33:05 2026] [::1]:57830 Accepted
+[Mon Dec 21 12:33:05 2026] [::1]:57831 Accepted
+[Mon Dec 21 12:33:05 2026] [::1]:57830 [200]: GET /assets/app.css
+[Mon Dec 21 12:33:05 2026] [::1]:57831 [200]: GET /assets/alpine.min.js
+[Mon Dec 21 12:33:05 2026] [::1]:57830 Closing
+[Mon Dec 21 12:33:05 2026] [::1]:57831 Closing
+[Mon Dec 21 12:33:34 2026] [::1]:57847 Accepted
+[Mon Dec 21 12:33:34 2026] [DoctorScheduleService] clinic=71 doctors=117 slot_duration=15 schedule_rows=12
+[Mon Dec 21 12:33:34 2026] [SlotService] invalidated slot cache clinic=71 doctors=117 days=30
+[Mon Dec 21 12:33:34 2026] [::1]:57847 [200]: POST /onboarding/clinic-setup/draft
+[Mon Dec 21 12:33:34 2026] [::1]:57847 Closing
+[Mon Dec 21 12:34:04 2026] [::1]:57871 Accepted
+[Mon Dec 21 12:34:04 2026] [::1]:57871 [404]: GET /.well-known/appspecific/com.chrome.devtools.json - No such file or directory
+[Mon Dec 21 12:34:04 2026] [::1]:57871 Closing
+[Mon Dec 21 12:34:05 2026] [::1]:57872 Accepted
+[Mon Dec 21 12:34:05 2026] [::1]:57872 [200]: GET /assets/app.css
+[Mon Dec 21 12:34:05 2026] [::1]:57872 Closing
+[Mon Dec 21 12:36:29 2026] [::1]:58598 Accepted
+[Mon Dec 21 12:36:29 2026] [DoctorScheduleService] clinic=71 doctors=117 slot_duration=15 schedule_rows=12
+[Mon Dec 21 12:36:29 2026] [SlotService] invalidated slot cache clinic=71 doctors=117 days=30
+[Mon Dec 21 12:36:29 2026] [::1]:58598 [302]: POST /onboarding/clinic-setup
+[Mon Dec 21 12:36:29 2026] [::1]:58598 Closing
+[Mon Dec 21 12:36:29 2026] [::1]:58599 Accepted
+[Mon Dec 21 12:36:30 2026] [::1]:58599 [200]: GET /onboarding/specialty-config
+[Mon Dec 21 12:36:30 2026] [::1]:58599 Closing
+[Mon Dec 21 12:36:30 2026] [::1]:58609 Accepted
+[Mon Dec 21 12:36:30 2026] [::1]:58609 [200]: GET /assets/app.css
+[Mon Dec 21 12:36:30 2026] [::1]:58610 Accepted
+[Mon Dec 21 12:36:30 2026] [::1]:58609 Closing
+[Mon Dec 21 12:36:30 2026] [::1]:58610 [200]: GET /assets/alpine.min.js
+[Mon Dec 21 12:36:30 2026] [::1]:58610 Closing
+[Mon Dec 21 12:36:30 2026] [::1]:58611 Accepted
+[Mon Dec 21 12:36:30 2026] [::1]:58611 [404]: GET /.well-known/appspecific/com.chrome.devtools.json - No such file or directory
+[Mon Dec 21 12:36:30 2026] [::1]:58611 Closing
+[Mon Dec 21 12:36:33 2026] [::1]:58626 Accepted
+[Mon Dec 21 12:36:34 2026] [DoctorScheduleService] clinic=71 doctors=117 slot_duration=10 schedule_rows=12
+[Mon Dec 21 12:36:34 2026] [SlotService] invalidated slot cache clinic=71 doctors=117 days=30
+[Mon Dec 21 12:36:34 2026] [::1]:58626 [302]: POST /onboarding/specialty-config
+[Mon Dec 21 12:36:34 2026] [::1]:58626 Closing
+[Mon Dec 21 12:36:34 2026] [::1]:58627 Accepted
+[Mon Dec 21 12:36:35 2026] [::1]:58627 [200]: GET /onboarding/notifications
+[Mon Dec 21 12:36:35 2026] [::1]:58627 Closing
+[Mon Dec 21 12:36:35 2026] [::1]:58640 Accepted
+[Mon Dec 21 12:36:35 2026] [::1]:58641 Accepted
+[Mon Dec 21 12:36:35 2026] [::1]:58640 [200]: GET /assets/app.css
+[Mon Dec 21 12:36:35 2026] [::1]:58641 [200]: GET /assets/alpine.min.js
+[Mon Dec 21 12:36:35 2026] [::1]:58640 Closing
+[Mon Dec 21 12:36:35 2026] [::1]:58641 Closing
+[Mon Dec 21 12:36:35 2026] [::1]:58642 Accepted
+[Mon Dec 21 12:36:35 2026] [::1]:58642 [404]: GET /.well-known/appspecific/com.chrome.devtools.json - No such file or directory
+[Mon Dec 21 12:36:35 2026] [::1]:58642 Closing
+[Mon Dec 21 12:36:36 2026] [::1]:58648 Accepted
+[Mon Dec 21 12:36:36 2026] [::1]:58648 [302]: POST /onboarding/notifications
+[Mon Dec 21 12:36:36 2026] [::1]:58648 Closing
+[Mon Dec 21 12:36:36 2026] [::1]:58649 Accepted
+[Mon Dec 21 12:36:37 2026] [::1]:58649 [200]: GET /onboarding/complete
+[Mon Dec 21 12:36:37 2026] [::1]:58649 Closing
+[Mon Dec 21 12:36:37 2026] [::1]:58658 Accepted
+[Mon Dec 21 12:36:37 2026] [::1]:58659 Accepted
+[Mon Dec 21 12:36:37 2026] [::1]:58658 [200]: GET /assets/app.css
+[Mon Dec 21 12:36:37 2026] [::1]:58659 [200]: GET /assets/alpine.min.js
+[Mon Dec 21 12:36:37 2026] [::1]:58658 Closing
+[Mon Dec 21 12:36:37 2026] [::1]:58659 Closing
+[Mon Dec 21 12:36:37 2026] [::1]:58660 Accepted
+[Mon Dec 21 12:36:37 2026] [::1]:58660 [404]: GET /.well-known/appspecific/com.chrome.devtools.json - No such file or directory
+[Mon Dec 21 12:36:37 2026] [::1]:58660 Closing
+[Mon Dec 21 12:36:38 2026] [::1]:58666 Accepted
+[Mon Dec 21 12:36:39 2026] [::1]:58666 [302]: POST /onboarding/complete
+[Mon Dec 21 12:36:39 2026] [::1]:58666 Closing
+[Mon Dec 21 12:36:39 2026] [::1]:58667 Accepted
+[Mon Dec 21 12:36:40 2026] [::1]:58667 [200]: GET /dashboard
+[Mon Dec 21 12:36:40 2026] [::1]:58667 Closing
+[Mon Dec 21 12:36:40 2026] [::1]:58681 Accepted
+[Mon Dec 21 12:36:40 2026] [::1]:58681 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 12:36:40 2026] [::1]:58681 Closing
+[Mon Dec 21 12:36:40 2026] [::1]:58682 Accepted
+[Mon Dec 21 12:36:40 2026] [::1]:58682 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 12:36:40 2026] [::1]:58682 Closing
+[Mon Dec 21 12:36:40 2026] [::1]:58683 Accepted
+[Mon Dec 21 12:36:40 2026] [::1]:58683 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 12:36:40 2026] [::1]:58683 Closing
+[Mon Dec 21 12:36:40 2026] [::1]:58686 Accepted
+[Mon Dec 21 12:36:40 2026] [::1]:58686 [404]: GET /.well-known/appspecific/com.chrome.devtools.json - No such file or directory
+[Mon Dec 21 12:36:40 2026] [::1]:58686 Closing
+[Mon Dec 21 12:36:56 2026] [::1]:58720 Accepted
+[Mon Dec 21 12:36:56 2026] [::1]:58720 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:36:56 2026] [::1]:58720 Closing
+[Mon Dec 21 12:37:11 2026] [::1]:58734 Accepted
+[Mon Dec 21 12:37:11 2026] [::1]:58734 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:37:11 2026] [::1]:58734 Closing
+[Mon Dec 21 12:37:26 2026] [::1]:58744 Accepted
+[Mon Dec 21 12:37:26 2026] [::1]:58744 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:37:26 2026] [::1]:58744 Closing
+[Mon Dec 21 12:37:42 2026] [::1]:58758 Accepted
+[Mon Dec 21 12:37:42 2026] [::1]:58758 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:37:42 2026] [::1]:58758 Closing
+[Mon Dec 21 12:37:57 2026] [::1]:58780 Accepted
+[Mon Dec 21 12:37:57 2026] [::1]:58780 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:37:57 2026] [::1]:58780 Closing
+[Mon Dec 21 12:38:12 2026] [::1]:58811 Accepted
+[Mon Dec 21 12:38:12 2026] [::1]:58811 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:38:12 2026] [::1]:58811 Closing
+[Mon Dec 21 12:38:27 2026] [::1]:58877 Accepted
+[Mon Dec 21 12:38:27 2026] [::1]:58877 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:38:27 2026] [::1]:58877 Closing
+[Mon Dec 21 12:38:42 2026] [::1]:58894 Accepted
+[Mon Dec 21 12:38:42 2026] [::1]:58894 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:38:42 2026] [::1]:58894 Closing
+[Mon Dec 21 12:38:57 2026] [::1]:58910 Accepted
+[Mon Dec 21 12:38:57 2026] [::1]:58910 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:38:57 2026] [::1]:58910 Closing
+[Mon Dec 21 12:39:12 2026] [::1]:58938 Accepted
+[Mon Dec 21 12:39:12 2026] [::1]:58938 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:39:12 2026] [::1]:58938 Closing
+[Mon Dec 21 12:39:27 2026] [::1]:58949 Accepted
+[Mon Dec 21 12:39:27 2026] [::1]:58949 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:39:27 2026] [::1]:58949 Closing
+[Mon Dec 21 12:40:05 2026] [::1]:58971 Accepted
+[Mon Dec 21 12:40:05 2026] [::1]:58971 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:40:05 2026] [::1]:58971 Closing
+[Mon Dec 21 12:41:05 2026] [::1]:59005 Accepted
+[Mon Dec 21 12:41:05 2026] [::1]:59005 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:41:05 2026] [::1]:59005 Closing
+[Mon Dec 21 12:41:12 2026] [::1]:59013 Accepted
+[Mon Dec 21 12:41:12 2026] [::1]:59013 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:41:12 2026] [::1]:59013 Closing
+[Mon Dec 21 12:41:27 2026] [::1]:59026 Accepted
+[Mon Dec 21 12:41:27 2026] [::1]:59026 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:41:27 2026] [::1]:59026 Closing
+[Mon Dec 21 12:41:42 2026] [::1]:59036 Accepted
+[Mon Dec 21 12:41:42 2026] [::1]:59036 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:41:42 2026] [::1]:59036 Closing
+[Mon Dec 21 12:41:57 2026] [::1]:59045 Accepted
+[Mon Dec 21 12:41:57 2026] [::1]:59045 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:41:57 2026] [::1]:59045 Closing
+[Mon Dec 21 12:42:12 2026] [::1]:59060 Accepted
+[Mon Dec 21 12:42:12 2026] [::1]:59060 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:42:12 2026] [::1]:59060 Closing
+[Mon Dec 21 12:42:27 2026] [::1]:59071 Accepted
+[Mon Dec 21 12:42:27 2026] [::1]:59071 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:42:27 2026] [::1]:59071 Closing
+[Mon Dec 21 12:42:42 2026] [::1]:59085 Accepted
+[Mon Dec 21 12:42:42 2026] [::1]:59085 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:42:42 2026] [::1]:59085 Closing
+[Mon Dec 21 12:42:57 2026] [::1]:59096 Accepted
+[Mon Dec 21 12:42:57 2026] [::1]:59096 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:42:57 2026] [::1]:59096 Closing
+[Mon Dec 21 12:43:12 2026] [::1]:59107 Accepted
+[Mon Dec 21 12:43:12 2026] [::1]:59107 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:43:12 2026] [::1]:59107 Closing
+[Mon Dec 21 12:43:26 2026] [::1]:59116 Accepted
+[Mon Dec 21 12:43:27 2026] [::1]:59116 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:43:27 2026] [::1]:59116 Closing
+[Mon Dec 21 12:43:42 2026] [::1]:59129 Accepted
+[Mon Dec 21 12:43:42 2026] [::1]:59129 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:43:42 2026] [::1]:59129 Closing
+[Mon Dec 21 12:43:57 2026] [::1]:59139 Accepted
+[Mon Dec 21 12:43:57 2026] [::1]:59139 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:43:57 2026] [::1]:59139 Closing
+[Mon Dec 21 12:44:12 2026] [::1]:59158 Accepted
+[Mon Dec 21 12:44:12 2026] [::1]:59158 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:44:12 2026] [::1]:59158 Closing
+[Mon Dec 21 12:44:27 2026] [::1]:59167 Accepted
+[Mon Dec 21 12:44:27 2026] [::1]:59167 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:44:27 2026] [::1]:59167 Closing
+[Mon Dec 21 12:45:05 2026] [::1]:59195 Accepted
+[Mon Dec 21 12:45:05 2026] [::1]:59195 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:45:05 2026] [::1]:59195 Closing
+[Mon Dec 21 12:46:05 2026] [::1]:59230 Accepted
+[Mon Dec 21 12:46:05 2026] [::1]:59230 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:46:05 2026] [::1]:59230 Closing
+[Mon Dec 21 12:47:05 2026] [::1]:59262 Accepted
+[Mon Dec 21 12:47:05 2026] [::1]:59262 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:47:05 2026] [::1]:59262 Closing
+[Mon Dec 21 12:48:05 2026] [::1]:59300 Accepted
+[Mon Dec 21 12:48:05 2026] [::1]:59300 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:48:05 2026] [::1]:59300 Closing
+[Mon Dec 21 12:49:05 2026] [::1]:59333 Accepted
+[Mon Dec 21 12:49:05 2026] [::1]:59333 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:49:05 2026] [::1]:59333 Closing
+[Mon Dec 21 12:50:05 2026] [::1]:59356 Accepted
+[Mon Dec 21 12:50:05 2026] [::1]:59356 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:50:05 2026] [::1]:59356 Closing
+[Mon Dec 21 12:50:41 2026] [::1]:59373 Accepted
+[Mon Dec 21 12:50:42 2026] [::1]:59373 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:50:42 2026] [::1]:59373 Closing
+[Mon Dec 21 12:50:56 2026] [::1]:59387 Accepted
+[Mon Dec 21 12:50:56 2026] [::1]:59387 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:50:56 2026] [::1]:59387 Closing
+[Mon Dec 21 12:51:12 2026] [::1]:59404 Accepted
+[Mon Dec 21 12:51:12 2026] [::1]:59404 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:51:12 2026] [::1]:59404 Closing
+[Mon Dec 21 12:51:27 2026] [::1]:59415 Accepted
+[Mon Dec 21 12:51:27 2026] [::1]:59415 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:51:27 2026] [::1]:59415 Closing
+[Mon Dec 21 12:51:42 2026] [::1]:59425 Accepted
+[Mon Dec 21 12:51:42 2026] [::1]:59425 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:51:42 2026] [::1]:59425 Closing
+[Mon Dec 21 12:51:57 2026] [::1]:59434 Accepted
+[Mon Dec 21 12:51:57 2026] [::1]:59434 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:51:57 2026] [::1]:59434 Closing
+[Mon Dec 21 12:52:58 2026] [::1]:59470 Accepted
+[Mon Dec 21 12:52:58 2026] [::1]:59470 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:52:58 2026] [::1]:59470 Closing
+[Mon Dec 21 12:53:59 2026] [::1]:59509 Accepted
+[Mon Dec 21 12:53:59 2026] [::1]:59509 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:53:59 2026] [::1]:59509 Closing
+[Mon Dec 21 12:55:00 2026] [::1]:59540 Accepted
+[Mon Dec 21 12:55:00 2026] [::1]:59540 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:55:00 2026] [::1]:59540 Closing
+[Mon Dec 21 12:56:01 2026] [::1]:59582 Accepted
+[Mon Dec 21 12:56:01 2026] [::1]:59582 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:56:01 2026] [::1]:59582 Closing
+[Mon Dec 21 12:56:11 2026] [::1]:59594 Accepted
+[Mon Dec 21 12:56:11 2026] [::1]:59594 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:56:11 2026] [::1]:59594 Closing
+[Mon Dec 21 12:56:27 2026] [::1]:59605 Accepted
+[Mon Dec 21 12:56:27 2026] [::1]:59605 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:56:27 2026] [::1]:59605 Closing
+[Mon Dec 21 12:56:42 2026] [::1]:59615 Accepted
+[Mon Dec 21 12:56:42 2026] [::1]:59615 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:56:42 2026] [::1]:59615 Closing
+[Mon Dec 21 12:56:57 2026] [::1]:59625 Accepted
+[Mon Dec 21 12:56:57 2026] [::1]:59625 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:56:57 2026] [::1]:59625 Closing
+[Mon Dec 21 12:57:12 2026] [::1]:59643 Accepted
+[Mon Dec 21 12:57:12 2026] [::1]:59643 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:57:12 2026] [::1]:59643 Closing
+[Mon Dec 21 12:57:26 2026] [::1]:59655 Accepted
+[Mon Dec 21 12:57:26 2026] [::1]:59655 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:57:26 2026] [::1]:59655 Closing
+[Mon Dec 21 12:57:41 2026] [::1]:59664 Accepted
+[Mon Dec 21 12:57:41 2026] [::1]:59664 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:57:41 2026] [::1]:59664 Closing
+[Mon Dec 21 12:57:56 2026] [::1]:59675 Accepted
+[Mon Dec 21 12:57:56 2026] [::1]:59675 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:57:56 2026] [::1]:59675 Closing
+[Mon Dec 21 12:58:11 2026] [::1]:59687 Accepted
+[Mon Dec 21 12:58:11 2026] [::1]:59687 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:58:11 2026] [::1]:59687 Closing
+[Mon Dec 21 12:58:26 2026] [::1]:59699 Accepted
+[Mon Dec 21 12:58:26 2026] [::1]:59699 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:58:26 2026] [::1]:59699 Closing
+[Mon Dec 21 12:58:41 2026] [::1]:59709 Accepted
+[Mon Dec 21 12:58:41 2026] [::1]:59709 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:58:41 2026] [::1]:59709 Closing
+[Mon Dec 21 12:58:57 2026] [::1]:59719 Accepted
+[Mon Dec 21 12:58:57 2026] [::1]:59719 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:58:57 2026] [::1]:59719 Closing
+[Mon Dec 21 12:59:12 2026] [::1]:59730 Accepted
+[Mon Dec 21 12:59:12 2026] [::1]:59730 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:59:12 2026] [::1]:59730 Closing
+[Mon Dec 21 12:59:26 2026] [::1]:59744 Accepted
+[Mon Dec 21 12:59:27 2026] [::1]:59744 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:59:27 2026] [::1]:59744 Closing
+[Mon Dec 21 12:59:42 2026] [::1]:59755 Accepted
+[Mon Dec 21 12:59:42 2026] [::1]:59755 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:59:42 2026] [::1]:59755 Closing
+[Mon Dec 21 12:59:57 2026] [::1]:59774 Accepted
+[Mon Dec 21 12:59:57 2026] [::1]:59774 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 12:59:57 2026] [::1]:59774 Closing
+[Mon Dec 21 13:00:12 2026] [::1]:59791 Accepted
+[Mon Dec 21 13:00:12 2026] [::1]:59791 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:00:12 2026] [::1]:59791 Closing
+[Mon Dec 21 13:00:27 2026] [::1]:59801 Accepted
+[Mon Dec 21 13:00:27 2026] [::1]:59801 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:00:27 2026] [::1]:59801 Closing
+[Mon Dec 21 13:00:42 2026] [::1]:59811 Accepted
+[Mon Dec 21 13:00:42 2026] [::1]:59811 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:00:42 2026] [::1]:59811 Closing
+[Mon Dec 21 13:01:05 2026] [::1]:59829 Accepted
+[Mon Dec 21 13:01:05 2026] [::1]:59829 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:01:05 2026] [::1]:59829 Closing
+[Mon Dec 21 13:01:11 2026] [::1]:59836 Accepted
+[Mon Dec 21 13:01:11 2026] [::1]:59836 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:01:11 2026] [::1]:59836 Closing
+[Mon Dec 21 13:01:12 2026] [::1]:59839 Accepted
+[Mon Dec 21 13:01:13 2026] [::1]:59839 [200]: GET /dashboard
+[Mon Dec 21 13:01:13 2026] [::1]:59839 Closing
+[Mon Dec 21 13:01:13 2026] [::1]:59840 Accepted
+[Mon Dec 21 13:01:13 2026] [::1]:59840 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 13:01:13 2026] [::1]:59840 Closing
+[Mon Dec 21 13:01:13 2026] [::1]:59843 Accepted
+[Mon Dec 21 13:01:13 2026] [::1]:59844 Accepted
+[Mon Dec 21 13:01:13 2026] [::1]:59843 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 13:01:13 2026] [::1]:59844 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 13:01:13 2026] [::1]:59843 Closing
+[Mon Dec 21 13:01:13 2026] [::1]:59844 Closing
+[Mon Dec 21 13:01:28 2026] [::1]:59853 Accepted
+[Mon Dec 21 13:01:28 2026] [::1]:59853 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:01:28 2026] [::1]:59853 Closing
+[Mon Dec 21 13:01:43 2026] [::1]:59863 Accepted
+[Mon Dec 21 13:01:43 2026] [::1]:59863 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:01:43 2026] [::1]:59863 Closing
+[Mon Dec 21 13:01:58 2026] [::1]:59872 Accepted
+[Mon Dec 21 13:01:58 2026] [::1]:59872 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:01:58 2026] [::1]:59872 Closing
+[Mon Dec 21 13:02:14 2026] [::1]:59883 Accepted
+[Mon Dec 21 13:02:14 2026] [::1]:59883 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:02:14 2026] [::1]:59883 Closing
+[Mon Dec 21 13:02:29 2026] [::1]:59893 Accepted
+[Mon Dec 21 13:02:29 2026] [::1]:59893 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:02:29 2026] [::1]:59893 Closing
+[Mon Dec 21 13:02:44 2026] [::1]:59904 Accepted
+[Mon Dec 21 13:02:44 2026] [::1]:59904 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:02:44 2026] [::1]:59904 Closing
+[Mon Dec 21 13:02:59 2026] [::1]:59916 Accepted
+[Mon Dec 21 13:02:59 2026] [::1]:59916 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:02:59 2026] [::1]:59916 Closing
+[Mon Dec 21 13:03:14 2026] [::1]:59927 Accepted
+[Mon Dec 21 13:03:14 2026] [::1]:59927 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:03:14 2026] [::1]:59927 Closing
+[Mon Dec 21 13:03:29 2026] [::1]:59937 Accepted
+[Mon Dec 21 13:03:29 2026] [::1]:59937 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:03:29 2026] [::1]:59937 Closing
+[Mon Dec 21 13:03:42 2026] [::1]:59948 Accepted
+[Mon Dec 21 13:03:43 2026] [::1]:59948 [200]: GET /appointments/calendar
+[Mon Dec 21 13:03:43 2026] [::1]:59948 Closing
+[Mon Dec 21 13:03:43 2026] [::1]:59949 Accepted
+[Mon Dec 21 13:03:44 2026] [::1]:59949 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:03:44 2026] [::1]:59949 Closing
+[Mon Dec 21 13:03:44 2026] [::1]:59952 Accepted
+[Mon Dec 21 13:03:44 2026] [::1]:59953 Accepted
+[Mon Dec 21 13:03:44 2026] [::1]:59952 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 13:03:44 2026] [::1]:59954 Accepted
+[Mon Dec 21 13:03:44 2026] [::1]:59953 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 13:03:44 2026] [::1]:59954 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 13:03:44 2026] [::1]:59952 Closing
+[Mon Dec 21 13:03:44 2026] [::1]:59953 Closing
+[Mon Dec 21 13:03:44 2026] [::1]:59954 Closing
+[Mon Dec 21 13:03:44 2026] [::1]:59957 Accepted
+[Mon Dec 21 13:03:44 2026] [::1]:59957 [200]: GET /api/v1/appointments/calendar?start=2026-11-30+00%3A00%3A00&end=2027-01-04+00%3A00%3A00
+[Mon Dec 21 13:03:44 2026] [::1]:59957 Closing
+[Mon Dec 21 13:03:46 2026] [::1]:59961 Accepted
+[Mon Dec 21 13:03:46 2026] [::1]:59961 [200]: GET /dashboard
+[Mon Dec 21 13:03:46 2026] [::1]:59961 Closing
+[Mon Dec 21 13:03:46 2026] [::1]:59962 Accepted
+[Mon Dec 21 13:03:46 2026] [::1]:59962 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 13:03:46 2026] [::1]:59962 Closing
+[Mon Dec 21 13:03:46 2026] [::1]:59965 Accepted
+[Mon Dec 21 13:03:46 2026] [::1]:59965 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 13:03:46 2026] [::1]:59965 Closing
+[Mon Dec 21 13:03:46 2026] [::1]:59966 Accepted
+[Mon Dec 21 13:03:46 2026] [::1]:59966 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 13:03:46 2026] [::1]:59966 Closing
+[Mon Dec 21 13:04:01 2026] [::1]:59975 Accepted
+[Mon Dec 21 13:04:02 2026] [::1]:59975 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:04:02 2026] [::1]:59975 Closing
+[Mon Dec 21 13:04:17 2026] [::1]:59992 Accepted
+[Mon Dec 21 13:04:17 2026] [::1]:59992 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:04:17 2026] [::1]:59992 Closing
+[Mon Dec 21 13:04:32 2026] [::1]:60002 Accepted
+[Mon Dec 21 13:04:32 2026] [::1]:60002 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:04:32 2026] [::1]:60002 Closing
+[Mon Dec 21 13:04:47 2026] [::1]:60012 Accepted
+[Mon Dec 21 13:04:47 2026] [::1]:60012 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:04:47 2026] [::1]:60012 Closing
+[Mon Dec 21 13:05:02 2026] [::1]:60024 Accepted
+[Mon Dec 21 13:05:02 2026] [::1]:60024 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:05:02 2026] [::1]:60024 Closing
+[Mon Dec 21 13:05:17 2026] [::1]:60040 Accepted
+[Mon Dec 21 13:05:17 2026] [::1]:60040 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:05:17 2026] [::1]:60040 Closing
+[Mon Dec 21 13:05:31 2026] [::1]:60050 Accepted
+[Mon Dec 21 13:05:32 2026] [::1]:60050 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:05:32 2026] [::1]:60050 Closing
+[Mon Dec 21 13:05:41 2026] [::1]:60058 Accepted
+[Mon Dec 21 13:05:41 2026] [::1]:60058 [302]: POST /logout
+[Mon Dec 21 13:05:41 2026] [::1]:60058 Closing
+[Mon Dec 21 13:05:41 2026] [::1]:60059 Accepted
+[Mon Dec 21 13:05:42 2026] [::1]:60059 [200]: GET /login
+[Mon Dec 21 13:05:42 2026] [::1]:60059 Closing
+[Mon Dec 21 13:05:42 2026] [::1]:60065 Accepted
+[Mon Dec 21 13:05:42 2026] [::1]:60066 Accepted
+[Mon Dec 21 13:05:42 2026] [::1]:60065 [200]: GET /assets/app.css
+[Mon Dec 21 13:05:42 2026] [::1]:60066 [200]: GET /assets/alpine.min.js
+[Mon Dec 21 13:05:42 2026] [::1]:60065 Closing
+[Mon Dec 21 13:05:42 2026] [::1]:60066 Closing
+[Mon Dec 21 13:05:50 2026] [::1]:60070 Accepted
+[Mon Dec 21 13:05:51 2026] [::1]:60070 [302]: POST /login
+[Mon Dec 21 13:05:51 2026] [::1]:60070 Closing
+[Mon Dec 21 13:05:51 2026] [::1]:60071 Accepted
+[Mon Dec 21 13:05:51 2026] [::1]:60071 [200]: GET /dashboard
+[Mon Dec 21 13:05:51 2026] [::1]:60071 Closing
+[Mon Dec 21 13:05:51 2026] [::1]:60080 Accepted
+[Mon Dec 21 13:05:51 2026] [::1]:60080 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 13:05:51 2026] [::1]:60080 Closing
+[Mon Dec 21 13:05:51 2026] [::1]:60081 Accepted
+[Mon Dec 21 13:05:51 2026] [::1]:60081 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 13:05:51 2026] [::1]:60081 Closing
+[Mon Dec 21 13:05:51 2026] [::1]:60082 Accepted
+[Mon Dec 21 13:05:51 2026] [::1]:60082 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 13:05:51 2026] [::1]:60082 Closing
+[Mon Dec 21 13:06:06 2026] [::1]:60105 Accepted
+[Mon Dec 21 13:06:07 2026] [::1]:60105 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:06:07 2026] [::1]:60105 Closing
+[Mon Dec 21 13:06:21 2026] [::1]:60115 Accepted
+[Mon Dec 21 13:06:22 2026] [::1]:60115 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:06:22 2026] [::1]:60115 Closing
+[Mon Dec 21 13:06:36 2026] [::1]:60125 Accepted
+[Mon Dec 21 13:06:37 2026] [::1]:60125 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:06:37 2026] [::1]:60125 Closing
+[Mon Dec 21 13:06:51 2026] [::1]:60135 Accepted
+[Mon Dec 21 13:06:52 2026] [::1]:60135 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:06:52 2026] [::1]:60135 Closing
+[Mon Dec 21 13:07:07 2026] [::1]:60148 Accepted
+[Mon Dec 21 13:07:07 2026] [::1]:60148 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:07:07 2026] [::1]:60148 Closing
+[Mon Dec 21 13:07:22 2026] [::1]:60160 Accepted
+[Mon Dec 21 13:07:22 2026] [::1]:60160 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:07:22 2026] [::1]:60160 Closing
+[Mon Dec 21 13:07:37 2026] [::1]:60169 Accepted
+[Mon Dec 21 13:07:37 2026] [::1]:60169 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:07:37 2026] [::1]:60169 Closing
+[Mon Dec 21 13:07:52 2026] [::1]:60180 Accepted
+[Mon Dec 21 13:07:52 2026] [::1]:60180 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:07:52 2026] [::1]:60180 Closing
+[Mon Dec 21 13:08:53 2026] [::1]:60214 Accepted
+[Mon Dec 21 13:08:53 2026] [::1]:60214 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:08:53 2026] [::1]:60214 Closing
+[Mon Dec 21 13:09:54 2026] [::1]:60273 Accepted
+[Mon Dec 21 13:09:54 2026] [::1]:60273 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:09:54 2026] [::1]:60273 Closing
+[Mon Dec 21 13:10:55 2026] [::1]:60316 Accepted
+[Mon Dec 21 13:10:55 2026] [::1]:60316 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:10:55 2026] [::1]:60316 Closing
+[Mon Dec 21 13:11:56 2026] [::1]:60358 Accepted
+[Mon Dec 21 13:11:56 2026] [::1]:60358 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:11:56 2026] [::1]:60358 Closing
+[Mon Dec 21 13:12:57 2026] [::1]:60393 Accepted
+[Mon Dec 21 13:12:57 2026] [::1]:60393 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:12:57 2026] [::1]:60393 Closing
+[Mon Dec 21 13:13:58 2026] [::1]:60417 Accepted
+[Mon Dec 21 13:13:58 2026] [::1]:60417 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:13:58 2026] [::1]:60417 Closing
+[Mon Dec 21 13:14:59 2026] [::1]:60445 Accepted
+[Mon Dec 21 13:14:59 2026] [::1]:60445 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:14:59 2026] [::1]:60445 Closing
+[Mon Dec 21 13:16:00 2026] [::1]:60482 Accepted
+[Mon Dec 21 13:16:00 2026] [::1]:60482 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:16:00 2026] [::1]:60482 Closing
+[Mon Dec 21 13:17:01 2026] [::1]:60509 Accepted
+[Mon Dec 21 13:17:01 2026] [::1]:60509 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:17:01 2026] [::1]:60509 Closing
+[Mon Dec 21 13:18:02 2026] [::1]:60539 Accepted
+[Mon Dec 21 13:18:02 2026] [::1]:60539 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:18:02 2026] [::1]:60539 Closing
+[Mon Dec 21 13:19:03 2026] [::1]:60570 Accepted
+[Mon Dec 21 13:19:03 2026] [::1]:60570 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:19:03 2026] [::1]:60570 Closing
+[Mon Dec 21 13:20:04 2026] [::1]:60596 Accepted
+[Mon Dec 21 13:20:04 2026] [::1]:60596 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:20:04 2026] [::1]:60596 Closing
+[Mon Dec 21 13:21:05 2026] [::1]:60621 Accepted
+[Mon Dec 21 13:21:05 2026] [::1]:60621 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:21:05 2026] [::1]:60621 Closing
+[Mon Dec 21 13:22:05 2026] [::1]:60652 Accepted
+[Mon Dec 21 13:22:05 2026] [::1]:60652 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:22:05 2026] [::1]:60652 Closing
+[Mon Dec 21 13:23:05 2026] [::1]:60690 Accepted
+[Mon Dec 21 13:23:05 2026] [::1]:60690 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:23:05 2026] [::1]:60690 Closing
+[Mon Dec 21 13:24:05 2026] [::1]:60717 Accepted
+[Mon Dec 21 13:24:05 2026] [::1]:60717 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:24:05 2026] [::1]:60717 Closing
+[Mon Dec 21 13:25:05 2026] [::1]:60745 Accepted
+[Mon Dec 21 13:25:05 2026] [::1]:60745 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:25:05 2026] [::1]:60745 Closing
+[Mon Dec 21 13:26:05 2026] [::1]:60772 Accepted
+[Mon Dec 21 13:26:05 2026] [::1]:60772 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:26:05 2026] [::1]:60772 Closing
+[Mon Dec 21 13:27:05 2026] [::1]:60798 Accepted
+[Mon Dec 21 13:27:05 2026] [::1]:60798 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:27:05 2026] [::1]:60798 Closing
+[Mon Dec 21 13:28:05 2026] [::1]:60822 Accepted
+[Mon Dec 21 13:28:05 2026] [::1]:60822 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:28:05 2026] [::1]:60822 Closing
+[Mon Dec 21 13:29:05 2026] [::1]:60849 Accepted
+[Mon Dec 21 13:29:05 2026] [::1]:60849 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:29:05 2026] [::1]:60849 Closing
+[Mon Dec 21 13:30:05 2026] [::1]:60874 Accepted
+[Mon Dec 21 13:30:05 2026] [::1]:60874 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:30:05 2026] [::1]:60874 Closing
+[Mon Dec 21 13:31:05 2026] [::1]:60912 Accepted
+[Mon Dec 21 13:31:05 2026] [::1]:60912 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:31:05 2026] [::1]:60912 Closing
+[Mon Dec 21 13:32:05 2026] [::1]:60941 Accepted
+[Mon Dec 21 13:32:05 2026] [::1]:60941 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:32:05 2026] [::1]:60941 Closing
+[Mon Dec 21 13:33:05 2026] [::1]:60967 Accepted
+[Mon Dec 21 13:33:05 2026] [::1]:60967 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:33:05 2026] [::1]:60967 Closing
+[Mon Dec 21 13:34:05 2026] [::1]:60995 Accepted
+[Mon Dec 21 13:34:05 2026] [::1]:60995 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:34:05 2026] [::1]:60995 Closing
+[Mon Dec 21 13:35:05 2026] [::1]:61021 Accepted
+[Mon Dec 21 13:35:05 2026] [::1]:61021 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:35:05 2026] [::1]:61021 Closing
+[Mon Dec 21 13:36:05 2026] [::1]:61058 Accepted
+[Mon Dec 21 13:36:05 2026] [::1]:61058 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:36:05 2026] [::1]:61058 Closing
+[Mon Dec 21 13:37:05 2026] [::1]:61087 Accepted
+[Mon Dec 21 13:37:05 2026] [::1]:61087 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:37:05 2026] [::1]:61087 Closing
+[Mon Dec 21 13:38:05 2026] [::1]:61126 Accepted
+[Mon Dec 21 13:38:05 2026] [::1]:61126 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:38:05 2026] [::1]:61126 Closing
+[Mon Dec 21 13:39:05 2026] [::1]:61155 Accepted
+[Mon Dec 21 13:39:05 2026] [::1]:61155 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:39:05 2026] [::1]:61155 Closing
+[Mon Dec 21 13:40:05 2026] [::1]:61197 Accepted
+[Mon Dec 21 13:40:05 2026] [::1]:61197 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:40:05 2026] [::1]:61197 Closing
+[Mon Dec 21 13:41:05 2026] [::1]:61223 Accepted
+[Mon Dec 21 13:41:05 2026] [::1]:61223 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:41:05 2026] [::1]:61223 Closing
+[Mon Dec 21 13:42:05 2026] [::1]:61257 Accepted
+[Mon Dec 21 13:42:05 2026] [::1]:61257 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:42:05 2026] [::1]:61257 Closing
+[Mon Dec 21 13:43:05 2026] [::1]:61288 Accepted
+[Mon Dec 21 13:43:05 2026] [::1]:61288 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:43:05 2026] [::1]:61288 Closing
+[Mon Dec 21 13:44:05 2026] [::1]:61315 Accepted
+[Mon Dec 21 13:44:05 2026] [::1]:61315 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:44:05 2026] [::1]:61315 Closing
+[Mon Dec 21 13:45:05 2026] [::1]:61340 Accepted
+[Mon Dec 21 13:45:05 2026] [::1]:61340 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:45:05 2026] [::1]:61340 Closing
+[Mon Dec 21 13:46:05 2026] [::1]:61370 Accepted
+[Mon Dec 21 13:46:05 2026] [::1]:61370 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:46:05 2026] [::1]:61370 Closing
+[Mon Dec 21 13:47:05 2026] [::1]:61398 Accepted
+[Mon Dec 21 13:47:05 2026] [::1]:61398 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:47:05 2026] [::1]:61398 Closing
+[Mon Dec 21 13:48:05 2026] [::1]:61423 Accepted
+[Mon Dec 21 13:48:05 2026] [::1]:61423 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:48:05 2026] [::1]:61423 Closing
+[Mon Dec 21 13:49:05 2026] [::1]:61454 Accepted
+[Mon Dec 21 13:49:05 2026] [::1]:61454 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:49:05 2026] [::1]:61454 Closing
+[Mon Dec 21 13:50:05 2026] [::1]:61478 Accepted
+[Mon Dec 21 13:50:05 2026] [::1]:61478 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:50:05 2026] [::1]:61478 Closing
+[Mon Dec 21 13:51:05 2026] [::1]:61503 Accepted
+[Mon Dec 21 13:51:05 2026] [::1]:61503 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:51:05 2026] [::1]:61503 Closing
+[Mon Dec 21 13:52:05 2026] [::1]:61538 Accepted
+[Mon Dec 21 13:52:05 2026] [::1]:61538 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:52:05 2026] [::1]:61538 Closing
+[Mon Dec 21 13:53:05 2026] [::1]:61573 Accepted
+[Mon Dec 21 13:53:05 2026] [::1]:61573 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:53:05 2026] [::1]:61573 Closing
+[Mon Dec 21 13:54:05 2026] [::1]:61608 Accepted
+[Mon Dec 21 13:54:05 2026] [::1]:61608 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:54:05 2026] [::1]:61608 Closing
+[Mon Dec 21 13:55:05 2026] [::1]:61635 Accepted
+[Mon Dec 21 13:55:05 2026] [::1]:61635 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:55:05 2026] [::1]:61635 Closing
+[Mon Dec 21 13:56:05 2026] [::1]:61669 Accepted
+[Mon Dec 21 13:56:05 2026] [::1]:61669 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:56:05 2026] [::1]:61669 Closing
+[Mon Dec 21 13:57:05 2026] [::1]:61693 Accepted
+[Mon Dec 21 13:57:05 2026] [::1]:61693 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:57:05 2026] [::1]:61693 Closing
+[Mon Dec 21 13:58:05 2026] [::1]:61724 Accepted
+[Mon Dec 21 13:58:05 2026] [::1]:61724 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:58:05 2026] [::1]:61724 Closing
+[Mon Dec 21 13:59:05 2026] [::1]:61760 Accepted
+[Mon Dec 21 13:59:05 2026] [::1]:61760 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 13:59:05 2026] [::1]:61760 Closing
+[Mon Dec 21 14:00:05 2026] [::1]:61784 Accepted
+[Mon Dec 21 14:00:05 2026] [::1]:61784 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:00:05 2026] [::1]:61784 Closing
+[Mon Dec 21 14:01:05 2026] [::1]:61812 Accepted
+[Mon Dec 21 14:01:05 2026] [::1]:61812 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:01:05 2026] [::1]:61812 Closing
+[Mon Dec 21 14:02:05 2026] [::1]:61839 Accepted
+[Mon Dec 21 14:02:05 2026] [::1]:61839 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:02:05 2026] [::1]:61839 Closing
+[Mon Dec 21 14:03:05 2026] [::1]:61864 Accepted
+[Mon Dec 21 14:03:05 2026] [::1]:61864 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:03:05 2026] [::1]:61864 Closing
+[Mon Dec 21 14:04:05 2026] [::1]:61891 Accepted
+[Mon Dec 21 14:04:05 2026] [::1]:61891 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:04:05 2026] [::1]:61891 Closing
+[Mon Dec 21 14:05:05 2026] [::1]:61915 Accepted
+[Mon Dec 21 14:05:05 2026] [::1]:61915 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:05:05 2026] [::1]:61915 Closing
+[Mon Dec 21 14:06:05 2026] [::1]:61951 Accepted
+[Mon Dec 21 14:06:05 2026] [::1]:61951 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:06:05 2026] [::1]:61951 Closing
+[Mon Dec 21 14:07:05 2026] [::1]:61982 Accepted
+[Mon Dec 21 14:07:05 2026] [::1]:61982 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:07:05 2026] [::1]:61982 Closing
+[Mon Dec 21 14:08:05 2026] [::1]:62018 Accepted
+[Mon Dec 21 14:08:05 2026] [::1]:62018 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:08:05 2026] [::1]:62018 Closing
+[Mon Dec 21 14:09:05 2026] [::1]:62052 Accepted
+[Mon Dec 21 14:09:05 2026] [::1]:62052 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:09:05 2026] [::1]:62052 Closing
+[Mon Dec 21 14:10:05 2026] [::1]:62084 Accepted
+[Mon Dec 21 14:10:05 2026] [::1]:62084 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:10:05 2026] [::1]:62084 Closing
+[Mon Dec 21 14:11:05 2026] [::1]:62117 Accepted
+[Mon Dec 21 14:11:05 2026] [::1]:62117 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:11:05 2026] [::1]:62117 Closing
+[Mon Dec 21 14:12:05 2026] [::1]:62144 Accepted
+[Mon Dec 21 14:12:05 2026] [::1]:62144 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:12:05 2026] [::1]:62144 Closing
+[Mon Dec 21 14:13:05 2026] [::1]:62168 Accepted
+[Mon Dec 21 14:13:05 2026] [::1]:62168 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:13:05 2026] [::1]:62168 Closing
+[Mon Dec 21 14:14:05 2026] [::1]:62195 Accepted
+[Mon Dec 21 14:14:05 2026] [::1]:62195 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:14:05 2026] [::1]:62195 Closing
+[Mon Dec 21 14:15:05 2026] [::1]:62221 Accepted
+[Mon Dec 21 14:15:05 2026] [::1]:62221 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:15:05 2026] [::1]:62221 Closing
+[Mon Dec 21 14:16:05 2026] [::1]:62252 Accepted
+[Mon Dec 21 14:16:05 2026] [::1]:62252 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:16:05 2026] [::1]:62252 Closing
+[Mon Dec 21 14:17:05 2026] [::1]:62280 Accepted
+[Mon Dec 21 14:17:05 2026] [::1]:62280 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:17:05 2026] [::1]:62280 Closing
+[Mon Dec 21 14:18:05 2026] [::1]:62306 Accepted
+[Mon Dec 21 14:18:05 2026] [::1]:62306 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:18:05 2026] [::1]:62306 Closing
+[Mon Dec 21 14:19:05 2026] [::1]:62335 Accepted
+[Mon Dec 21 14:19:05 2026] [::1]:62335 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:19:05 2026] [::1]:62335 Closing
+[Mon Dec 21 14:20:05 2026] [::1]:62361 Accepted
+[Mon Dec 21 14:20:05 2026] [::1]:62361 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:20:05 2026] [::1]:62361 Closing
+[Mon Dec 21 14:21:05 2026] [::1]:62387 Accepted
+[Mon Dec 21 14:21:05 2026] [::1]:62387 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:21:05 2026] [::1]:62387 Closing
+[Mon Dec 21 14:22:05 2026] [::1]:62418 Accepted
+[Mon Dec 21 14:22:05 2026] [::1]:62418 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:22:05 2026] [::1]:62418 Closing
+[Mon Dec 21 14:23:05 2026] [::1]:62452 Accepted
+[Mon Dec 21 14:23:05 2026] [::1]:62452 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:23:05 2026] [::1]:62452 Closing
+[Mon Dec 21 14:24:05 2026] [::1]:62479 Accepted
+[Mon Dec 21 14:24:05 2026] [::1]:62479 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:24:05 2026] [::1]:62479 Closing
+[Mon Dec 21 14:25:05 2026] [::1]:62505 Accepted
+[Mon Dec 21 14:25:05 2026] [::1]:62505 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:25:05 2026] [::1]:62505 Closing
+[Mon Dec 21 14:26:05 2026] [::1]:62548 Accepted
+[Mon Dec 21 14:26:05 2026] [::1]:62548 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:26:05 2026] [::1]:62548 Closing
+[Mon Dec 21 14:27:05 2026] [::1]:62572 Accepted
+[Mon Dec 21 14:27:05 2026] [::1]:62572 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:27:05 2026] [::1]:62572 Closing
+[Mon Dec 21 14:28:05 2026] [::1]:62608 Accepted
+[Mon Dec 21 14:28:05 2026] [::1]:62608 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:28:05 2026] [::1]:62608 Closing
+[Mon Dec 21 14:29:05 2026] [::1]:62634 Accepted
+[Mon Dec 21 14:29:05 2026] [::1]:62634 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:29:05 2026] [::1]:62634 Closing
+[Mon Dec 21 14:30:05 2026] [::1]:62662 Accepted
+[Mon Dec 21 14:30:05 2026] [::1]:62662 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:30:05 2026] [::1]:62662 Closing
+[Mon Dec 21 14:31:05 2026] [::1]:62697 Accepted
+[Mon Dec 21 14:31:05 2026] [::1]:62697 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:31:05 2026] [::1]:62697 Closing
+[Mon Dec 21 14:32:05 2026] [::1]:62721 Accepted
+[Mon Dec 21 14:32:05 2026] [::1]:62721 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:32:05 2026] [::1]:62721 Closing
+[Mon Dec 21 14:33:05 2026] [::1]:62759 Accepted
+[Mon Dec 21 14:33:05 2026] [::1]:62759 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:33:05 2026] [::1]:62759 Closing
+[Mon Dec 21 14:34:05 2026] [::1]:62789 Accepted
+[Mon Dec 21 14:34:05 2026] [::1]:62789 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:34:05 2026] [::1]:62789 Closing
+[Mon Dec 21 14:35:05 2026] [::1]:62819 Accepted
+[Mon Dec 21 14:35:05 2026] [::1]:62819 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:35:05 2026] [::1]:62819 Closing
+[Mon Dec 21 14:36:05 2026] [::1]:62905 Accepted
+[Mon Dec 21 14:36:05 2026] [::1]:62905 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:36:05 2026] [::1]:62905 Closing
+[Mon Dec 21 14:36:19 2026] [::1]:62918 Accepted
+[Mon Dec 21 14:36:19 2026] [::1]:62918 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:36:19 2026] [::1]:62918 Closing
+[Mon Dec 21 14:36:21 2026] [::1]:62925 Accepted
+[Mon Dec 21 14:36:22 2026] [::1]:62925 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:36:22 2026] [::1]:62925 Closing
+[Mon Dec 21 14:36:30 2026] [::1]:62932 Accepted
+[Mon Dec 21 14:36:31 2026] [::1]:62932 [200]: GET /subscription
+[Mon Dec 21 14:36:31 2026] [::1]:62932 Closing
+[Mon Dec 21 14:36:31 2026] [::1]:62933 Accepted
+[Mon Dec 21 14:36:31 2026] [::1]:62933 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 14:36:31 2026] [::1]:62933 Closing
+[Mon Dec 21 14:36:31 2026] [::1]:62938 Accepted
+[Mon Dec 21 14:36:31 2026] [::1]:62939 Accepted
+[Mon Dec 21 14:36:31 2026] [::1]:62938 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 14:36:31 2026] [::1]:62939 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 14:36:31 2026] [::1]:62938 Closing
+[Mon Dec 21 14:36:31 2026] [::1]:62939 Closing
+[Mon Dec 21 14:36:38 2026] [::1]:62942 Accepted
+[Mon Dec 21 14:36:38 2026] [::1]:62942 [302]: POST /subscription/checkout
+[Mon Dec 21 14:36:38 2026] [::1]:62942 Closing
+[Mon Dec 21 14:36:38 2026] [::1]:62943 Accepted
+[Mon Dec 21 14:36:39 2026] [::1]:62943 [302]: GET /onboarding/billing/razorpay-return?simulated=1
+[Mon Dec 21 14:36:39 2026] [::1]:62943 Closing
+[Mon Dec 21 14:36:39 2026] [::1]:62949 Accepted
+[Mon Dec 21 14:36:39 2026] [::1]:62949 [302]: GET /settings?tab=subscription&paid=1
+[Mon Dec 21 14:36:39 2026] [::1]:62949 Closing
+[Mon Dec 21 14:36:39 2026] [::1]:62952 Accepted
+[Mon Dec 21 14:36:40 2026] [::1]:62952 [200]: GET /subscription
+[Mon Dec 21 14:36:40 2026] [::1]:62952 Closing
+[Mon Dec 21 14:36:40 2026] [::1]:62956 Accepted
+[Mon Dec 21 14:36:40 2026] [::1]:62957 Accepted
+[Mon Dec 21 14:36:40 2026] [::1]:62956 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 14:36:40 2026] [::1]:62957 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 14:36:40 2026] [::1]:62956 Closing
+[Mon Dec 21 14:36:40 2026] [::1]:62957 Closing
+[Mon Dec 21 14:36:40 2026] [::1]:62958 Accepted
+[Mon Dec 21 14:36:40 2026] [::1]:62958 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 14:36:40 2026] [::1]:62958 Closing
+[Mon Dec 21 14:36:43 2026] [::1]:62960 Accepted
+[Mon Dec 21 14:36:43 2026] [::1]:62960 [302]: POST /subscription/checkout
+[Mon Dec 21 14:36:43 2026] [::1]:62960 Closing
+[Mon Dec 21 14:36:43 2026] [::1]:62961 Accepted
+[Mon Dec 21 14:36:44 2026] [::1]:62961 [302]: GET /onboarding/billing/razorpay-return?simulated=1
+[Mon Dec 21 14:36:44 2026] [::1]:62961 Closing
+[Mon Dec 21 14:36:44 2026] [::1]:62967 Accepted
+[Mon Dec 21 14:36:45 2026] [::1]:62967 [302]: GET /settings?tab=subscription&paid=1
+[Mon Dec 21 14:36:45 2026] [::1]:62967 Closing
+[Mon Dec 21 14:36:45 2026] [::1]:62970 Accepted
+[Mon Dec 21 14:36:45 2026] [::1]:62970 [200]: GET /subscription
+[Mon Dec 21 14:36:45 2026] [::1]:62970 Closing
+[Mon Dec 21 14:36:45 2026] [::1]:62973 Accepted
+[Mon Dec 21 14:36:45 2026] [::1]:62974 Accepted
+[Mon Dec 21 14:36:45 2026] [::1]:62973 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 14:36:45 2026] [::1]:62974 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 14:36:45 2026] [::1]:62973 Closing
+[Mon Dec 21 14:36:45 2026] [::1]:62974 Closing
+[Mon Dec 21 14:36:45 2026] [::1]:62975 Accepted
+[Mon Dec 21 14:36:45 2026] [::1]:62975 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 14:36:45 2026] [::1]:62975 Closing
+[Mon Dec 21 14:36:50 2026] [::1]:62979 Accepted
+[Mon Dec 21 14:36:51 2026] [::1]:62979 [200]: GET /dashboard
+[Mon Dec 21 14:36:51 2026] [::1]:62979 Closing
+[Mon Dec 21 14:36:51 2026] [::1]:62980 Accepted
+[Mon Dec 21 14:36:51 2026] [::1]:62980 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 14:36:51 2026] [::1]:62980 Closing
+[Mon Dec 21 14:36:51 2026] [::1]:62983 Accepted
+[Mon Dec 21 14:36:51 2026] [::1]:62983 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 14:36:51 2026] [::1]:62983 Closing
+[Mon Dec 21 14:36:51 2026] [::1]:62984 Accepted
+[Mon Dec 21 14:36:51 2026] [::1]:62984 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 14:36:51 2026] [::1]:62984 Closing
+[Mon Dec 21 14:37:07 2026] [::1]:62998 Accepted
+[Mon Dec 21 14:37:07 2026] [::1]:62998 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:37:07 2026] [::1]:62998 Closing
+[Mon Dec 21 14:37:22 2026] [::1]:63010 Accepted
+[Mon Dec 21 14:37:22 2026] [::1]:63010 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:37:22 2026] [::1]:63010 Closing
+[Mon Dec 21 14:37:36 2026] [::1]:63022 Accepted
+[Mon Dec 21 14:37:37 2026] [::1]:63022 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:37:37 2026] [::1]:63022 Closing
+[Mon Dec 21 14:37:37 2026] [::1]:63026 Accepted
+[Mon Dec 21 14:37:38 2026] [::1]:63026 [200]: GET /dashboard
+[Mon Dec 21 14:37:38 2026] [::1]:63026 Closing
+[Mon Dec 21 14:37:38 2026] [::1]:63027 Accepted
+[Mon Dec 21 14:37:38 2026] [::1]:63027 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 14:37:38 2026] [::1]:63027 Closing
+[Mon Dec 21 14:37:38 2026] [::1]:63030 Accepted
+[Mon Dec 21 14:37:38 2026] [::1]:63031 Accepted
+[Mon Dec 21 14:37:38 2026] [::1]:63030 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 14:37:38 2026] [::1]:63031 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 14:37:38 2026] [::1]:63030 Closing
+[Mon Dec 21 14:37:38 2026] [::1]:63031 Closing
+[Mon Dec 21 14:37:53 2026] [::1]:63041 Accepted
+[Mon Dec 21 14:37:53 2026] [::1]:63041 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:37:53 2026] [::1]:63041 Closing
+[Mon Dec 21 14:38:08 2026] [::1]:63053 Accepted
+[Mon Dec 21 14:38:08 2026] [::1]:63053 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:38:08 2026] [::1]:63053 Closing
+[Mon Dec 21 14:38:23 2026] [::1]:63067 Accepted
+[Mon Dec 21 14:38:23 2026] [::1]:63067 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:38:23 2026] [::1]:63067 Closing
+[Mon Dec 21 14:38:38 2026] [::1]:63077 Accepted
+[Mon Dec 21 14:38:38 2026] [::1]:63077 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:38:38 2026] [::1]:63077 Closing
+[Mon Dec 21 14:38:41 2026] [::1]:63082 Accepted
+[Mon Dec 21 14:38:42 2026] [::1]:63082 [200]: GET /subscription
+[Mon Dec 21 14:38:42 2026] [::1]:63082 Closing
+[Mon Dec 21 14:38:42 2026] [::1]:63083 Accepted
+[Mon Dec 21 14:38:42 2026] [::1]:63083 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 14:38:42 2026] [::1]:63083 Closing
+[Mon Dec 21 14:38:42 2026] [::1]:63086 Accepted
+[Mon Dec 21 14:38:42 2026] [::1]:63086 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 14:38:42 2026] [::1]:63086 Closing
+[Mon Dec 21 14:38:42 2026] [::1]:63087 Accepted
+[Mon Dec 21 14:38:42 2026] [::1]:63087 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 14:38:42 2026] [::1]:63087 Closing
+[Mon Dec 21 14:38:47 2026] [::1]:63090 Accepted
+[Mon Dec 21 14:38:48 2026] [::1]:63090 [302]: POST /subscription/checkout
+[Mon Dec 21 14:38:48 2026] [::1]:63090 Closing
+[Mon Dec 21 14:38:48 2026] [::1]:63091 Accepted
+[Mon Dec 21 14:38:48 2026] [::1]:63091 [302]: GET /onboarding/billing/razorpay-return?simulated=1
+[Mon Dec 21 14:38:48 2026] [::1]:63091 Closing
+[Mon Dec 21 14:38:48 2026] [::1]:63096 Accepted
+[Mon Dec 21 14:38:49 2026] [::1]:63096 [302]: GET /settings?tab=subscription&paid=1
+[Mon Dec 21 14:38:49 2026] [::1]:63096 Closing
+[Mon Dec 21 14:38:49 2026] [::1]:63100 Accepted
+[Mon Dec 21 14:38:49 2026] [::1]:63100 [200]: GET /subscription
+[Mon Dec 21 14:38:49 2026] [::1]:63100 Closing
+[Mon Dec 21 14:38:49 2026] [::1]:63104 Accepted
+[Mon Dec 21 14:38:49 2026] [::1]:63105 Accepted
+[Mon Dec 21 14:38:49 2026] [::1]:63104 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 14:38:49 2026] [::1]:63105 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 14:38:49 2026] [::1]:63104 Closing
+[Mon Dec 21 14:38:49 2026] [::1]:63105 Closing
+[Mon Dec 21 14:38:49 2026] [::1]:63106 Accepted
+[Mon Dec 21 14:38:49 2026] [::1]:63106 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 14:38:49 2026] [::1]:63106 Closing
+[Mon Dec 21 14:39:27 2026] [::1]:63141 Accepted
+[Mon Dec 21 14:39:28 2026] [::1]:63141 [200]: GET /dashboard
+[Mon Dec 21 14:39:28 2026] [::1]:63141 Closing
+[Mon Dec 21 14:39:28 2026] [::1]:63142 Accepted
+[Mon Dec 21 14:39:28 2026] [::1]:63142 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 14:39:28 2026] [::1]:63142 Closing
+[Mon Dec 21 14:39:28 2026] [::1]:63145 Accepted
+[Mon Dec 21 14:39:28 2026] [::1]:63145 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 14:39:28 2026] [::1]:63145 Closing
+[Mon Dec 21 14:39:28 2026] [::1]:63146 Accepted
+[Mon Dec 21 14:39:28 2026] [::1]:63146 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 14:39:28 2026] [::1]:63146 Closing
+[Mon Dec 21 14:39:38 2026] [::1]:63154 Accepted
+[Mon Dec 21 14:39:39 2026] [::1]:63154 [200]: GET /appointments
+[Mon Dec 21 14:39:39 2026] [::1]:63154 Closing
+[Mon Dec 21 14:39:39 2026] [::1]:63155 Accepted
+[Mon Dec 21 14:39:39 2026] [::1]:63155 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 14:39:39 2026] [::1]:63155 Closing
+[Mon Dec 21 14:39:39 2026] [::1]:63158 Accepted
+[Mon Dec 21 14:39:39 2026] [::1]:63159 Accepted
+[Mon Dec 21 14:39:39 2026] [::1]:63158 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 14:39:39 2026] [::1]:63159 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 14:39:39 2026] [::1]:63158 Closing
+[Mon Dec 21 14:39:39 2026] [::1]:63159 Closing
+[Mon Dec 21 14:39:40 2026] [::1]:63160 Accepted
+[Mon Dec 21 14:39:41 2026] [::1]:63160 [200]: GET /dashboard
+[Mon Dec 21 14:39:41 2026] [::1]:63160 Closing
+[Mon Dec 21 14:39:41 2026] [::1]:63161 Accepted
+[Mon Dec 21 14:39:41 2026] [::1]:63161 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 14:39:41 2026] [::1]:63161 Closing
+[Mon Dec 21 14:39:41 2026] [::1]:63165 Accepted
+[Mon Dec 21 14:39:41 2026] [::1]:63165 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 14:39:41 2026] [::1]:63165 Closing
+[Mon Dec 21 14:39:41 2026] [::1]:63166 Accepted
+[Mon Dec 21 14:39:41 2026] [::1]:63166 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 14:39:41 2026] [::1]:63166 Closing
+[Mon Dec 21 14:39:45 2026] [::1]:63169 Accepted
+[Mon Dec 21 14:39:46 2026] [::1]:63169 [200]: GET /subscription
+[Mon Dec 21 14:39:46 2026] [::1]:63169 Closing
+[Mon Dec 21 14:39:46 2026] [::1]:63170 Accepted
+[Mon Dec 21 14:39:46 2026] [::1]:63170 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 14:39:46 2026] [::1]:63170 Closing
+[Mon Dec 21 14:39:46 2026] [::1]:63173 Accepted
+[Mon Dec 21 14:39:46 2026] [::1]:63174 Accepted
+[Mon Dec 21 14:39:46 2026] [::1]:63173 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 14:39:46 2026] [::1]:63174 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 14:39:46 2026] [::1]:63173 Closing
+[Mon Dec 21 14:39:46 2026] [::1]:63174 Closing
+[Mon Dec 21 14:39:57 2026] [::1]:63182 Accepted
+[Mon Dec 21 14:39:57 2026] [::1]:63182 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:39:57 2026] [::1]:63182 Closing
+[Mon Dec 21 14:40:12 2026] [::1]:63194 Accepted
+[Mon Dec 21 14:40:12 2026] [::1]:63194 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:40:12 2026] [::1]:63194 Closing
+[Mon Dec 21 14:40:27 2026] [::1]:63205 Accepted
+[Mon Dec 21 14:40:27 2026] [::1]:63205 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:40:27 2026] [::1]:63205 Closing
+[Mon Dec 21 14:40:42 2026] [::1]:63215 Accepted
+[Mon Dec 21 14:40:42 2026] [::1]:63215 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:40:42 2026] [::1]:63215 Closing
+[Mon Dec 21 14:40:57 2026] [::1]:63225 Accepted
+[Mon Dec 21 14:40:57 2026] [::1]:63225 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:40:57 2026] [::1]:63225 Closing
+[Mon Dec 21 14:41:12 2026] [::1]:63235 Accepted
+[Mon Dec 21 14:41:12 2026] [::1]:63235 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:41:12 2026] [::1]:63235 Closing
+[Mon Dec 21 14:41:27 2026] [::1]:63250 Accepted
+[Mon Dec 21 14:41:27 2026] [::1]:63250 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:41:27 2026] [::1]:63250 Closing
+[Mon Dec 21 14:42:05 2026] [::1]:63270 Accepted
+[Mon Dec 21 14:42:05 2026] [::1]:63270 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:42:05 2026] [::1]:63270 Closing
+[Mon Dec 21 14:43:05 2026] [::1]:63305 Accepted
+[Mon Dec 21 14:43:05 2026] [::1]:63305 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:43:05 2026] [::1]:63305 Closing
+[Mon Dec 21 14:44:05 2026] [::1]:63346 Accepted
+[Mon Dec 21 14:44:05 2026] [::1]:63346 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:44:05 2026] [::1]:63346 Closing
+[Mon Dec 21 14:45:05 2026] [::1]:63385 Accepted
+[Mon Dec 21 14:45:05 2026] [::1]:63385 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:45:05 2026] [::1]:63385 Closing
+[Mon Dec 21 14:45:48 2026] [::1]:63418 Accepted
+[Mon Dec 21 14:45:48 2026] [::1]:63418 [200]: GET /dashboard
+[Mon Dec 21 14:45:48 2026] [::1]:63418 Closing
+[Mon Dec 21 14:45:48 2026] [::1]:63419 Accepted
+[Mon Dec 21 14:45:48 2026] [::1]:63419 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 14:45:48 2026] [::1]:63419 Closing
+[Mon Dec 21 14:45:48 2026] [::1]:63423 Accepted
+[Mon Dec 21 14:45:48 2026] [::1]:63423 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 14:45:48 2026] [::1]:63423 Closing
+[Mon Dec 21 14:45:48 2026] [::1]:63424 Accepted
+[Mon Dec 21 14:45:48 2026] [::1]:63424 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 14:45:48 2026] [::1]:63424 Closing
+[Mon Dec 21 14:46:04 2026] [::1]:63432 Accepted
+[Mon Dec 21 14:46:04 2026] [::1]:63432 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:46:04 2026] [::1]:63432 Closing
+[Mon Dec 21 14:46:05 2026] [::1]:63436 Accepted
+[Mon Dec 21 14:46:05 2026] [::1]:63436 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:46:05 2026] [::1]:63436 Closing
+[Mon Dec 21 14:46:19 2026] [::1]:63447 Accepted
+[Mon Dec 21 14:46:19 2026] [::1]:63447 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:46:19 2026] [::1]:63447 Closing
+[Mon Dec 21 14:46:34 2026] [::1]:63458 Accepted
+[Mon Dec 21 14:46:34 2026] [::1]:63458 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:46:34 2026] [::1]:63458 Closing
+[Mon Dec 21 14:46:49 2026] [::1]:63468 Accepted
+[Mon Dec 21 14:46:49 2026] [::1]:63468 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:46:49 2026] [::1]:63468 Closing
+[Mon Dec 21 14:47:04 2026] [::1]:63480 Accepted
+[Mon Dec 21 14:47:04 2026] [::1]:63480 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:47:04 2026] [::1]:63480 Closing
+[Mon Dec 21 14:47:05 2026] [::1]:63483 Accepted
+[Mon Dec 21 14:47:05 2026] [::1]:63483 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:47:05 2026] [::1]:63483 Closing
+[Mon Dec 21 14:47:19 2026] [::1]:63493 Accepted
+[Mon Dec 21 14:47:19 2026] [::1]:63493 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:47:19 2026] [::1]:63493 Closing
+[Mon Dec 21 14:47:34 2026] [::1]:63506 Accepted
+[Mon Dec 21 14:47:34 2026] [::1]:63506 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:47:34 2026] [::1]:63506 Closing
+[Mon Dec 21 14:48:05 2026] [::1]:63524 Accepted
+[Mon Dec 21 14:48:05 2026] [::1]:63524 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:48:05 2026] [::1]:63524 Closing
+[Mon Dec 21 14:48:05 2026] [::1]:63527 Accepted
+[Mon Dec 21 14:48:06 2026] [::1]:63527 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:48:06 2026] [::1]:63527 Closing
+[Mon Dec 21 14:49:01 2026] [::1]:63558 Accepted
+[Mon Dec 21 14:49:01 2026] [::1]:63558 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:49:01 2026] [::1]:63558 Closing
+[Mon Dec 21 14:49:03 2026] [::1]:63562 Accepted
+[Mon Dec 21 14:49:04 2026] [::1]:63562 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:49:04 2026] [::1]:63562 Closing
+[Mon Dec 21 14:49:05 2026] [::1]:63566 Accepted
+[Mon Dec 21 14:49:05 2026] [::1]:63566 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:49:05 2026] [::1]:63566 Closing
+[Mon Dec 21 14:49:19 2026] [::1]:63583 Accepted
+[Mon Dec 21 14:49:19 2026] [::1]:63583 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:49:19 2026] [::1]:63583 Closing
+[Mon Dec 21 14:49:34 2026] [::1]:63595 Accepted
+[Mon Dec 21 14:49:34 2026] [::1]:63595 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:49:34 2026] [::1]:63595 Closing
+[Mon Dec 21 14:49:49 2026] [::1]:63604 Accepted
+[Mon Dec 21 14:49:49 2026] [::1]:63604 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:49:49 2026] [::1]:63604 Closing
+[Mon Dec 21 14:50:05 2026] [::1]:63616 Accepted
+[Mon Dec 21 14:50:05 2026] [::1]:63616 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:50:05 2026] [::1]:63616 Closing
+[Mon Dec 21 14:50:05 2026] [::1]:63619 Accepted
+[Mon Dec 21 14:50:06 2026] [::1]:63619 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:50:06 2026] [::1]:63619 Closing
+[Mon Dec 21 14:51:05 2026] [::1]:63653 Accepted
+[Mon Dec 21 14:51:05 2026] [::1]:63653 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:51:05 2026] [::1]:63653 Closing
+[Mon Dec 21 14:51:05 2026] [::1]:63657 Accepted
+[Mon Dec 21 14:51:06 2026] [::1]:63657 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:51:06 2026] [::1]:63657 Closing
+[Mon Dec 21 14:52:05 2026] [::1]:63685 Accepted
+[Mon Dec 21 14:52:05 2026] [::1]:63685 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:52:05 2026] [::1]:63685 Closing
+[Mon Dec 21 14:52:05 2026] [::1]:63689 Accepted
+[Mon Dec 21 14:52:06 2026] [::1]:63689 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:52:06 2026] [::1]:63689 Closing
+[Mon Dec 21 14:52:21 2026] [::1]:63698 Accepted
+[Mon Dec 21 14:52:22 2026] [::1]:63698 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:52:22 2026] [::1]:63698 Closing
+[Mon Dec 21 14:52:26 2026] [::1]:63703 Accepted
+[Mon Dec 21 14:52:26 2026] [::1]:63703 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:52:26 2026] [::1]:63703 Closing
+[Mon Dec 21 14:52:42 2026] [::1]:63714 Accepted
+[Mon Dec 21 14:52:42 2026] [::1]:63714 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:52:42 2026] [::1]:63714 Closing
+[Mon Dec 21 14:52:57 2026] [::1]:63739 Accepted
+[Mon Dec 21 14:52:57 2026] [::1]:63739 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:52:57 2026] [::1]:63739 Closing
+[Mon Dec 21 14:53:05 2026] [::1]:63748 Accepted
+[Mon Dec 21 14:53:05 2026] [::1]:63748 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:53:05 2026] [::1]:63748 Closing
+[Mon Dec 21 14:53:12 2026] [::1]:63754 Accepted
+[Mon Dec 21 14:53:12 2026] [::1]:63754 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:53:12 2026] [::1]:63754 Closing
+[Mon Dec 21 14:53:27 2026] [::1]:63762 Accepted
+[Mon Dec 21 14:53:27 2026] [::1]:63762 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:53:27 2026] [::1]:63762 Closing
+[Mon Dec 21 14:53:42 2026] [::1]:63773 Accepted
+[Mon Dec 21 14:53:42 2026] [::1]:63773 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:53:42 2026] [::1]:63773 Closing
+[Mon Dec 21 14:53:57 2026] [::1]:63783 Accepted
+[Mon Dec 21 14:53:57 2026] [::1]:63783 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:53:57 2026] [::1]:63783 Closing
+[Mon Dec 21 14:54:05 2026] [::1]:63791 Accepted
+[Mon Dec 21 14:54:05 2026] [::1]:63791 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:54:05 2026] [::1]:63791 Closing
+[Mon Dec 21 14:54:58 2026] [::1]:63821 Accepted
+[Mon Dec 21 14:54:58 2026] [::1]:63821 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:54:58 2026] [::1]:63821 Closing
+[Mon Dec 21 14:55:05 2026] [::1]:63828 Accepted
+[Mon Dec 21 14:55:05 2026] [::1]:63828 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:55:05 2026] [::1]:63828 Closing
+[Mon Dec 21 14:55:59 2026] [::1]:63857 Accepted
+[Mon Dec 21 14:55:59 2026] [::1]:63857 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:55:59 2026] [::1]:63857 Closing
+[Mon Dec 21 14:56:05 2026] [::1]:63863 Accepted
+[Mon Dec 21 14:56:05 2026] [::1]:63863 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:56:05 2026] [::1]:63863 Closing
+[Mon Dec 21 14:57:00 2026] [::1]:63893 Accepted
+[Mon Dec 21 14:57:00 2026] [::1]:63893 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:57:00 2026] [::1]:63893 Closing
+[Mon Dec 21 14:57:05 2026] [::1]:63897 Accepted
+[Mon Dec 21 14:57:05 2026] [::1]:63897 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:57:05 2026] [::1]:63897 Closing
+[Mon Dec 21 14:58:01 2026] [::1]:63935 Accepted
+[Mon Dec 21 14:58:01 2026] [::1]:63935 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:58:01 2026] [::1]:63935 Closing
+[Mon Dec 21 14:58:05 2026] [::1]:63940 Accepted
+[Mon Dec 21 14:58:05 2026] [::1]:63940 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:58:05 2026] [::1]:63940 Closing
+[Mon Dec 21 14:59:02 2026] [::1]:63971 Accepted
+[Mon Dec 21 14:59:02 2026] [::1]:63971 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:59:02 2026] [::1]:63971 Closing
+[Mon Dec 21 14:59:05 2026] [::1]:63977 Accepted
+[Mon Dec 21 14:59:05 2026] [::1]:63977 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 14:59:05 2026] [::1]:63977 Closing
+[Mon Dec 21 15:00:03 2026] [::1]:64020 Accepted
+[Mon Dec 21 15:00:03 2026] [::1]:64020 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:00:03 2026] [::1]:64020 Closing
+[Mon Dec 21 15:00:05 2026] [::1]:64024 Accepted
+[Mon Dec 21 15:00:05 2026] [::1]:64024 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:00:05 2026] [::1]:64024 Closing
+[Mon Dec 21 15:01:04 2026] [::1]:64058 Accepted
+[Mon Dec 21 15:01:04 2026] [::1]:64058 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:01:04 2026] [::1]:64058 Closing
+[Mon Dec 21 15:01:05 2026] [::1]:64062 Accepted
+[Mon Dec 21 15:01:05 2026] [::1]:64062 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:01:05 2026] [::1]:64062 Closing
+[Mon Dec 21 15:02:05 2026] [::1]:64092 Accepted
+[Mon Dec 21 15:02:05 2026] [::1]:64092 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:02:05 2026] [::1]:64092 Closing
+[Mon Dec 21 15:02:05 2026] [::1]:64096 Accepted
+[Mon Dec 21 15:02:06 2026] [::1]:64096 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:02:06 2026] [::1]:64096 Closing
+[Mon Dec 21 15:03:05 2026] [::1]:64130 Accepted
+[Mon Dec 21 15:03:05 2026] [::1]:64130 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:03:05 2026] [::1]:64130 Closing
+[Mon Dec 21 15:03:05 2026] [::1]:64134 Accepted
+[Mon Dec 21 15:03:06 2026] [::1]:64134 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:03:06 2026] [::1]:64134 Closing
+[Mon Dec 21 15:04:05 2026] [::1]:64187 Accepted
+[Mon Dec 21 15:04:05 2026] [::1]:64187 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:04:05 2026] [::1]:64187 Closing
+[Mon Dec 21 15:04:05 2026] [::1]:64191 Accepted
+[Mon Dec 21 15:04:06 2026] [::1]:64191 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:04:06 2026] [::1]:64191 Closing
+[Mon Dec 21 15:05:05 2026] [::1]:64225 Accepted
+[Mon Dec 21 15:05:05 2026] [::1]:64225 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:05:05 2026] [::1]:64225 Closing
+[Mon Dec 21 15:05:05 2026] [::1]:64229 Accepted
+[Mon Dec 21 15:05:06 2026] [::1]:64229 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:05:06 2026] [::1]:64229 Closing
+[Mon Dec 21 15:06:05 2026] [::1]:64255 Accepted
+[Mon Dec 21 15:06:05 2026] [::1]:64255 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:06:05 2026] [::1]:64255 Closing
+[Mon Dec 21 15:06:05 2026] [::1]:64259 Accepted
+[Mon Dec 21 15:06:06 2026] [::1]:64259 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:06:06 2026] [::1]:64259 Closing
+[Mon Dec 21 15:07:05 2026] [::1]:64294 Accepted
+[Mon Dec 21 15:07:05 2026] [::1]:64294 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:07:05 2026] [::1]:64294 Closing
+[Mon Dec 21 15:07:05 2026] [::1]:64298 Accepted
+[Mon Dec 21 15:07:06 2026] [::1]:64298 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:07:06 2026] [::1]:64298 Closing
+[Mon Dec 21 15:08:05 2026] [::1]:64321 Accepted
+[Mon Dec 21 15:08:05 2026] [::1]:64321 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:08:05 2026] [::1]:64321 Closing
+[Mon Dec 21 15:08:05 2026] [::1]:64326 Accepted
+[Mon Dec 21 15:08:06 2026] [::1]:64326 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:08:06 2026] [::1]:64326 Closing
+[Mon Dec 21 15:09:05 2026] [::1]:64354 Accepted
+[Mon Dec 21 15:09:05 2026] [::1]:64354 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:09:05 2026] [::1]:64354 Closing
+[Mon Dec 21 15:09:05 2026] [::1]:64360 Accepted
+[Mon Dec 21 15:09:06 2026] [::1]:64360 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:09:06 2026] [::1]:64360 Closing
+[Mon Dec 21 15:10:05 2026] [::1]:64397 Accepted
+[Mon Dec 21 15:10:05 2026] [::1]:64397 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:10:05 2026] [::1]:64397 Closing
+[Mon Dec 21 15:10:05 2026] [::1]:64402 Accepted
+[Mon Dec 21 15:10:06 2026] [::1]:64402 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:10:06 2026] [::1]:64402 Closing
+[Mon Dec 21 15:11:05 2026] [::1]:64436 Accepted
+[Mon Dec 21 15:11:05 2026] [::1]:64436 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:11:05 2026] [::1]:64436 Closing
+[Mon Dec 21 15:11:05 2026] [::1]:64440 Accepted
+[Mon Dec 21 15:11:06 2026] [::1]:64440 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:11:06 2026] [::1]:64440 Closing
+[Mon Dec 21 15:12:05 2026] [::1]:64468 Accepted
+[Mon Dec 21 15:12:05 2026] [::1]:64468 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:12:05 2026] [::1]:64468 Closing
+[Mon Dec 21 15:12:05 2026] [::1]:64472 Accepted
+[Mon Dec 21 15:12:06 2026] [::1]:64472 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:12:06 2026] [::1]:64472 Closing
+[Mon Dec 21 15:13:05 2026] [::1]:64515 Accepted
+[Mon Dec 21 15:13:05 2026] [::1]:64515 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:13:05 2026] [::1]:64515 Closing
+[Mon Dec 21 15:13:05 2026] [::1]:64519 Accepted
+[Mon Dec 21 15:13:06 2026] [::1]:64519 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:13:06 2026] [::1]:64519 Closing
+[Mon Dec 21 15:14:05 2026] [::1]:64546 Accepted
+[Mon Dec 21 15:14:05 2026] [::1]:64546 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:14:05 2026] [::1]:64546 Closing
+[Mon Dec 21 15:14:05 2026] [::1]:64550 Accepted
+[Mon Dec 21 15:14:06 2026] [::1]:64550 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:14:06 2026] [::1]:64550 Closing
+[Mon Dec 21 15:15:05 2026] [::1]:64594 Accepted
+[Mon Dec 21 15:15:05 2026] [::1]:64594 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:15:05 2026] [::1]:64594 Closing
+[Mon Dec 21 15:15:05 2026] [::1]:64598 Accepted
+[Mon Dec 21 15:15:06 2026] [::1]:64598 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:15:06 2026] [::1]:64598 Closing
+[Mon Dec 21 15:16:05 2026] [::1]:64625 Accepted
+[Mon Dec 21 15:16:05 2026] [::1]:64625 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:16:05 2026] [::1]:64625 Closing
+[Mon Dec 21 15:16:05 2026] [::1]:64629 Accepted
+[Mon Dec 21 15:16:06 2026] [::1]:64629 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:16:06 2026] [::1]:64629 Closing
+[Mon Dec 21 15:16:53 2026] [::1]:64660 Accepted
+[Mon Dec 21 15:16:54 2026] [::1]:64660 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:16:54 2026] [::1]:64660 Closing
+[Mon Dec 21 15:16:56 2026] [::1]:64664 Accepted
+[Mon Dec 21 15:16:56 2026] [::1]:64664 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:16:56 2026] [::1]:64664 Closing
+[Mon Dec 21 15:17:05 2026] [::1]:64672 Accepted
+[Mon Dec 21 15:17:05 2026] [::1]:64672 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:17:05 2026] [::1]:64672 Closing
+[Mon Dec 21 15:17:12 2026] [::1]:64678 Accepted
+[Mon Dec 21 15:17:12 2026] [::1]:64678 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:17:12 2026] [::1]:64678 Closing
+[Mon Dec 21 15:17:26 2026] [::1]:64690 Accepted
+[Mon Dec 21 15:17:26 2026] [::1]:64690 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:17:26 2026] [::1]:64690 Closing
+[Mon Dec 21 15:17:42 2026] [::1]:64702 Accepted
+[Mon Dec 21 15:17:42 2026] [::1]:64702 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:17:42 2026] [::1]:64702 Closing
+[Mon Dec 21 15:17:57 2026] [::1]:64714 Accepted
+[Mon Dec 21 15:17:57 2026] [::1]:64714 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:17:57 2026] [::1]:64714 Closing
+[Mon Dec 21 15:18:05 2026] [::1]:64722 Accepted
+[Mon Dec 21 15:18:05 2026] [::1]:64722 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:18:05 2026] [::1]:64722 Closing
+[Mon Dec 21 15:18:12 2026] [::1]:64730 Accepted
+[Mon Dec 21 15:18:12 2026] [::1]:64730 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:18:12 2026] [::1]:64730 Closing
+[Mon Dec 21 15:18:26 2026] [::1]:64741 Accepted
+[Mon Dec 21 15:18:26 2026] [::1]:64741 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:18:26 2026] [::1]:64741 Closing
+[Mon Dec 21 15:18:29 2026] [::1]:64745 Accepted
+[Mon Dec 21 15:18:29 2026] [::1]:64745 [200]: GET /appointments
+[Mon Dec 21 15:18:29 2026] [::1]:64745 Closing
+[Mon Dec 21 15:18:29 2026] [::1]:64746 Accepted
+[Mon Dec 21 15:18:29 2026] [::1]:64746 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 15:18:29 2026] [::1]:64746 Closing
+[Mon Dec 21 15:18:29 2026] [::1]:64749 Accepted
+[Mon Dec 21 15:18:29 2026] [::1]:64749 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 15:18:29 2026] [::1]:64749 Closing
+[Mon Dec 21 15:18:29 2026] [::1]:64750 Accepted
+[Mon Dec 21 15:18:29 2026] [::1]:64750 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 15:18:29 2026] [::1]:64750 Closing
+[Mon Dec 21 15:18:45 2026] [::1]:64759 Accepted
+[Mon Dec 21 15:18:45 2026] [::1]:64759 [200]: GET /api/v1/appointments/list?date=2026-12-21&status=all
+[Mon Dec 21 15:18:45 2026] [::1]:64759 Closing
+[Mon Dec 21 15:19:00 2026] [::1]:64768 Accepted
+[Mon Dec 21 15:19:00 2026] [::1]:64768 [200]: GET /api/v1/appointments/list?date=2026-12-21&status=all
+[Mon Dec 21 15:19:00 2026] [::1]:64768 Closing
+[Mon Dec 21 15:19:05 2026] [::1]:64775 Accepted
+[Mon Dec 21 15:19:05 2026] [::1]:64775 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:19:05 2026] [::1]:64775 Closing
+[Mon Dec 21 15:19:15 2026] [::1]:64784 Accepted
+[Mon Dec 21 15:19:15 2026] [::1]:64784 [200]: GET /api/v1/appointments/list?date=2026-12-21&status=all
+[Mon Dec 21 15:19:15 2026] [::1]:64784 Closing
+[Mon Dec 21 15:19:30 2026] [::1]:64798 Accepted
+[Mon Dec 21 15:19:30 2026] [::1]:64798 [200]: GET /api/v1/appointments/list?date=2026-12-21&status=all
+[Mon Dec 21 15:19:30 2026] [::1]:64798 Closing
+[Mon Dec 21 15:19:36 2026] [::1]:64806 Accepted
+[Mon Dec 21 15:19:37 2026] [::1]:64806 [200]: GET /appointments
+[Mon Dec 21 15:19:37 2026] [::1]:64806 Closing
+[Mon Dec 21 15:19:37 2026] [::1]:64807 Accepted
+[Mon Dec 21 15:19:37 2026] [::1]:64807 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 15:19:37 2026] [::1]:64807 Closing
+[Mon Dec 21 15:19:37 2026] [::1]:64810 Accepted
+[Mon Dec 21 15:19:37 2026] [::1]:64810 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 15:19:37 2026] [::1]:64810 Closing
+[Mon Dec 21 15:19:37 2026] [::1]:64811 Accepted
+[Mon Dec 21 15:19:37 2026] [::1]:64811 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 15:19:37 2026] [::1]:64811 Closing
+[Mon Dec 21 15:19:40 2026] [::1]:64815 Accepted
+[Mon Dec 21 15:19:41 2026] [::1]:64815 [200]: GET /appointments
+[Mon Dec 21 15:19:41 2026] [::1]:64815 Closing
+[Mon Dec 21 15:19:41 2026] [::1]:64816 Accepted
+[Mon Dec 21 15:19:41 2026] [::1]:64816 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 15:19:41 2026] [::1]:64819 Accepted
+[Mon Dec 21 15:19:41 2026] [::1]:64816 Closing
+[Mon Dec 21 15:19:41 2026] [::1]:64819 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 15:19:41 2026] [::1]:64819 Closing
+[Mon Dec 21 15:19:41 2026] [::1]:64820 Accepted
+[Mon Dec 21 15:19:41 2026] [::1]:64820 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 15:19:41 2026] [::1]:64820 Closing
+[Mon Dec 21 15:19:57 2026] [::1]:64833 Accepted
+[Mon Dec 21 15:19:57 2026] [::1]:64833 [200]: GET /api/v1/appointments/list?date=2026-12-21&status=all
+[Mon Dec 21 15:19:57 2026] [::1]:64833 Closing
+[Mon Dec 21 15:20:05 2026] [::1]:64839 Accepted
+[Mon Dec 21 15:20:05 2026] [::1]:64839 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:20:05 2026] [::1]:64839 Closing
+[Mon Dec 21 15:20:09 2026] [::1]:64845 Accepted
+[Mon Dec 21 15:20:10 2026] [::1]:64845 [200]: GET /dashboard
+[Mon Dec 21 15:20:10 2026] [::1]:64845 Closing
+[Mon Dec 21 15:20:10 2026] [::1]:64846 Accepted
+[Mon Dec 21 15:20:10 2026] [::1]:64846 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 15:20:10 2026] [::1]:64846 Closing
+[Mon Dec 21 15:20:10 2026] [::1]:64850 Accepted
+[Mon Dec 21 15:20:10 2026] [::1]:64850 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 15:20:10 2026] [::1]:64850 Closing
+[Mon Dec 21 15:20:10 2026] [::1]:64851 Accepted
+[Mon Dec 21 15:20:10 2026] [::1]:64851 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 15:20:10 2026] [::1]:64851 Closing
+[Mon Dec 21 15:20:25 2026] [::1]:64862 Accepted
+[Mon Dec 21 15:20:26 2026] [::1]:64862 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:20:26 2026] [::1]:64862 Closing
+[Mon Dec 21 15:20:41 2026] [::1]:64882 Accepted
+[Mon Dec 21 15:20:41 2026] [::1]:64882 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:20:41 2026] [::1]:64882 Closing
+[Mon Dec 21 15:20:56 2026] [::1]:64893 Accepted
+[Mon Dec 21 15:20:56 2026] [::1]:64893 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:20:56 2026] [::1]:64893 Closing
+[Mon Dec 21 15:21:05 2026] [::1]:64901 Accepted
+[Mon Dec 21 15:21:05 2026] [::1]:64901 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:21:05 2026] [::1]:64901 Closing
+[Mon Dec 21 15:21:11 2026] [::1]:64913 Accepted
+[Mon Dec 21 15:21:11 2026] [::1]:64913 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:21:11 2026] [::1]:64913 Closing
+[Mon Dec 21 15:21:26 2026] [::1]:64925 Accepted
+[Mon Dec 21 15:21:26 2026] [::1]:64925 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:21:26 2026] [::1]:64925 Closing
+[Mon Dec 21 15:21:41 2026] [::1]:64937 Accepted
+[Mon Dec 21 15:21:41 2026] [::1]:64937 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:21:41 2026] [::1]:64937 Closing
+[Mon Dec 21 15:21:56 2026] [::1]:64947 Accepted
+[Mon Dec 21 15:21:56 2026] [::1]:64947 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:21:56 2026] [::1]:64947 Closing
+[Mon Dec 21 15:22:05 2026] [::1]:64954 Accepted
+[Mon Dec 21 15:22:05 2026] [::1]:64954 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:22:05 2026] [::1]:64954 Closing
+[Mon Dec 21 15:22:30 2026] [::1]:64971 Accepted
+[Mon Dec 21 15:22:31 2026] [::1]:64971 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:22:31 2026] [::1]:64971 Closing
+[Mon Dec 21 15:22:40 2026] [::1]:64979 Accepted
+[Mon Dec 21 15:22:41 2026] [::1]:64979 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:22:41 2026] [::1]:64979 Closing
+[Mon Dec 21 15:22:45 2026] [::1]:64986 Accepted
+[Mon Dec 21 15:22:46 2026] [::1]:64986 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:22:46 2026] [::1]:64986 Closing
+[Mon Dec 21 15:22:49 2026] [::1]:64991 Accepted
+[Mon Dec 21 15:22:49 2026] [::1]:64991 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:22:49 2026] [::1]:64991 Closing
+[Mon Dec 21 15:22:56 2026] [::1]:65000 Accepted
+[Mon Dec 21 15:22:56 2026] [::1]:65000 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:22:56 2026] [::1]:65000 Closing
+[Mon Dec 21 15:23:04 2026] [::1]:65015 Accepted
+[Mon Dec 21 15:23:04 2026] [::1]:65015 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:23:04 2026] [::1]:65015 Closing
+[Mon Dec 21 15:23:11 2026] [::1]:65021 Accepted
+[Mon Dec 21 15:23:11 2026] [::1]:65021 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:23:11 2026] [::1]:65021 Closing
+[Mon Dec 21 15:23:19 2026] [::1]:65036 Accepted
+[Mon Dec 21 15:23:19 2026] [::1]:65036 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:23:19 2026] [::1]:65036 Closing
+[Mon Dec 21 15:23:26 2026] [::1]:65041 Accepted
+[Mon Dec 21 15:23:26 2026] [::1]:65041 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:23:26 2026] [::1]:65041 Closing
+[Mon Dec 21 15:23:35 2026] [::1]:65054 Accepted
+[Mon Dec 21 15:23:41 2026] [::1]:65054 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:23:41 2026] [::1]:65054 Closing
+[Mon Dec 21 15:24:05 2026] [::1]:65099 Accepted
+[Mon Dec 21 15:24:05 2026] [::1]:65099 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:24:05 2026] [::1]:65099 Closing
+[Mon Dec 21 15:25:05 2026] [::1]:65179 Accepted
+[Mon Dec 21 15:25:05 2026] [::1]:65179 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:25:05 2026] [::1]:65179 Closing
+[Mon Dec 21 15:25:25 2026] [::1]:65207 Accepted
+[Mon Dec 21 15:25:25 2026] [::1]:65207 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:25:25 2026] [::1]:65207 Closing
+[Mon Dec 21 15:25:26 2026] [::1]:65210 Accepted
+[Mon Dec 21 15:25:27 2026] [::1]:65210 [200]: GET /dashboard
+[Mon Dec 21 15:25:27 2026] [::1]:65210 Closing
+[Mon Dec 21 15:25:27 2026] [::1]:65211 Accepted
+[Mon Dec 21 15:25:27 2026] [::1]:65211 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 15:25:27 2026] [::1]:65211 Closing
+[Mon Dec 21 15:25:27 2026] [::1]:65214 Accepted
+[Mon Dec 21 15:25:27 2026] [::1]:65214 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 15:25:27 2026] [::1]:65215 Accepted
+[Mon Dec 21 15:25:27 2026] [::1]:65214 Closing
+[Mon Dec 21 15:25:27 2026] [::1]:65215 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 15:25:27 2026] [::1]:65215 Closing
+[Mon Dec 21 15:25:31 2026] [::1]:65219 Accepted
+[Mon Dec 21 15:25:31 2026] [::1]:65219 [200]: GET /appointments
+[Mon Dec 21 15:25:31 2026] [::1]:65219 Closing
+[Mon Dec 21 15:25:31 2026] [::1]:65220 Accepted
+[Mon Dec 21 15:25:31 2026] [::1]:65220 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 15:25:31 2026] [::1]:65223 Accepted
+[Mon Dec 21 15:25:31 2026] [::1]:65220 Closing
+[Mon Dec 21 15:25:31 2026] [::1]:65223 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 15:25:31 2026] [::1]:65223 Closing
+[Mon Dec 21 15:25:31 2026] [::1]:65224 Accepted
+[Mon Dec 21 15:25:31 2026] [::1]:65224 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 15:25:31 2026] [::1]:65224 Closing
+[Mon Dec 21 15:25:32 2026] [::1]:65225 Accepted
+[Mon Dec 21 15:25:33 2026] [::1]:65225 [200]: GET /appointments/calendar
+[Mon Dec 21 15:25:33 2026] [::1]:65225 Closing
+[Mon Dec 21 15:25:33 2026] [::1]:65226 Accepted
+[Mon Dec 21 15:25:33 2026] [::1]:65226 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 15:25:33 2026] [::1]:65226 Closing
+[Mon Dec 21 15:25:33 2026] [::1]:65229 Accepted
+[Mon Dec 21 15:25:33 2026] [::1]:65229 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 15:25:33 2026] [::1]:65229 Closing
+[Mon Dec 21 15:25:33 2026] [::1]:65230 Accepted
+[Mon Dec 21 15:25:33 2026] [::1]:65230 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 15:25:33 2026] [::1]:65230 Closing
+[Mon Dec 21 15:25:33 2026] [::1]:65231 Accepted
+[Mon Dec 21 15:25:34 2026] [::1]:65231 [200]: GET /api/v1/appointments/calendar?start=2026-11-30+00%3A00%3A00&end=2027-01-04+00%3A00%3A00
+[Mon Dec 21 15:25:34 2026] [::1]:65231 Closing
+[Mon Dec 21 15:25:44 2026] [::1]:65240 Accepted
+[Mon Dec 21 15:25:44 2026] [::1]:65240 [200]: GET /billing
+[Mon Dec 21 15:25:44 2026] [::1]:65240 Closing
+[Mon Dec 21 15:25:44 2026] [::1]:65241 Accepted
+[Mon Dec 21 15:25:44 2026] [::1]:65241 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 15:25:44 2026] [::1]:65241 Closing
+[Mon Dec 21 15:25:44 2026] [::1]:65244 Accepted
+[Mon Dec 21 15:25:44 2026] [::1]:65244 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 15:25:44 2026] [::1]:65245 Accepted
+[Mon Dec 21 15:25:44 2026] [::1]:65244 Closing
+[Mon Dec 21 15:25:44 2026] [::1]:65245 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 15:25:44 2026] [::1]:65245 Closing
+[Mon Dec 21 15:25:46 2026] [::1]:65248 Accepted
+[Mon Dec 21 15:25:46 2026] [::1]:65248 [200]: GET /prescriptions
+[Mon Dec 21 15:25:46 2026] [::1]:65248 Closing
+[Mon Dec 21 15:25:46 2026] [::1]:65249 Accepted
+[Mon Dec 21 15:25:46 2026] [::1]:65249 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 15:25:46 2026] [::1]:65252 Accepted
+[Mon Dec 21 15:25:46 2026] [::1]:65249 Closing
+[Mon Dec 21 15:25:46 2026] [::1]:65252 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 15:25:46 2026] [::1]:65252 Closing
+[Mon Dec 21 15:25:46 2026] [::1]:65253 Accepted
+[Mon Dec 21 15:25:46 2026] [::1]:65253 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 15:25:46 2026] [::1]:65253 Closing
+[Mon Dec 21 15:25:50 2026] [::1]:65255 Accepted
+[Mon Dec 21 15:25:51 2026] [::1]:65255 [200]: GET /settings
+[Mon Dec 21 15:25:51 2026] [::1]:65255 Closing
+[Mon Dec 21 15:25:51 2026] [::1]:65256 Accepted
+[Mon Dec 21 15:25:51 2026] [::1]:65256 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 15:25:51 2026] [::1]:65256 Closing
+[Mon Dec 21 15:25:51 2026] [::1]:65259 Accepted
+[Mon Dec 21 15:25:51 2026] [::1]:65259 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 15:25:51 2026] [::1]:65259 Closing
+[Mon Dec 21 15:25:51 2026] [::1]:65260 Accepted
+[Mon Dec 21 15:25:51 2026] [::1]:65260 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 15:25:51 2026] [::1]:65260 Closing
+[Mon Dec 21 15:26:10 2026] [::1]:65275 Accepted
+[Mon Dec 21 15:26:10 2026] [::1]:65275 [200]: GET /dashboard
+[Mon Dec 21 15:26:10 2026] [::1]:65275 Closing
+[Mon Dec 21 15:26:10 2026] [::1]:65276 Accepted
+[Mon Dec 21 15:26:10 2026] [::1]:65276 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 15:26:10 2026] [::1]:65276 Closing
+[Mon Dec 21 15:26:10 2026] [::1]:65280 Accepted
+[Mon Dec 21 15:26:10 2026] [::1]:65280 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 15:26:10 2026] [::1]:65281 Accepted
+[Mon Dec 21 15:26:10 2026] [::1]:65280 Closing
+[Mon Dec 21 15:26:10 2026] [::1]:65281 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 15:26:10 2026] [::1]:65281 Closing
+[Mon Dec 21 15:26:14 2026] [::1]:65283 Accepted
+[Mon Dec 21 15:26:15 2026] [::1]:65283 [200]: GET /settings
+[Mon Dec 21 15:26:15 2026] [::1]:65283 Closing
+[Mon Dec 21 15:26:15 2026] [::1]:65284 Accepted
+[Mon Dec 21 15:26:15 2026] [::1]:65284 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 15:26:15 2026] [::1]:65287 Accepted
+[Mon Dec 21 15:26:15 2026] [::1]:65284 Closing
+[Mon Dec 21 15:26:15 2026] [::1]:65287 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 15:26:15 2026] [::1]:65287 Closing
+[Mon Dec 21 15:26:15 2026] [::1]:65288 Accepted
+[Mon Dec 21 15:26:15 2026] [::1]:65288 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 15:26:15 2026] [::1]:65288 Closing
+[Mon Dec 21 15:26:19 2026] [::1]:65298 Accepted
+[Mon Dec 21 15:26:20 2026] [::1]:65298 [200]: GET /listing
+[Mon Dec 21 15:26:20 2026] [::1]:65298 Closing
+[Mon Dec 21 15:26:20 2026] [::1]:65299 Accepted
+[Mon Dec 21 15:26:20 2026] [::1]:65299 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 15:26:20 2026] [::1]:65299 Closing
+[Mon Dec 21 15:26:20 2026] [::1]:65302 Accepted
+[Mon Dec 21 15:26:20 2026] [::1]:65303 Accepted
+[Mon Dec 21 15:26:20 2026] [::1]:65302 [200]: GET /assets/app.css
+[Mon Dec 21 15:26:20 2026] [::1]:65303 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 15:26:20 2026] [::1]:65302 Closing
+[Mon Dec 21 15:26:20 2026] [::1]:65303 Closing
+[Mon Dec 21 15:26:20 2026] [::1]:65304 Accepted
+[Mon Dec 21 15:26:20 2026] [::1]:65304 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 15:26:20 2026] [::1]:65304 Closing
+[Mon Dec 21 15:26:24 2026] [::1]:65306 Accepted
+[Mon Dec 21 15:26:25 2026] [::1]:65306 [200]: GET /appointments
+[Mon Dec 21 15:26:25 2026] [::1]:65306 Closing
+[Mon Dec 21 15:26:25 2026] [::1]:65307 Accepted
+[Mon Dec 21 15:26:25 2026] [::1]:65307 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 15:26:25 2026] [::1]:65307 Closing
+[Mon Dec 21 15:26:25 2026] [::1]:65311 Accepted
+[Mon Dec 21 15:26:25 2026] [::1]:65311 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 15:26:25 2026] [::1]:65311 Closing
+[Mon Dec 21 15:26:25 2026] [::1]:65312 Accepted
+[Mon Dec 21 15:26:25 2026] [::1]:65312 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 15:26:25 2026] [::1]:65312 Closing
+[Mon Dec 21 15:26:29 2026] [::1]:65315 Accepted
+[Mon Dec 21 15:26:30 2026] [::1]:65315 [200]: GET /settings
+[Mon Dec 21 15:26:30 2026] [::1]:65315 Closing
+[Mon Dec 21 15:26:30 2026] [::1]:65316 Accepted
+[Mon Dec 21 15:26:30 2026] [::1]:65316 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 15:26:30 2026] [::1]:65316 Closing
+[Mon Dec 21 15:26:30 2026] [::1]:65319 Accepted
+[Mon Dec 21 15:26:30 2026] [::1]:65320 Accepted
+[Mon Dec 21 15:26:30 2026] [::1]:65319 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 15:26:30 2026] [::1]:65320 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 15:26:30 2026] [::1]:65319 Closing
+[Mon Dec 21 15:26:30 2026] [::1]:65320 Closing
+[Mon Dec 21 15:26:35 2026] [::1]:65324 Accepted
+[Mon Dec 21 15:26:35 2026] [::1]:65324 [200]: GET /listing
+[Mon Dec 21 15:26:35 2026] [::1]:65324 Closing
+[Mon Dec 21 15:26:35 2026] [::1]:65325 Accepted
+[Mon Dec 21 15:26:35 2026] [::1]:65325 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 15:26:35 2026] [::1]:65325 Closing
+[Mon Dec 21 15:26:35 2026] [::1]:65328 Accepted
+[Mon Dec 21 15:26:35 2026] [::1]:65328 [200]: GET /assets/app.css
+[Mon Dec 21 15:26:35 2026] [::1]:65328 Closing
+[Mon Dec 21 15:26:35 2026] [::1]:65329 Accepted
+[Mon Dec 21 15:26:35 2026] [::1]:65330 Accepted
+[Mon Dec 21 15:26:35 2026] [::1]:65329 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 15:26:35 2026] [::1]:65330 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 15:26:35 2026] [::1]:65329 Closing
+[Mon Dec 21 15:26:35 2026] [::1]:65330 Closing
+[Mon Dec 21 15:26:46 2026] [::1]:65336 Accepted
+[Mon Dec 21 15:26:47 2026] [::1]:65336 [200]: GET /dashboard
+[Mon Dec 21 15:26:47 2026] [::1]:65336 Closing
+[Mon Dec 21 15:26:47 2026] [::1]:65338 Accepted
+[Mon Dec 21 15:26:47 2026] [::1]:65338 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 15:26:47 2026] [::1]:65338 Closing
+[Mon Dec 21 15:26:47 2026] [::1]:65343 Accepted
+[Mon Dec 21 15:26:47 2026] [::1]:65343 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 15:26:47 2026] [::1]:65343 Closing
+[Mon Dec 21 15:26:47 2026] [::1]:65344 Accepted
+[Mon Dec 21 15:26:47 2026] [::1]:65344 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 15:26:47 2026] [::1]:65344 Closing
+[Mon Dec 21 15:26:54 2026] [::1]:65351 Accepted
+[Mon Dec 21 15:26:54 2026] [::1]:65351 [200]: GET /listing
+[Mon Dec 21 15:26:54 2026] [::1]:65351 Closing
+[Mon Dec 21 15:26:54 2026] [::1]:65352 Accepted
+[Mon Dec 21 15:26:54 2026] [::1]:65352 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 15:26:54 2026] [::1]:65352 Closing
+[Mon Dec 21 15:26:54 2026] [::1]:65355 Accepted
+[Mon Dec 21 15:26:54 2026] [::1]:65356 Accepted
+[Mon Dec 21 15:26:54 2026] [::1]:65355 [200]: GET /assets/app.css
+[Mon Dec 21 15:26:54 2026] [::1]:65356 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 15:26:54 2026] [::1]:65355 Closing
+[Mon Dec 21 15:26:54 2026] [::1]:65356 Closing
+[Mon Dec 21 15:26:54 2026] [::1]:65357 Accepted
+[Mon Dec 21 15:26:54 2026] [::1]:65357 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 15:26:54 2026] [::1]:65357 Closing
+[Mon Dec 21 15:27:08 2026] [::1]:65367 Accepted
+[Mon Dec 21 15:27:09 2026] [::1]:65367 [200]: GET /appointments
+[Mon Dec 21 15:27:09 2026] [::1]:65367 Closing
+[Mon Dec 21 15:27:09 2026] [::1]:65368 Accepted
+[Mon Dec 21 15:27:09 2026] [::1]:65368 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 15:27:09 2026] [::1]:65368 Closing
+[Mon Dec 21 15:27:09 2026] [::1]:65371 Accepted
+[Mon Dec 21 15:27:09 2026] [::1]:65371 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 15:27:09 2026] [::1]:65371 Closing
+[Mon Dec 21 15:27:09 2026] [::1]:65372 Accepted
+[Mon Dec 21 15:27:09 2026] [::1]:65372 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 15:27:09 2026] [::1]:65372 Closing
+[Mon Dec 21 15:27:13 2026] [::1]:65375 Accepted
+[Mon Dec 21 15:27:14 2026] [::1]:65375 [200]: GET /listing
+[Mon Dec 21 15:27:14 2026] [::1]:65375 Closing
+[Mon Dec 21 15:27:14 2026] [::1]:65376 Accepted
+[Mon Dec 21 15:27:14 2026] [::1]:65376 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 15:27:14 2026] [::1]:65379 Accepted
+[Mon Dec 21 15:27:14 2026] [::1]:65376 Closing
+[Mon Dec 21 15:27:14 2026] [::1]:65379 [200]: GET /assets/app.css
+[Mon Dec 21 15:27:14 2026] [::1]:65379 Closing
+[Mon Dec 21 15:27:14 2026] [::1]:65380 Accepted
+[Mon Dec 21 15:27:14 2026] [::1]:65381 Accepted
+[Mon Dec 21 15:27:14 2026] [::1]:65380 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 15:27:14 2026] [::1]:65381 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 15:27:14 2026] [::1]:65380 Closing
+[Mon Dec 21 15:27:14 2026] [::1]:65381 Closing
+[Mon Dec 21 15:27:18 2026] [::1]:65384 Accepted
+[Mon Dec 21 15:27:18 2026] [::1]:65384 [200]: GET /settings/team
+[Mon Dec 21 15:27:18 2026] [::1]:65384 Closing
+[Mon Dec 21 15:27:18 2026] [::1]:65385 Accepted
+[Mon Dec 21 15:27:18 2026] [::1]:65385 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 15:27:18 2026] [::1]:65385 Closing
+[Mon Dec 21 15:27:18 2026] [::1]:65388 Accepted
+[Mon Dec 21 15:27:18 2026] [::1]:65388 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 15:27:18 2026] [::1]:65388 Closing
+[Mon Dec 21 15:27:18 2026] [::1]:65389 Accepted
+[Mon Dec 21 15:27:18 2026] [::1]:65389 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 15:27:18 2026] [::1]:65389 Closing
+[Mon Dec 21 15:27:39 2026] [::1]:65399 Accepted
+[Mon Dec 21 15:27:39 2026] [::1]:65399 [200]: GET /dashboard
+[Mon Dec 21 15:27:39 2026] [::1]:65399 Closing
+[Mon Dec 21 15:27:39 2026] [::1]:65400 Accepted
+[Mon Dec 21 15:27:39 2026] [::1]:65400 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 15:27:39 2026] [::1]:65400 Closing
+[Mon Dec 21 15:27:39 2026] [::1]:65403 Accepted
+[Mon Dec 21 15:27:39 2026] [::1]:65403 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 15:27:39 2026] [::1]:65403 Closing
+[Mon Dec 21 15:27:39 2026] [::1]:65404 Accepted
+[Mon Dec 21 15:27:39 2026] [::1]:65404 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 15:27:39 2026] [::1]:65404 Closing
+[Mon Dec 21 15:27:55 2026] [::1]:65417 Accepted
+[Mon Dec 21 15:27:55 2026] [::1]:65417 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:27:55 2026] [::1]:65417 Closing
+[Mon Dec 21 15:28:03 2026] [::1]:65431 Accepted
+[Mon Dec 21 15:28:03 2026] [::1]:65431 [200]: GET /dashboard
+[Mon Dec 21 15:28:03 2026] [::1]:65431 Closing
+[Mon Dec 21 15:28:03 2026] [::1]:65432 Accepted
+[Mon Dec 21 15:28:03 2026] [::1]:65432 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 15:28:03 2026] [::1]:65432 Closing
+[Mon Dec 21 15:28:03 2026] [::1]:65435 Accepted
+[Mon Dec 21 15:28:03 2026] [::1]:65436 Accepted
+[Mon Dec 21 15:28:03 2026] [::1]:65435 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 15:28:03 2026] [::1]:65436 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 15:28:03 2026] [::1]:65435 Closing
+[Mon Dec 21 15:28:03 2026] [::1]:65436 Closing
+[Mon Dec 21 15:28:19 2026] [::1]:65446 Accepted
+[Mon Dec 21 15:28:19 2026] [::1]:65446 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:28:19 2026] [::1]:65446 Closing
+[Mon Dec 21 15:28:34 2026] [::1]:65461 Accepted
+[Mon Dec 21 15:28:34 2026] [::1]:65461 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:28:34 2026] [::1]:65461 Closing
+[Mon Dec 21 15:28:49 2026] [::1]:65471 Accepted
+[Mon Dec 21 15:28:49 2026] [::1]:65471 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:28:49 2026] [::1]:65471 Closing
+[Mon Dec 21 15:28:59 2026] [::1]:65485 Accepted
+[Mon Dec 21 15:28:59 2026] [::1]:65485 [200]: GET /dashboard
+[Mon Dec 21 15:28:59 2026] [::1]:65485 Closing
+[Mon Dec 21 15:28:59 2026] [::1]:65486 Accepted
+[Mon Dec 21 15:28:59 2026] [::1]:65486 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 15:28:59 2026] [::1]:65486 Closing
+[Mon Dec 21 15:28:59 2026] [::1]:65489 Accepted
+[Mon Dec 21 15:28:59 2026] [::1]:65489 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 15:28:59 2026] [::1]:65489 Closing
+[Mon Dec 21 15:28:59 2026] [::1]:65490 Accepted
+[Mon Dec 21 15:28:59 2026] [::1]:65490 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 15:28:59 2026] [::1]:65490 Closing
+[Mon Dec 21 15:29:14 2026] [::1]:65499 Accepted
+[Mon Dec 21 15:29:15 2026] [::1]:65499 [200]: GET /subscription
+[Mon Dec 21 15:29:15 2026] [::1]:65499 Closing
+[Mon Dec 21 15:29:15 2026] [::1]:65500 Accepted
+[Mon Dec 21 15:29:15 2026] [::1]:65500 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:29:15 2026] [::1]:65500 Closing
+[Mon Dec 21 15:29:15 2026] [::1]:65503 Accepted
+[Mon Dec 21 15:29:15 2026] [::1]:65504 Accepted
+[Mon Dec 21 15:29:15 2026] [::1]:65503 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 15:29:15 2026] [::1]:65505 Accepted
+[Mon Dec 21 15:29:15 2026] [::1]:65504 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 15:29:15 2026] [::1]:65505 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 15:29:15 2026] [::1]:65503 Closing
+[Mon Dec 21 15:29:15 2026] [::1]:65504 Closing
+[Mon Dec 21 15:29:15 2026] [::1]:65505 Closing
+[Mon Dec 21 15:29:26 2026] [::1]:65513 Accepted
+[Mon Dec 21 15:29:26 2026] [::1]:65513 [302]: POST /subscription/checkout
+[Mon Dec 21 15:29:26 2026] [::1]:65513 Closing
+[Mon Dec 21 15:29:26 2026] [::1]:65514 Accepted
+[Mon Dec 21 15:29:27 2026] [::1]:65514 [302]: GET /onboarding/billing/razorpay-return?simulated=1
+[Mon Dec 21 15:29:27 2026] [::1]:65514 Closing
+[Mon Dec 21 15:29:27 2026] [::1]:65519 Accepted
+[Mon Dec 21 15:29:27 2026] [::1]:65519 [302]: GET /settings?tab=subscription&paid=1
+[Mon Dec 21 15:29:27 2026] [::1]:65519 Closing
+[Mon Dec 21 15:29:27 2026] [::1]:65522 Accepted
+[Mon Dec 21 15:29:28 2026] [::1]:65522 [200]: GET /subscription
+[Mon Dec 21 15:29:28 2026] [::1]:65522 Closing
+[Mon Dec 21 15:29:28 2026] [::1]:65526 Accepted
+[Mon Dec 21 15:29:28 2026] [::1]:65526 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 15:29:28 2026] [::1]:65526 Closing
+[Mon Dec 21 15:29:28 2026] [::1]:65527 Accepted
+[Mon Dec 21 15:29:28 2026] [::1]:65527 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 15:29:28 2026] [::1]:65527 Closing
+[Mon Dec 21 15:29:28 2026] [::1]:65528 Accepted
+[Mon Dec 21 15:29:28 2026] [::1]:65528 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 15:29:28 2026] [::1]:65528 Closing
+[Mon Dec 21 15:30:10 2026] [::1]:49177 Accepted
+[Mon Dec 21 15:30:11 2026] [::1]:49177 [200]: GET /subscription
+[Mon Dec 21 15:30:11 2026] [::1]:49177 Closing
+[Mon Dec 21 15:30:11 2026] [::1]:49178 Accepted
+[Mon Dec 21 15:30:11 2026] [::1]:49178 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 15:30:11 2026] [::1]:49178 Closing
+[Mon Dec 21 15:30:11 2026] [::1]:49182 Accepted
+[Mon Dec 21 15:30:11 2026] [::1]:49182 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 15:30:11 2026] [::1]:49182 Closing
+[Mon Dec 21 15:30:11 2026] [::1]:49183 Accepted
+[Mon Dec 21 15:30:11 2026] [::1]:49183 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 15:30:11 2026] [::1]:49183 Closing
+[Mon Dec 21 15:31:13 2026] [::1]:49222 Accepted
+[Mon Dec 21 15:31:14 2026] [::1]:49222 [302]: POST /subscription/checkout
+[Mon Dec 21 15:31:14 2026] [::1]:49222 Closing
+[Mon Dec 21 15:31:14 2026] [::1]:49223 Accepted
+[Mon Dec 21 15:31:14 2026] [::1]:49223 [302]: GET /onboarding/billing/razorpay-return?simulated=1
+[Mon Dec 21 15:31:14 2026] [::1]:49223 Closing
+[Mon Dec 21 15:31:14 2026] [::1]:49229 Accepted
+[Mon Dec 21 15:31:15 2026] [::1]:49229 [302]: GET /settings?tab=subscription&paid=1
+[Mon Dec 21 15:31:15 2026] [::1]:49229 Closing
+[Mon Dec 21 15:31:15 2026] [::1]:49232 Accepted
+[Mon Dec 21 15:31:16 2026] [::1]:49232 [200]: GET /subscription
+[Mon Dec 21 15:31:16 2026] [::1]:49232 Closing
+[Mon Dec 21 15:31:16 2026] [::1]:49235 Accepted
+[Mon Dec 21 15:31:16 2026] [::1]:49235 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 15:31:16 2026] [::1]:49235 Closing
+[Mon Dec 21 15:31:16 2026] [::1]:49236 Accepted
+[Mon Dec 21 15:31:16 2026] [::1]:49236 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 15:31:16 2026] [::1]:49236 Closing
+[Mon Dec 21 15:31:16 2026] [::1]:49237 Accepted
+[Mon Dec 21 15:31:16 2026] [::1]:49237 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 15:31:16 2026] [::1]:49237 Closing
+[Wed Jan 21 15:32:17 2026] [::1]:49280 Accepted
+[Wed Jan 21 15:32:17 2026] [::1]:49280 [302]: GET /subscription
+[Wed Jan 21 15:32:17 2026] [::1]:49280 Closing
+[Wed Jan 21 15:32:17 2026] [::1]:49281 Accepted
+[Wed Jan 21 15:32:18 2026] [::1]:49281 [200]: GET /login?next=%2Fsubscription
+[Wed Jan 21 15:32:18 2026] [::1]:49281 Closing
+[Wed Jan 21 15:32:18 2026] [::1]:49285 Accepted
+[Wed Jan 21 15:32:18 2026] [::1]:49285 [200]: GET /assets/app.css
+[Wed Jan 21 15:32:18 2026] [::1]:49286 Accepted
+[Wed Jan 21 15:32:18 2026] [::1]:49285 Closing
+[Wed Jan 21 15:32:18 2026] [::1]:49286 [200]: GET /assets/alpine.min.js
+[Wed Jan 21 15:32:18 2026] [::1]:49286 Closing
+[Wed Jan 21 15:32:18 2026] [::1]:49288 Accepted
+[Wed Jan 21 15:32:18 2026] [::1]:49288 [404]: GET /favicon.ico - No such file or directory
+[Wed Jan 21 15:32:18 2026] [::1]:49288 Closing
+[Wed Jan 21 15:33:07 2026] [::1]:49379 Accepted
+[Wed Jan 21 15:33:07 2026] [::1]:49379 [200]: GET /login?next=%2Fsubscription
+[Wed Jan 21 15:33:07 2026] [::1]:49379 Closing
+[Wed Jan 21 15:33:07 2026] [::1]:49380 Accepted
+[Wed Jan 21 15:33:07 2026] [::1]:49380 [200]: GET /assets/app.css
+[Wed Jan 21 15:33:07 2026] [::1]:49380 Closing
+[Wed Jan 21 15:33:07 2026] [::1]:49385 Accepted
+[Wed Jan 21 15:33:07 2026] [::1]:49385 [200]: GET /assets/alpine.min.js
+[Wed Jan 21 15:33:07 2026] [::1]:49385 Closing
+[Wed Jan 21 15:33:11 2026] [::1]:49392 Accepted
+[Wed Jan 21 15:33:12 2026] [::1]:49392 [200]: GET /login?next=%2Fsubscription
+[Wed Jan 21 15:33:12 2026] [::1]:49392 Closing
+[Wed Jan 21 15:33:12 2026] [::1]:49393 Accepted
+[Wed Jan 21 15:33:12 2026] [::1]:49393 [200]: GET /assets/app.css
+[Wed Jan 21 15:33:12 2026] [::1]:49393 Closing
+[Wed Jan 21 15:33:12 2026] [::1]:49396 Accepted
+[Wed Jan 21 15:33:12 2026] [::1]:49396 [200]: GET /assets/alpine.min.js
+[Wed Jan 21 15:33:12 2026] [::1]:49396 Closing
+[Wed Jan 21 15:33:16 2026] [::1]:49408 Accepted
+[Wed Jan 21 15:33:17 2026] [::1]:49408 [422]: POST /login
+[Wed Jan 21 15:33:17 2026] [::1]:49408 Closing
+[Wed Jan 21 15:33:17 2026] [::1]:49409 Accepted
+[Wed Jan 21 15:33:17 2026] [::1]:49409 [200]: GET /assets/app.css
+[Wed Jan 21 15:33:17 2026] [::1]:49409 Closing
+[Wed Jan 21 15:33:17 2026] [::1]:49412 Accepted
+[Wed Jan 21 15:33:17 2026] [::1]:49412 [200]: GET /assets/alpine.min.js
+[Wed Jan 21 15:33:17 2026] [::1]:49412 Closing
+[Mon Dec 21 15:34:31 2026] [::1]:49619 Accepted
+[Mon Dec 21 15:34:32 2026] [::1]:49619 [422]: POST /login
+[Mon Dec 21 15:34:32 2026] [::1]:49619 Closing
+[Mon Dec 21 15:34:32 2026] [::1]:49620 Accepted
+[Mon Dec 21 15:34:32 2026] [::1]:49620 [200]: GET /assets/app.css
+[Mon Dec 21 15:34:32 2026] [::1]:49620 Closing
+[Mon Dec 21 15:34:32 2026] [::1]:49626 Accepted
+[Mon Dec 21 15:34:32 2026] [::1]:49626 [200]: GET /assets/alpine.min.js
+[Mon Dec 21 15:34:32 2026] [::1]:49626 Closing
+[Mon Dec 21 15:34:35 2026] [::1]:49647 Accepted
+[Mon Dec 21 15:34:36 2026] [::1]:49647 [422]: POST /login
+[Mon Dec 21 15:34:36 2026] [::1]:49647 Closing
+[Mon Dec 21 15:34:36 2026] [::1]:49648 Accepted
+[Mon Dec 21 15:34:36 2026] [::1]:49648 [200]: GET /assets/app.css
+[Mon Dec 21 15:34:36 2026] [::1]:49648 Closing
+[Mon Dec 21 15:34:36 2026] [::1]:49651 Accepted
+[Mon Dec 21 15:34:36 2026] [::1]:49651 [200]: GET /assets/alpine.min.js
+[Mon Dec 21 15:34:36 2026] [::1]:49651 Closing
+[Mon Dec 21 15:38:18 2026] [::1]:49866 Accepted
+[Mon Dec 21 15:38:18 2026] [::1]:49866 [404]: GET /admin
+[Mon Dec 21 15:38:18 2026] [::1]:49866 Closing
+[Mon Dec 21 15:38:18 2026] [::1]:49867 Accepted
+[Mon Dec 21 15:38:39 2026] [::1]:49867 [200]: GET /admin/login
+[Mon Dec 21 15:38:39 2026] [::1]:49867 Closing
+[Mon Dec 21 15:38:39 2026] [::1]:49881 Accepted
+[Mon Dec 21 15:39:42 2026] [::1]:49881 Closed without sending a request; it was probably just an unused speculative preconnection
+[Mon Dec 21 15:39:42 2026] [::1]:49881 Closing
+[Mon Dec 21 15:39:42 2026] [::1]:49954 Accepted
+[Mon Dec 21 15:39:42 2026] [::1]:49955 Accepted
+[Mon Dec 21 15:39:44 2026] [::1]:49954 [200]: GET /login?next=%2Fsubscription
+[Mon Dec 21 15:39:44 2026] [::1]:49954 Closing
+[Mon Dec 21 15:39:45 2026] [::1]:49959 Accepted
+[Mon Dec 21 15:39:45 2026] [::1]:49955 [200]: GET /login?next=%2Fsubscription
+[Mon Dec 21 15:39:45 2026] [::1]:49955 Closing
+[Mon Dec 21 15:39:46 2026] [::1]:49964 Accepted
+[Mon Dec 21 15:39:46 2026] [::1]:49959 [200]: GET /login?next=%2Fsubscription
+[Mon Dec 21 15:39:46 2026] [::1]:49959 Closing
+[Mon Dec 21 15:39:47 2026] [::1]:49964 [200]: GET /dashboard
+[Mon Dec 21 15:39:47 2026] [::1]:49964 Closing
+[Mon Dec 21 15:39:47 2026] [::1]:49967 Accepted
+[Mon Dec 21 15:39:53 2026] [::1]:49967 [200]: GET /dashboard
+[Mon Dec 21 15:39:53 2026] [::1]:49967 Closing
+[Mon Dec 21 15:39:53 2026] [::1]:49973 Accepted
+[Mon Dec 21 15:39:53 2026] [::1]:49973 [200]: GET /assets/app.css?v=1797248698
+[Mon Dec 21 15:39:53 2026] [::1]:49973 Closing
+[Mon Dec 21 15:39:53 2026] [::1]:49977 Accepted
+[Mon Dec 21 15:39:53 2026] [::1]:49977 [200]: GET /assets/alpine-collapse.min.js?v=1797248698
+[Mon Dec 21 15:39:53 2026] [::1]:49977 Closing
+[Mon Dec 21 15:39:53 2026] [::1]:49978 Accepted
+[Mon Dec 21 15:39:53 2026] [::1]:49978 [200]: GET /assets/alpine.min.js?v=1797248698
+[Mon Dec 21 15:39:53 2026] [::1]:49978 Closing
+[Mon Dec 21 15:40:09 2026] [::1]:49998 Accepted
+[Mon Dec 21 15:40:09 2026] [::1]:49998 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:40:09 2026] [::1]:49998 Closing
+[Mon Dec 21 15:40:24 2026] [::1]:50030 Accepted
+[Mon Dec 21 15:40:24 2026] [::1]:50030 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:40:24 2026] [::1]:50030 Closing
+[Mon Dec 21 15:40:39 2026] [::1]:50090 Accepted
+[Mon Dec 21 15:40:39 2026] [::1]:50090 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:40:39 2026] [::1]:50090 Closing
+[Mon Dec 21 15:40:54 2026] [::1]:50127 Accepted
+[Mon Dec 21 15:40:54 2026] [::1]:50127 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:40:54 2026] [::1]:50127 Closing
+[Mon Dec 21 15:41:09 2026] [::1]:50145 Accepted
+[Mon Dec 21 15:41:09 2026] [::1]:50145 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:41:09 2026] [::1]:50145 Closing
+[Mon Dec 21 15:41:24 2026] [::1]:50183 Accepted
+[Mon Dec 21 15:41:24 2026] [::1]:50183 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:41:24 2026] [::1]:50183 Closing
+[Mon Dec 21 15:41:39 2026] [::1]:50193 Accepted
+[Mon Dec 21 15:41:39 2026] [::1]:50193 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:41:39 2026] [::1]:50193 Closing
+[Mon Dec 21 15:41:54 2026] [::1]:50203 Accepted
+[Mon Dec 21 15:41:54 2026] [::1]:50203 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:41:54 2026] [::1]:50203 Closing
+[Mon Dec 21 15:42:55 2026] [::1]:50362 Accepted
+[Mon Dec 21 15:42:55 2026] [::1]:50362 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:42:55 2026] [::1]:50362 Closing
+[Mon Dec 21 15:43:56 2026] [::1]:50426 Accepted
+[Mon Dec 21 15:43:56 2026] [::1]:50426 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:43:56 2026] [::1]:50426 Closing
+[Mon Dec 21 15:44:57 2026] [::1]:50466 Accepted
+[Mon Dec 21 15:44:57 2026] [::1]:50466 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:44:57 2026] [::1]:50466 Closing
+[Mon Dec 21 15:45:58 2026] [::1]:50532 Accepted
+[Mon Dec 21 15:45:58 2026] [::1]:50532 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:45:58 2026] [::1]:50532 Closing
+[Mon Dec 21 15:46:59 2026] [::1]:50594 Accepted
+[Mon Dec 21 15:46:59 2026] [::1]:50594 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:46:59 2026] [::1]:50594 Closing
+[Mon Dec 21 15:48:00 2026] [::1]:50688 Accepted
+[Mon Dec 21 15:48:00 2026] [::1]:50688 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:48:00 2026] [::1]:50688 Closing
+[Mon Dec 21 15:49:01 2026] [::1]:50733 Accepted
+[Mon Dec 21 15:49:01 2026] [::1]:50733 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:49:01 2026] [::1]:50733 Closing
+[Mon Dec 21 15:49:55 2026] [::1]:50805 Accepted
+[Mon Dec 21 15:49:55 2026] [::1]:50805 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:49:55 2026] [::1]:50805 Closing
+[Mon Dec 21 15:50:09 2026] [::1]:50822 Accepted
+[Mon Dec 21 15:50:09 2026] [::1]:50822 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:50:09 2026] [::1]:50822 Closing
+[Mon Dec 21 15:50:24 2026] [::1]:50834 Accepted
+[Mon Dec 21 15:50:24 2026] [::1]:50834 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:50:24 2026] [::1]:50834 Closing
+[Mon Dec 21 15:50:39 2026] [::1]:50847 Accepted
+[Mon Dec 21 15:50:39 2026] [::1]:50847 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:50:39 2026] [::1]:50847 Closing
+[Mon Dec 21 15:50:54 2026] [::1]:50860 Accepted
+[Mon Dec 21 15:50:54 2026] [::1]:50860 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:50:54 2026] [::1]:50860 Closing
+[Mon Dec 21 15:51:41 2026] [::1]:50971 Accepted
+[Mon Dec 21 15:51:41 2026] [::1]:50971 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:51:41 2026] [::1]:50971 Closing
+[Mon Dec 21 15:51:54 2026] [::1]:50997 Accepted
+[Mon Dec 21 15:51:54 2026] [::1]:50997 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:51:54 2026] [::1]:50997 Closing
+[Mon Dec 21 15:52:09 2026] [::1]:51011 Accepted
+[Mon Dec 21 15:52:09 2026] [::1]:51011 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:52:09 2026] [::1]:51011 Closing
+[Mon Dec 21 15:52:24 2026] [::1]:51025 Accepted
+[Mon Dec 21 15:52:24 2026] [::1]:51025 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:52:24 2026] [::1]:51025 Closing
+[Mon Dec 21 15:52:39 2026] [::1]:51039 Accepted
+[Mon Dec 21 15:52:39 2026] [::1]:51039 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:52:39 2026] [::1]:51039 Closing
+[Mon Dec 21 15:53:04 2026] [::1]:51062 Accepted
+[Mon Dec 21 15:53:04 2026] [::1]:51062 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:53:04 2026] [::1]:51062 Closing
+[Mon Dec 21 15:54:04 2026] [::1]:51161 Accepted
+[Mon Dec 21 15:54:04 2026] [::1]:51161 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:54:04 2026] [::1]:51161 Closing
+[Mon Dec 21 15:55:04 2026] [::1]:51207 Accepted
+[Mon Dec 21 15:55:04 2026] [::1]:51207 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:55:04 2026] [::1]:51207 Closing
+[Mon Dec 21 15:55:32 2026] [::1]:51226 Accepted
+[Mon Dec 21 15:55:32 2026] [::1]:51226 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:55:32 2026] [::1]:51226 Closing
+[Mon Dec 21 15:55:38 2026] [::1]:51233 Accepted
+[Mon Dec 21 15:55:39 2026] [::1]:51233 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:55:39 2026] [::1]:51233 Closing
+[Mon Dec 21 15:55:53 2026] [::1]:51246 Accepted
+[Mon Dec 21 15:55:54 2026] [::1]:51246 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:55:54 2026] [::1]:51246 Closing
+[Mon Dec 21 15:56:08 2026] [::1]:51257 Accepted
+[Mon Dec 21 15:56:09 2026] [::1]:51257 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:56:09 2026] [::1]:51257 Closing
+[Mon Dec 21 15:56:23 2026] [::1]:51274 Accepted
+[Mon Dec 21 15:56:24 2026] [::1]:51274 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:56:24 2026] [::1]:51274 Closing
+[Mon Dec 21 15:56:38 2026] [::1]:51288 Accepted
+[Mon Dec 21 15:56:39 2026] [::1]:51288 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:56:39 2026] [::1]:51288 Closing
+[Mon Dec 21 15:56:53 2026] [::1]:51303 Accepted
+[Mon Dec 21 15:56:54 2026] [::1]:51303 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:56:54 2026] [::1]:51303 Closing
+[Mon Dec 21 15:57:08 2026] [::1]:51322 Accepted
+[Mon Dec 21 15:57:09 2026] [::1]:51322 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:57:09 2026] [::1]:51322 Closing
+[Mon Dec 21 15:57:23 2026] [::1]:51338 Accepted
+[Mon Dec 21 15:57:24 2026] [::1]:51338 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:57:24 2026] [::1]:51338 Closing
+[Mon Dec 21 15:57:39 2026] [::1]:51349 Accepted
+[Mon Dec 21 15:57:40 2026] [::1]:51349 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:57:40 2026] [::1]:51349 Closing
+[Mon Dec 21 15:57:54 2026] [::1]:51369 Accepted
+[Mon Dec 21 15:57:55 2026] [::1]:51369 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:57:55 2026] [::1]:51369 Closing
+[Mon Dec 21 15:58:09 2026] [::1]:51384 Accepted
+[Mon Dec 21 15:58:10 2026] [::1]:51384 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:58:10 2026] [::1]:51384 Closing
+[Mon Dec 21 15:58:24 2026] [::1]:51399 Accepted
+[Mon Dec 21 15:58:25 2026] [::1]:51399 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:58:25 2026] [::1]:51399 Closing
+[Mon Dec 21 15:58:39 2026] [::1]:51411 Accepted
+[Mon Dec 21 15:58:40 2026] [::1]:51411 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:58:40 2026] [::1]:51411 Closing
+[Mon Dec 21 15:59:04 2026] [::1]:51440 Accepted
+[Mon Dec 21 15:59:05 2026] [::1]:51440 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 15:59:05 2026] [::1]:51440 Closing
+[Mon Dec 21 16:00:04 2026] [::1]:51483 Accepted
+[Mon Dec 21 16:00:05 2026] [::1]:51483 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:00:05 2026] [::1]:51483 Closing
+[Mon Dec 21 16:01:04 2026] [::1]:51551 Accepted
+[Mon Dec 21 16:01:05 2026] [::1]:51551 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:01:05 2026] [::1]:51551 Closing
+[Mon Dec 21 16:01:31 2026] [::1]:51588 Accepted
+[Mon Dec 21 16:01:32 2026] [::1]:51588 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:01:32 2026] [::1]:51588 Closing
+[Mon Dec 21 16:01:39 2026] [::1]:51600 Accepted
+[Mon Dec 21 16:01:40 2026] [::1]:51600 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:01:40 2026] [::1]:51600 Closing
+[Mon Dec 21 16:01:54 2026] [::1]:51626 Accepted
+[Mon Dec 21 16:01:55 2026] [::1]:51626 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:01:55 2026] [::1]:51626 Closing
+[Mon Dec 21 16:02:09 2026] [::1]:51641 Accepted
+[Mon Dec 21 16:02:10 2026] [::1]:51641 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:02:10 2026] [::1]:51641 Closing
+[Mon Dec 21 16:02:24 2026] [::1]:51657 Accepted
+[Mon Dec 21 16:02:25 2026] [::1]:51657 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:02:25 2026] [::1]:51657 Closing
+[Mon Dec 21 16:03:04 2026] [::1]:51705 Accepted
+[Mon Dec 21 16:03:05 2026] [::1]:51705 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:03:05 2026] [::1]:51705 Closing
+[Mon Dec 21 16:04:04 2026] [::1]:51768 Accepted
+[Mon Dec 21 16:04:05 2026] [::1]:51768 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:04:05 2026] [::1]:51768 Closing
+[Mon Dec 21 16:05:04 2026] [::1]:51827 Accepted
+[Mon Dec 21 16:05:05 2026] [::1]:51827 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:05:05 2026] [::1]:51827 Closing
+[Mon Dec 21 16:05:58 2026] [::1]:51911 Accepted
+[Mon Dec 21 16:05:58 2026] [::1]:51911 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:05:58 2026] [::1]:51911 Closing
+[Mon Dec 21 16:06:09 2026] [::1]:51945 Accepted
+[Mon Dec 21 16:06:10 2026] [::1]:51945 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:06:10 2026] [::1]:51945 Closing
+[Mon Dec 21 16:06:24 2026] [::1]:51969 Accepted
+[Mon Dec 21 16:06:25 2026] [::1]:51969 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:06:25 2026] [::1]:51969 Closing
+[Mon Dec 21 16:06:39 2026] [::1]:51985 Accepted
+[Mon Dec 21 16:06:40 2026] [::1]:51985 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:06:40 2026] [::1]:51985 Closing
+[Mon Dec 21 16:06:54 2026] [::1]:52007 Accepted
+[Mon Dec 21 16:06:55 2026] [::1]:52007 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:06:55 2026] [::1]:52007 Closing
+[Mon Dec 21 16:07:17 2026] [::1]:52022 Accepted
+[Mon Dec 21 16:07:18 2026] [::1]:52022 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:07:18 2026] [::1]:52022 Closing
+[Mon Dec 21 16:07:24 2026] [::1]:52031 Accepted
+[Mon Dec 21 16:07:25 2026] [::1]:52031 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:07:25 2026] [::1]:52031 Closing
+[Mon Dec 21 16:07:39 2026] [::1]:52065 Accepted
+[Mon Dec 21 16:07:40 2026] [::1]:52065 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:07:40 2026] [::1]:52065 Closing
+[Mon Dec 21 16:07:54 2026] [::1]:52088 Accepted
+[Mon Dec 21 16:07:55 2026] [::1]:52088 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:07:55 2026] [::1]:52088 Closing
+[Mon Dec 21 16:08:09 2026] [::1]:52126 Accepted
+[Mon Dec 21 16:08:10 2026] [::1]:52126 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:08:10 2026] [::1]:52126 Closing
+[Mon Dec 21 16:09:04 2026] [::1]:52208 Accepted
+[Mon Dec 21 16:09:05 2026] [::1]:52208 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:09:05 2026] [::1]:52208 Closing
+[Mon Dec 21 16:09:30 2026] [::1]:52249 Accepted
+[Mon Dec 21 16:09:31 2026] [::1]:52249 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:09:31 2026] [::1]:52249 Closing
+[Mon Dec 21 16:09:39 2026] [::1]:52264 Accepted
+[Mon Dec 21 16:09:40 2026] [::1]:52264 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:09:40 2026] [::1]:52264 Closing
+[Mon Dec 21 16:09:54 2026] [::1]:52292 Accepted
+[Mon Dec 21 16:09:55 2026] [::1]:52292 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:09:55 2026] [::1]:52292 Closing
+[Mon Dec 21 16:10:09 2026] [::1]:52305 Accepted
+[Mon Dec 21 16:10:10 2026] [::1]:52305 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:10:10 2026] [::1]:52305 Closing
+[Mon Dec 21 16:10:24 2026] [::1]:52328 Accepted
+[Mon Dec 21 16:10:25 2026] [::1]:52328 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:10:25 2026] [::1]:52328 Closing
+[Mon Dec 21 16:10:39 2026] [::1]:52345 Accepted
+[Mon Dec 21 16:10:40 2026] [::1]:52345 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:10:40 2026] [::1]:52345 Closing
+[Mon Dec 21 16:10:54 2026] [::1]:52359 Accepted
+[Mon Dec 21 16:10:55 2026] [::1]:52359 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:10:55 2026] [::1]:52359 Closing
+[Mon Dec 21 16:11:09 2026] [::1]:52382 Accepted
+[Mon Dec 21 16:11:10 2026] [::1]:52382 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:11:10 2026] [::1]:52382 Closing
+[Mon Dec 21 16:11:24 2026] [::1]:52394 Accepted
+[Mon Dec 21 16:11:25 2026] [::1]:52394 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:11:25 2026] [::1]:52394 Closing
+[Mon Dec 21 16:11:39 2026] [::1]:52456 Accepted
+[Mon Dec 21 16:11:40 2026] [::1]:52456 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:11:40 2026] [::1]:52456 Closing
+[Mon Dec 21 16:12:04 2026] [::1]:52491 Accepted
+[Mon Dec 21 16:12:05 2026] [::1]:52491 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:12:05 2026] [::1]:52491 Closing
+[Mon Dec 21 16:13:04 2026] [::1]:52572 Accepted
+[Mon Dec 21 16:13:05 2026] [::1]:52572 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:13:05 2026] [::1]:52572 Closing
+[Mon Dec 21 16:14:04 2026] [::1]:52652 Accepted
+[Mon Dec 21 16:14:05 2026] [::1]:52652 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:14:05 2026] [::1]:52652 Closing
+[Mon Dec 21 16:15:04 2026] [::1]:52695 Accepted
+[Mon Dec 21 16:15:05 2026] [::1]:52695 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:15:05 2026] [::1]:52695 Closing
+[Mon Dec 21 16:16:04 2026] [::1]:52799 Accepted
+[Mon Dec 21 16:16:05 2026] [::1]:52799 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:16:05 2026] [::1]:52799 Closing
+[Mon Dec 21 16:17:04 2026] [::1]:52867 Accepted
+[Mon Dec 21 16:17:05 2026] [::1]:52867 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:17:05 2026] [::1]:52867 Closing
+[Mon Dec 21 16:17:09 2026] [::1]:52874 Accepted
+[Mon Dec 21 16:17:09 2026] [::1]:52874 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:17:09 2026] [::1]:52874 Closing
+[Mon Dec 21 16:17:24 2026] [::1]:52890 Accepted
+[Mon Dec 21 16:17:25 2026] [::1]:52890 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:17:25 2026] [::1]:52890 Closing
+[Mon Dec 21 16:17:39 2026] [::1]:52910 Accepted
+[Mon Dec 21 16:17:39 2026] [::1]:52910 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:17:39 2026] [::1]:52910 Closing
+[Mon Dec 21 16:17:54 2026] [::1]:52923 Accepted
+[Mon Dec 21 16:17:55 2026] [::1]:52923 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:17:55 2026] [::1]:52923 Closing
+[Mon Dec 21 16:18:09 2026] [::1]:52948 Accepted
+[Mon Dec 21 16:18:10 2026] [::1]:52948 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:18:10 2026] [::1]:52948 Closing
+[Mon Dec 21 16:18:24 2026] [::1]:52958 Accepted
+[Mon Dec 21 16:18:25 2026] [::1]:52958 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:18:25 2026] [::1]:52958 Closing
+[Mon Dec 21 16:18:39 2026] [::1]:52969 Accepted
+[Mon Dec 21 16:18:40 2026] [::1]:52969 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:18:40 2026] [::1]:52969 Closing
+[Mon Dec 21 16:19:04 2026] [::1]:52986 Accepted
+[Mon Dec 21 16:19:05 2026] [::1]:52986 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:19:05 2026] [::1]:52986 Closing
+[Mon Dec 21 16:20:04 2026] [::1]:53063 Accepted
+[Mon Dec 21 16:20:05 2026] [::1]:53063 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:20:05 2026] [::1]:53063 Closing
+[Mon Dec 21 16:21:04 2026] [::1]:53124 Accepted
+[Mon Dec 21 16:21:05 2026] [::1]:53124 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:21:05 2026] [::1]:53124 Closing
+[Mon Dec 21 16:22:04 2026] [::1]:53175 Accepted
+[Mon Dec 21 16:22:05 2026] [::1]:53175 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:22:05 2026] [::1]:53175 Closing
+[Mon Dec 21 16:23:04 2026] [::1]:53224 Accepted
+[Mon Dec 21 16:23:05 2026] [::1]:53224 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:23:05 2026] [::1]:53224 Closing
+[Mon Dec 21 16:24:04 2026] [::1]:53276 Accepted
+[Mon Dec 21 16:24:05 2026] [::1]:53276 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:24:05 2026] [::1]:53276 Closing
+[Mon Dec 21 16:25:04 2026] [::1]:53397 Accepted
+[Mon Dec 21 16:25:05 2026] [::1]:53397 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:25:05 2026] [::1]:53397 Closing
+[Mon Dec 21 16:26:04 2026] [::1]:53451 Accepted
+[Mon Dec 21 16:26:05 2026] [::1]:53451 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:26:05 2026] [::1]:53451 Closing
+[Mon Dec 21 16:27:04 2026] [::1]:53488 Accepted
+[Mon Dec 21 16:27:05 2026] [::1]:53488 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:27:05 2026] [::1]:53488 Closing
+[Mon Dec 21 16:28:04 2026] [::1]:53526 Accepted
+[Mon Dec 21 16:28:05 2026] [::1]:53526 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:28:05 2026] [::1]:53526 Closing
+[Mon Dec 21 16:29:04 2026] [::1]:53589 Accepted
+[Mon Dec 21 16:29:05 2026] [::1]:53589 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:29:05 2026] [::1]:53589 Closing
+[Mon Dec 21 16:30:04 2026] [::1]:53677 Accepted
+[Mon Dec 21 16:30:05 2026] [::1]:53677 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:30:05 2026] [::1]:53677 Closing
+[Mon Dec 21 16:31:04 2026] [::1]:53715 Accepted
+[Mon Dec 21 16:31:05 2026] [::1]:53715 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:31:05 2026] [::1]:53715 Closing
+[Mon Dec 21 16:32:04 2026] [::1]:53780 Accepted
+[Mon Dec 21 16:32:05 2026] [::1]:53780 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:32:05 2026] [::1]:53780 Closing
+[Mon Dec 21 16:33:04 2026] [::1]:53833 Accepted
+[Mon Dec 21 16:33:05 2026] [::1]:53833 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:33:05 2026] [::1]:53833 Closing
+[Mon Dec 21 16:34:04 2026] [::1]:53913 Accepted
+[Mon Dec 21 16:34:05 2026] [::1]:53913 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:34:05 2026] [::1]:53913 Closing
+[Mon Dec 21 16:35:04 2026] [::1]:54193 Accepted
+[Mon Dec 21 16:35:05 2026] [::1]:54193 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:35:05 2026] [::1]:54193 Closing
+[Mon Dec 21 16:36:04 2026] [::1]:54259 Accepted
+[Mon Dec 21 16:36:05 2026] [::1]:54259 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:36:05 2026] [::1]:54259 Closing
+[Mon Dec 21 16:37:04 2026] [::1]:54292 Accepted
+[Mon Dec 21 16:37:05 2026] [::1]:54292 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:37:05 2026] [::1]:54292 Closing
+[Mon Dec 21 16:38:04 2026] [::1]:54321 Accepted
+[Mon Dec 21 16:38:05 2026] [::1]:54321 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:38:05 2026] [::1]:54321 Closing
+[Mon Dec 21 16:39:04 2026] [::1]:54361 Accepted
+[Mon Dec 21 16:39:04 2026] [::1]:54361 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:39:04 2026] [::1]:54361 Closing
+[Mon Dec 21 16:39:09 2026] [::1]:54379 Accepted
+[Mon Dec 21 16:39:10 2026] [::1]:54379 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:39:10 2026] [::1]:54379 Closing
+[Mon Dec 21 16:39:24 2026] [::1]:54395 Accepted
+[Mon Dec 21 16:39:25 2026] [::1]:54395 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:39:25 2026] [::1]:54395 Closing
+[Mon Dec 21 16:39:39 2026] [::1]:54404 Accepted
+[Mon Dec 21 16:39:40 2026] [::1]:54404 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:39:40 2026] [::1]:54404 Closing
+[Mon Dec 21 16:39:54 2026] [::1]:54416 Accepted
+[Mon Dec 21 16:39:55 2026] [::1]:54416 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:39:55 2026] [::1]:54416 Closing
+[Mon Dec 21 16:40:55 2026] [::1]:54472 Accepted
+[Mon Dec 21 16:40:56 2026] [::1]:54472 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:40:56 2026] [::1]:54472 Closing
+[Mon Dec 21 16:41:25 2026] [::1]:54494 Accepted
+[Mon Dec 21 16:41:25 2026] [::1]:54494 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:41:25 2026] [::1]:54494 Closing
+[Mon Dec 21 16:41:39 2026] [::1]:54509 Accepted
+[Mon Dec 21 16:41:40 2026] [::1]:54509 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:41:40 2026] [::1]:54509 Closing
+[Mon Dec 21 16:41:54 2026] [::1]:54521 Accepted
+[Mon Dec 21 16:41:55 2026] [::1]:54521 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:41:55 2026] [::1]:54521 Closing
+[Mon Dec 21 16:42:09 2026] [::1]:54535 Accepted
+[Mon Dec 21 16:42:10 2026] [::1]:54535 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:42:10 2026] [::1]:54535 Closing
+[Mon Dec 21 16:42:24 2026] [::1]:54551 Accepted
+[Mon Dec 21 16:42:25 2026] [::1]:54551 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:42:25 2026] [::1]:54551 Closing
+[Mon Dec 21 16:42:39 2026] [::1]:54562 Accepted
+[Mon Dec 21 16:42:40 2026] [::1]:54562 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:42:40 2026] [::1]:54562 Closing
+[Mon Dec 21 16:43:04 2026] [::1]:54581 Accepted
+[Mon Dec 21 16:43:05 2026] [::1]:54581 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:43:05 2026] [::1]:54581 Closing
+[Mon Dec 21 16:44:04 2026] [::1]:54619 Accepted
+[Mon Dec 21 16:44:05 2026] [::1]:54619 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:44:05 2026] [::1]:54619 Closing
+[Mon Dec 21 16:45:04 2026] [::1]:54660 Accepted
+[Mon Dec 21 16:45:05 2026] [::1]:54660 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:45:05 2026] [::1]:54660 Closing
+[Mon Dec 21 16:46:04 2026] [::1]:54709 Accepted
+[Mon Dec 21 16:46:05 2026] [::1]:54709 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:46:05 2026] [::1]:54709 Closing
+[Mon Dec 21 16:47:04 2026] [::1]:54748 Accepted
+[Mon Dec 21 16:47:05 2026] [::1]:54748 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:47:05 2026] [::1]:54748 Closing
+[Mon Dec 21 16:48:04 2026] [::1]:54790 Accepted
+[Mon Dec 21 16:48:05 2026] [::1]:54790 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:48:05 2026] [::1]:54790 Closing
+[Mon Dec 21 16:49:04 2026] [::1]:54831 Accepted
+[Mon Dec 21 16:49:05 2026] [::1]:54831 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:49:05 2026] [::1]:54831 Closing
+[Mon Dec 21 16:50:04 2026] [::1]:54897 Accepted
+[Mon Dec 21 16:50:05 2026] [::1]:54897 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:50:05 2026] [::1]:54897 Closing
+[Mon Dec 21 16:51:04 2026] [::1]:54942 Accepted
+[Mon Dec 21 16:51:05 2026] [::1]:54942 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:51:05 2026] [::1]:54942 Closing
+[Mon Dec 21 16:52:04 2026] [::1]:55005 Accepted
+[Mon Dec 21 16:52:05 2026] [::1]:55005 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:52:05 2026] [::1]:55005 Closing
+[Mon Dec 21 16:53:04 2026] [::1]:55060 Accepted
+[Mon Dec 21 16:53:05 2026] [::1]:55060 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:53:05 2026] [::1]:55060 Closing
+[Mon Dec 21 16:54:04 2026] [::1]:55115 Accepted
+[Mon Dec 21 16:54:05 2026] [::1]:55115 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:54:05 2026] [::1]:55115 Closing
+[Mon Dec 21 16:55:05 2026] [::1]:55161 Accepted
+[Mon Dec 21 16:55:05 2026] [::1]:55161 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:55:05 2026] [::1]:55161 Closing
+[Mon Dec 21 16:55:13 2026] [::1]:55170 Accepted
+[Mon Dec 21 16:55:13 2026] [::1]:55170 [200]: GET /api/v1/dashboard/queue
+[Mon Dec 21 16:55:13 2026] [::1]:55170 Closing
+[Mon Dec 21 16:55:19 2026] [::1]:55180 Accepted
+[Mon Dec 21 16:59:44 2026] [::1]:55180 Closed without sending a request; it was probably just an unused speculative preconnection
+[Mon Dec 21 16:59:44 2026] [::1]:55180 Closing
