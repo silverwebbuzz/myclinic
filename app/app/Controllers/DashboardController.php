@@ -27,6 +27,9 @@ final class DashboardController
             return Response::redirect(OnboardingService::resumeUrl($clinicId));
         }
 
+        // Set once by successful registration; consumed here so it never repeats.
+        $showWelcomeDemo = \App\Support\SessionFlash::pull('show_demo_video') === true;
+
         $config = OnboardingService::specialtyConfig($clinicId) ?? [];
         $stats = DashboardService::stats($clinicId);
         $today = self::todayAppointments($clinicId, $user);
@@ -55,6 +58,7 @@ final class DashboardController
             'isDirectoryListed' => (bool) ($clinic['is_directory_listed'] ?? false),
             'listingStatus' => \App\Services\DoctorClaimService::listingStatus($clinic),
             'followUps' => $followUps,
+            'showWelcomeDemo' => $showWelcomeDemo,
         ], 'Dashboard'));
     }
 

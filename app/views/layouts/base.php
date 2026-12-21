@@ -294,6 +294,7 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-2">
+                    <div id="demoWidgetMount" class="flex items-center"></div>
                     <button type="button" class="relative rounded-lg p-2 text-slate-500 hover:bg-slate-100" title="Notifications">
                         <?= ui_icon('bell', 18) ?>
                     </button>
@@ -329,6 +330,13 @@
 
             <main class="mx-auto w-full max-w-[1800px] flex-1 p-4 lg:px-5 lg:py-6">
                 <?= $content ?? '' ?>
+                <?php
+                // "View a Demo" button: only while the clinic is on its free trial, on every panel page.
+                $__sub = \App\Services\SubscriptionStatus::forClinic($clinic ?? null);
+                if (($__sub['reason'] ?? '') === 'trial' && empty($__sub['expired'])) {
+                    require dirname(__DIR__) . '/partials/demo-video-widget.php';
+                }
+                ?>
             </main>
             <?php
             $hidePoweredBy = \App\Services\WhiteLabelService::hidePoweredBy($clinic ?? []);

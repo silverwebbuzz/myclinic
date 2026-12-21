@@ -260,6 +260,8 @@ final class AuthController
         if ($username !== '') {
             SessionFlash::put('new_username', $username);
         }
+        // One-shot flag: dashboard shows the welcome demo video once.
+        SessionFlash::put('show_demo_video', true);
 
         // Free trial — straight into onboarding; paying happens later from
         // /subscription in the panel.
