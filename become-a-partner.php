@@ -10,77 +10,102 @@ $metaDesc = 'Refer clinics to eClinicPro and earn recurring commission on every 
 $activePage = '';
 
 $steps = [
-    ['1', 'Apply &amp; verify', 'Sign up as a partner and upload a few KYC documents. We review and approve — usually within a couple of days.'],
-    ['2', 'Share your link', 'Get a unique referral link and code. Share it with clinics and doctors in your city, country, or network.'],
-    ['3', 'Earn on every renewal', 'When a clinic you referred buys a yearly subscription — and every year they renew — you earn your commission.'],
-    ['4', 'Request payouts', 'Track your referred clinics and earnings in your dashboard. Request a payout anytime; we process within 7 days.'],
+    ['01', 'Apply &amp; verify', 'Sign up as a partner and upload a few KYC documents. We review and approve — usually within a couple of days.'],
+    ['02', 'Share your link', 'Get a unique referral link and code. Share it with clinics and doctors in your city, country, or network.'],
+    ['03', 'Earn on every renewal', 'When a clinic you referred buys a yearly subscription — and every year they renew — you earn your commission.'],
+    ['04', 'Request payouts', 'Track your referred clinics and earnings in your dashboard. Request a payout anytime; we process within 7 days.'],
 ];
 
+// [key, icon, title, text]
 $perks = [
-    ['💸', 'Recurring commission', 'You earn a percentage on the initial subscription and on every yearly renewal — not just a one-time payout.'],
-    ['🌍', 'Open to everyone', 'Join from any city or country. No fixed targets, no upfront cost.'],
-    ['📊', 'Full transparency', 'A real dashboard: which clinics you brought, their subscription status, and exactly what you have earned.'],
-    ['⚡', 'Fast payouts', 'Request a payout to UPI or bank. We process within 7 days. You always see the status.'],
+    ['recurring', 'sync', 'Recurring commission', 'You earn a percentage on the initial subscription and on every yearly renewal — not just a one-time payout.'],
+    ['everyone', 'users', 'Open to everyone', 'Join from any city or country. No fixed targets, no upfront cost.'],
+    ['transparency', 'search', 'Full transparency', 'A real dashboard: which clinics you brought, their subscription status, and exactly what you have earned.'],
+    ['payouts', 'card', 'Fast payouts', 'Request a payout to UPI or bank. We process within 7 days. You always see the status.'],
 ];
+
+$ico = [
+    'sync'   => '<path d="M20 11a8 8 0 0 0-14-4.5L4 9m0-5v5h5M4 13a8 8 0 0 0 14 4.5L20 15m0 5v-5h-5"/>',
+    'users'  => '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/>',
+    'search' => '<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/>',
+    'card'   => '<rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3 10h18"/>',
+    'arrow'  => '<path d="M5 12h14m-6-6 6 6-6 6"/>',
+    'check'  => '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+];
+$svg = fn(string $k) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . str_replace(['.500','.800'],['.5','.8'],$ico[$k]) . '</svg>';
+$cssV = '/assets/css/become-a-partner.css?v=' . filemtime(__DIR__ . '/assets/css/become-a-partner.css');
+$regUrl = ecp_portal_url('/partner/register');
 
 require __DIR__ . '/partials/header.php';
 ?>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+<link rel="stylesheet" href="<?= e($cssV) ?>">
 
-<section style="padding: 140px 0 60px; text-align: center; position: relative; overflow: hidden;">
-    <div style="position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 0%, rgba(15,155,110,0.06) 0%, transparent 60%); pointer-events: none;"></div>
-    <div class="wrap" style="position: relative; max-width: 820px;">
-        <span class="eyebrow" style="display: block; margin-bottom: 16px;">Partner program</span>
-        <h1 class="h-display" style="font-size: clamp(40px, 5.5vw, 60px); letter-spacing: -1.3px;">Refer clinics. Earn every year they stay.</h1>
-        <p class="lede" style="font-size: 19px; margin-top: 22px; max-width: 640px; margin-left: auto; margin-right: auto;">
-            Join the eClinicPro Partner Program from anywhere. Bring a clinic onto a yearly subscription and earn recurring commission — on the first sale and every renewal after.
-        </p>
-        <div class="hero-ctas" style="margin-top: 28px; justify-content: center;">
-            <a href="<?= e(ecp_portal_url('/partner/register')) ?>" class="btn btn-primary btn-lg">Become a partner</a>
-            <a href="<?= e(ecp_portal_url('/partner/login')) ?>" class="btn btn-ghost-dark btn-lg">Partner login →</a>
+<main class="bp">
+  <section class="bp-hero">
+    <div class="wrap bp-hero-grid">
+      <div>
+        <span class="bp-pill"><i></i>Partner program</span>
+        <h1>Refer clinics. Earn every year they stay.</h1>
+        <p class="bp-lede">Join the eClinicPro Partner Program from anywhere. Bring a clinic onto a yearly subscription and earn recurring commission — on the first sale and every renewal after.</p>
+        <div class="bp-ctas">
+          <a href="<?= e($regUrl) ?>" class="bp-btn">Become a partner <?= $svg('arrow') ?></a>
+          <a href="<?= e(ecp_portal_url('/partner/login')) ?>" class="bp-link">Partner login <?= $svg('arrow') ?></a>
         </div>
+        <p class="bp-fine"><?= $svg('check') ?>Free to join · Recurring commission · No complex targets</p>
+      </div>
+      <figure class="bp-photo">
+        <img src="/assets/img/partner/hero.webp" alt="A partner and a doctor reviewing the eClinicPro program on a laptop" width="1268" height="1023">
+        <figcaption><?= $svg('sync') ?>Recurring commission on every renewal</figcaption>
+      </figure>
     </div>
-</section>
+  </section>
 
-<section style="padding: 60px 0; border-top: 0.5px solid var(--line); background: var(--bg-2);">
+  <section class="bp-sec">
     <div class="wrap">
-        <h2 style="text-align:center; margin-bottom: 8px;">How it works</h2>
-        <p class="lede" style="text-align:center; margin-bottom: 36px;">Four simple steps from signup to payout.</p>
-        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 24px;">
-            <?php foreach ($steps as $s): ?>
-            <div style="background:#fff; border:0.5px solid var(--line); border-radius:16px; padding:24px;">
-                <div style="width:36px;height:36px;border-radius:50%;background:rgba(15,155,110,0.12);color:#0F9B6E;display:flex;align-items:center;justify-content:center;font-weight:700;"><?= $s[0] ?></div>
-                <h3 style="margin:14px 0 8px;font-size:17px;"><?= $s[1] ?></h3>
-                <p style="color:var(--ink-2);font-size:14px;line-height:1.6;"><?= $s[2] ?></p>
-            </div>
-            <?php endforeach; ?>
-        </div>
+      <div class="bp-head"><span>How it works</span><h2>Four simple steps from signup to payout.</h2></div>
+      <ol class="bp-steps">
+        <?php foreach ($steps as $s): ?>
+          <li>
+            <b><?= $s[0] ?></b>
+            <h3><?= $s[1] ?></h3>
+            <p><?= $s[2] ?></p>
+          </li>
+        <?php endforeach; ?>
+      </ol>
     </div>
-</section>
+  </section>
 
-<section style="padding: 60px 0;">
+  <section class="bp-sec bp-soft">
     <div class="wrap">
-        <h2 style="text-align:center; margin-bottom: 36px;">Why partner with us</h2>
-        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px;">
-            <?php foreach ($perks as $p): ?>
-            <div style="padding:20px;">
-                <div style="font-size:28px;"><?= $p[0] ?></div>
-                <h3 style="margin:12px 0 8px;font-size:17px;"><?= $p[1] ?></h3>
-                <p style="color:var(--ink-2);font-size:14px;line-height:1.6;"><?= $p[2] ?></p>
+      <div class="bp-head"><span>Why partner with us</span><h2>Built to help healthcare consultants, doctors, and affiliates succeed.</h2></div>
+      <div class="bp-perks">
+        <?php foreach ($perks as [$key, $icon, $title, $text]): ?>
+          <article class="bp-perk">
+            <div class="bp-perk-copy">
+              <span class="bp-perk-ic"><?= $svg($icon) ?></span>
+              <h3><?= e($title) ?></h3>
+              <p><?= e($text) ?></p>
             </div>
-            <?php endforeach; ?>
-        </div>
+            <div class="bp-perk-img"><img src="/assets/img/partner/<?= e($key) ?>.webp" alt="" loading="lazy"></div>
+          </article>
+        <?php endforeach; ?>
+      </div>
     </div>
-</section>
+  </section>
 
-<section class="cta-block" id="cta">
-    <div class="wrap reveal">
-        <h2>Ready to start earning?</h2>
-        <p class="lede">Apply in 2 minutes. No upfront cost. Open to partners worldwide.</p>
-        <div class="hero-ctas">
-            <a href="<?= e(ecp_portal_url('/partner/register')) ?>" class="btn btn-primary btn-lg">Become a partner</a>
-        </div>
+  <section class="bp-cta" id="cta">
+    <div class="wrap">
+      <h2>Ready to start earning?</h2>
+      <p>Apply in 2 minutes. No upfront cost. Open to partners worldwide.</p>
+      <div class="bp-cta-btns">
+        <a href="<?= e($regUrl) ?>" class="bp-btn-light">Become a partner <?= $svg('arrow') ?></a>
+        <a href="/contact" class="bp-cta-link">Have questions? Contact us</a>
+      </div>
     </div>
-</section>
+  </section>
+</main>
 
 <?php
 $hideFinalCta = true; // we already have a CTA above

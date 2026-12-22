@@ -4,56 +4,55 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($title ?? 'Setup — ManageClinic') ?></title>
+    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
     <link rel="stylesheet" href="/assets/app.css">
+    <link rel="stylesheet" href="/assets/onboarding.css?v=<?= @filemtime(dirname(__DIR__, 2) . '/public/assets/onboarding.css') ?: 1 ?>">
     <script defer src="/assets/alpine.min.js"></script>
 </head>
-<body class="min-h-screen bg-slate-50 text-slate-900">
-    <header class="border-b border-slate-200 bg-white">
-        <div class="mx-auto flex max-w-4xl items-center justify-between px-4 py-4">
-            <div class="flex items-center gap-2">
-                <span class="text-lg font-semibold text-emerald-600">ManageClinic</span>
-                <span class="text-xs text-slate-400">Setup</span>
+<body class="ob-body min-h-screen bg-slate-50 text-slate-900">
+    <header class="ob-top">
+        <div class="ob-wrap ob-top-row">
+            <div class="ob-brand">
+                <span>ManageClinic</span>
+                <small>Setup</small>
             </div>
             <form method="post" action="/logout">
                 <input type="hidden" name="_csrf" value="<?= htmlspecialchars($csrf ?? '') ?>">
-                <button type="submit" class="text-sm text-slate-500 hover:text-slate-700">Log out</button>
+                <button type="submit" class="ob-logout">Log out</button>
             </form>
         </div>
-        <?php if (!empty($step)): ?>
-        <?php $onboardingStep = (int) ($onboardingStep ?? $step ?? 1); ?>
-        <div class="mx-auto max-w-4xl px-4 pb-4">
-            <div class="flex items-center gap-2 text-xs">
-                <?php
-                $steps = [1 => 'Plan', 2 => 'Clinic', 3 => 'Specialty', 4 => 'Notify', 5 => 'Done'];
-                foreach ($steps as $num => $label):
-                    $active = ($step ?? 0) === $num;
-                    $done = $onboardingStep > $num;
-                ?>
-                <div class="flex items-center gap-2 <?= $num < 5 ? 'flex-1' : '' ?>">
-                    <span class="flex h-6 w-6 items-center justify-center rounded-full text-[10px] font-medium
-                        <?= $done ? 'bg-emerald-600 text-white' : ($active ? 'bg-emerald-100 text-emerald-700 ring-2 ring-emerald-500' : 'bg-slate-200 text-slate-500') ?>">
-                        <?= $done ? '✓' : $num ?>
-                    </span>
-                    <span class="<?= $active ? 'font-medium text-slate-900' : 'text-slate-400' ?> hidden sm:inline"><?= $label ?></span>
-                    <?php if ($num < 5): ?><div class="h-px flex-1 bg-slate-200"></div><?php endif; ?>
-                </div>
-                <?php endforeach; ?>
-            </div>
-        </div>
-        <?php endif; ?>
     </header>
-    <main class="mx-auto max-w-4xl px-4 py-8">
+    <main class="ob-wrap ob-main">
+        <?php if (!empty($step)): ?>
+        <?php
+        $onboardingStep = (int) ($onboardingStep ?? $step ?? 1);
+        $steps = [1 => ['Plan', 'Choose plan'], 2 => ['Clinic', 'Clinic setup'], 3 => ['Specialty', 'Specialty setup'], 4 => ['Notify', 'Notifications'], 5 => ['Done', 'All set']];
+        ?>
+        <nav class="ob-steps" aria-label="Setup progress">
+            <?php foreach ($steps as $num => [$label, $sub]):
+                $active = ($step ?? 0) === $num;
+                $done = $onboardingStep > $num;
+                $state = $done ? 'is-done' : ($active ? 'is-active' : 'is-todo');
+                $caption = $done ? 'Completed' : ($active ? $sub : 'Upcoming');
+            ?>
+            <div class="ob-step <?= $state ?>"<?= $active ? ' aria-current="step"' : '' ?>>
+                <span class="ob-dot"><?= $done ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>' : $num ?></span>
+                <b><?= $num ?>. <?= $label ?></b>
+                <small><?= $caption ?></small>
+            </div>
+            <?php endforeach; ?>
+        </nav>
+        <?php endif; ?>
+
         <?php if (!empty($onboardingResumed)): ?>
-        <div class="mb-4 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
-            Welcome back — your setup progress was saved. Continue where you left off.
-        </div>
+        <div class="ob-banner">Welcome back — your setup progress was saved. Continue where you left off.</div>
         <?php endif; ?>
         <?php if (!empty($step) && (int) ($step ?? 0) < 5): ?>
-        <div class="mb-4 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-4 py-2.5 text-sm">
-            <p class="text-slate-600">
-                Your progress is saved automatically. Click <strong>Continue</strong> when a step is complete.
-            </p>
-            <span id="onboarding-draft-status" class="text-xs text-slate-400"></span>
+        <div class="ob-save">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M8 4v5h7V4M8 20v-6h8v6"/></svg>
+            <p>Your progress is saved automatically. Click <strong>Continue</strong> when a step is complete.</p>
+            <span id="onboarding-draft-status" class="ob-status"></span>
         </div>
         <?php endif; ?>
         <?= $content ?? '' ?>

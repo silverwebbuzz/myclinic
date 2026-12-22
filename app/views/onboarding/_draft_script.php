@@ -13,7 +13,7 @@
     function setStatus(text, tone) {
         if (!statusEl) return;
         statusEl.textContent = text;
-        statusEl.className = 'text-xs ' + (tone === 'ok' ? 'text-emerald-600' : tone === 'err' ? 'text-red-600' : 'text-slate-400');
+        statusEl.className = 'ob-status is-' + (tone || 'muted');
     }
 
     function markDirty() {

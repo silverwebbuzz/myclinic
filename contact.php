@@ -18,91 +18,108 @@ $contactCaptchaSiteKey = (string) ($contactCaptcha['site_key'] ?? '');
 require __DIR__ . '/partials/header.php';
 ?>
 
-<section class="ct-page">
-  <div class="wrap">
+<div class="ct" x-data="contactForm(<?= $contactCaptchaEnabled ? 'true' : 'false' ?>)">
 
-    <div class="ct-grid" x-data="contactForm(<?= $contactCaptchaEnabled ? 'true' : 'false' ?>)">
-
-      <!-- Left: intro + direct contact details -->
-      <div class="ct-intro">
-        <span class="ct-eyebrow">We’d love to hear from you</span>
+  <!-- Hero -->
+  <section class="ct-hero">
+    <div class="wrap ct-hero-grid">
+      <div class="ct-hero-copy">
+        <span class="ct-eyebrow"><i></i>We’d love to hear from you</span>
         <h1>Contact us</h1>
         <p class="ct-lede">
           Whether you’re a patient with a question, a doctor exploring eClinicPro,
           or just want to say hello — drop us a message and we’ll get back to you,
           usually within one business day.
         </p>
+      </div>
+      <figure class="ct-photo">
+        <img src="/assets/img/contact/hero.webp" alt="Support team member helping a patient at the front desk" width="991" height="654">
+        <figcaption>Average response: &lt; 1 business day</figcaption>
+      </figure>
+    </div>
 
-        <ul class="ct-channels">
-          <li>
-            <span class="ct-ch-ic">
-              <img src="assets/img/icon/email.png" alt="Email" width="24" height="24">
-            </span>
-            <div>
-              <b>Email</b>
-              <a href="mailto:hello@eclinicpro.com">hello@eclinicpro.com</a>
-            </div>
-          </li>
-          <li>
-            <span class="ct-ch-ic">
-              <img src="assets/img/icon/viber.png" alt="Phone" width="24" height="24">
-            </span>
-            <div>
-              <b>Phone</b>
-              <a href="tel:+919998010029">+91 99980 10029</a>
-            </div>
-          </li>
-          <li>
-            <span class="ct-ch-ic">
-              <img src="assets/img/icon/internet.png" alt="Website" width="24" height="24">
-            </span>
-            <div>
-              <b>Website</b>
-              <a href="https://eclinicpro.com">eclinicpro.com</a>
-            </div>
-          </li>
-        </ul>
+    <div class="wrap">
+      <ul class="ct-channels">
+        <li>
+          <span class="ct-ch-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.5 8.5-6.5"/></svg></span>
+          <div><span>Email support</span><a href="mailto:hello@eclinicpro.com">hello@eclinicpro.com</a><small>We reply within one business day</small></div>
+        </li>
+        <li>
+          <span class="ct-ch-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span>
+          <div><span>Call us directly</span><a href="tel:+919998010029">+91 99980 10029</a><small>Mon – Sat, 9:00 AM – 6:00 PM</small></div>
+        </li>
+        <li>
+          <span class="ct-ch-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+          <div><span>Website &amp; solutions</span><a href="https://eclinicpro.com">eclinicpro.com</a><small>Explore product tours &amp; resources</small></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- Form -->
+  <section class="ct-main">
+    <div class="wrap ct-grid">
+
+      <div class="ct-intro">
+        <h2>Get in touch with our team</h2>
+        <p class="ct-lede">Fill out the form and our specialized healthcare tech team will connect with you. Have immediate questions? See our support options.</p>
+
+        <div class="ct-success" x-show="sent" x-cloak role="status">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m7.5 12.5 3 3 6-6.5"/></svg>
+          <div>
+            <h3>Message sent</h3>
+            <p x-text="successMsg"></p>
+            <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5m6-6-6 6 6 6"/></svg>Back to home</a>
+          </div>
+        </div>
+
+        <div class="ct-team">
+          <p>Support contact available</p>
+          <div class="ct-team-row">
+            <img src="/assets/img/contact/team.webp" alt="" width="158" height="64">
+            <div><b>Helpful support personnel</b><span><i></i>Online &amp; responsive</span></div>
+          </div>
+        </div>
       </div>
 
-      <!-- Right: the enquiry form -->
       <div class="ct-card">
-        <form class="ct-form" @submit.prevent="submit()" x-show="!sent">
-          <div class="ct-row">
-            <label class="ct-fld">
-              <span>Your name *</span>
-              <input type="text" x-model="form.name" :disabled="busy" maxlength="120" placeholder="e.g. Riya Mehta" required @focus="loadCaptcha()">
-            </label>
-            <label class="ct-fld">
-              <span>Email *</span>
-              <input type="email" x-model="form.email" :disabled="busy" placeholder="you@example.com" required>
-            </label>
-          </div>
-          <div class="ct-row">
-            <label class="ct-fld">
-              <span>Phone <em>(optional)</em></span>
-              <input type="tel" x-model="form.phone" :disabled="busy" placeholder="+91 98XXXXXXXX" inputmode="tel">
-            </label>
-            <label class="ct-fld">
-              <span>I’m contacting about</span>
-              <select x-model="form.subject" :disabled="busy">
-                <option>General enquiry</option>
-                <option>Patient app support</option>
-                <option>Doctor / clinic onboarding</option>
-                <option>Sales &amp; pricing</option>
-                <option>Partnership</option>
-                <option>Feedback</option>
-              </select>
-            </label>
-          </div>
+        <form class="ct-form" @submit.prevent="submit()" x-show="!sent" novalidate>
           <label class="ct-fld">
-            <span>Message *</span>
-            <textarea x-model="form.message" :disabled="busy" rows="5" maxlength="5000"
-              placeholder="How can we help?" required></textarea>
+            <span>Your name <em>*</em></span>
+            <input type="text" x-model="form.name" :disabled="busy" maxlength="120" placeholder="Enter your full name" required @focus="loadCaptcha()">
+          </label>
+          <label class="ct-fld">
+            <span>Email <em>*</em></span>
+            <input type="email" x-model="form.email" :disabled="busy" placeholder="Enter your email address" required>
+          </label>
+          <label class="ct-fld">
+            <span>Phone (optional)</span>
+            <input type="tel" x-model="form.phone" :disabled="busy" placeholder="+91 99999 00000" inputmode="tel">
+          </label>
+          <label class="ct-fld">
+            <span>I’m contacting about</span>
+            <select x-model="form.subject" :disabled="busy">
+              <option value="General enquiry">Select a topic</option>
+              <option>General enquiry</option>
+              <option>Patient app support</option>
+              <option>Doctor / clinic onboarding</option>
+              <option>Sales &amp; pricing</option>
+              <option>Partnership</option>
+              <option>Feedback</option>
+            </select>
+          </label>
+          <label class="ct-fld">
+            <span>Company</span>
+            <input type="text" x-model="form.org" :disabled="busy" maxlength="150" placeholder="Clinic or organization name">
+          </label>
+          <label class="ct-fld">
+            <span>Message <em>*</em></span>
+            <textarea x-model="form.message" :disabled="busy" rows="4" maxlength="5000" placeholder="How can we help you?" required></textarea>
           </label>
 
           <!-- Honeypot: hidden from humans, tempting to bots -->
           <div class="ct-hp" aria-hidden="true">
-            <label>Company <input type="text" x-model="form.company" tabindex="-1" autocomplete="off"></label>
+            <label>Website <input type="text" x-model="form.company" tabindex="-1" autocomplete="off"></label>
           </div>
 
           <?php if ($contactCaptchaEnabled && $contactCaptchaSiteKey !== ''): ?>
@@ -113,315 +130,33 @@ require __DIR__ . '/partials/header.php';
 
           <p class="ct-err" x-show="errorMsg" x-text="errorMsg"></p>
 
-          <button type="submit" class="btn btn-primary ct-submit" :disabled="busy">
-            <span x-show="!busy">Send message</span>
+          <button type="submit" class="ct-submit" :disabled="busy">
+            <span x-show="!busy">Send message <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></span>
             <span x-show="busy">Sending…</span>
           </button>
           <p class="ct-note">
-            We’ll only use your details to reply to this enquiry. See our
-            <a href="/privacy-policy">privacy policy</a>.
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            <span>We’ll only use your details to reply to this enquiry. See our <a href="/privacy-policy">privacy policy</a>.</span>
           </p>
         </form>
 
-        <!-- Success state -->
-        <div class="ct-success" x-show="sent" x-cloak>
-          <div class="ct-success-ic">✅</div>
-          <h2>Message sent</h2>
-          <p x-text="successMsg"></p>
-          <a href="/" class="btn btn-outline">Back to home</a>
+        <div class="ct-sent-card" x-show="sent" x-cloak>
+          <h3>Thank you!</h3>
+          <p>Your message is on its way to our team.</p>
         </div>
       </div>
 
     </div>
-  </div>
-</section>
+  </section>
+</div>
+
+<link rel="stylesheet" href="/assets/css/contact.css?v=<?= filemtime(__DIR__ . '/assets/css/contact.css') ?>">
 
 <!-- reCAPTCHA is loaded lazily on first form interaction via the shared
      window.ecpLoadRecaptcha() (defined in partials/auth-modal.php), so it
      doesn't cost page-load time. See contactForm().loadCaptcha(). -->
 
-<style>
-  .ct-page {
-    background: var(--bg-3, #fafafa);
-    padding: 120px 0 90px;
-    min-height: calc(100vh - 80px);
-  }
 
-  .ct-page .wrap {
-    max-width: 1040px;
-    margin: 0 auto;
-    padding: 0 24px;
-  }
-
-  .ct-grid {
-    display: grid;
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    gap: 48px;
-    align-items: start;
-  }
-
-  /* Left intro */
-  .ct-eyebrow {
-    display: inline-block;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--teal-700);
-    background: var(--teal-50);
-    padding: 5px 12px;
-    border-radius: 999px;
-    margin-bottom: 16px;
-  }
-
-  .ct-intro h1 {
-    font-size: clamp(28px, 3.6vw, 40px);
-    font-weight: 600;
-    letter-spacing: -0.8px;
-    line-height: 1.12;
-    margin: 0 0 14px;
-  }
-
-  .ct-lede {
-    font-size: 15.5px;
-    line-height: 1.6;
-    color: var(--ink-2);
-    margin: 0 0 28px;
-    max-width: 420px;
-  }
-
-  .ct-channels {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .ct-channels li {
-    display: flex;
-    gap: 13px;
-    align-items: center;
-  }
-
-  .ct-ch-ic {
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
-    flex-shrink: 0;
-    background: #fff;
-    border: 1px solid var(--line);
-    display: grid;
-    place-items: center;
-    font-size: 19px;
-  }
-
-  .ct-ch-ic img {
-    filter: brightness(0) saturate(100%) invert(28%) sepia(63%) saturate(1045%) hue-rotate(134deg) brightness(92%) contrast(93%);
-  }
-
-  .ct-channels b {
-    display: block;
-    font-size: 12px;
-    font-weight: 600;
-    color: var(--mute);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-
-  .ct-channels a {
-    font-size: 15px;
-    font-weight: 600;
-    color: var(--ink);
-    text-decoration: none;
-  }
-
-  .ct-channels a:hover {
-    color: var(--teal-700);
-  }
-
-  /* Right card */
-  .ct-card {
-    background: #fff;
-    border: 1px solid var(--line);
-    border-radius: 20px;
-    padding: 32px;
-    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.05);
-  }
-
-  .ct-form {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .ct-row {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-  }
-
-  .ct-fld {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    flex: 1 1 200px;
-    min-width: 0;
-  }
-
-  .ct-fld>span {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--mute);
-  }
-
-  .ct-fld>span em {
-    font-style: normal;
-    text-transform: none;
-    letter-spacing: normal;
-    color: var(--teal-700);
-    font-weight: 500;
-  }
-
-  .ct-fld input,
-  .ct-fld select,
-  .ct-fld textarea {
-    border: 1px solid var(--line);
-    border-radius: 11px;
-    padding: 12px 14px;
-    font: inherit;
-    font-size: 15px;
-    outline: none;
-    width: 100%;
-    background: #fff;
-    transition: border-color .15s, box-shadow .15s;
-  }
-
-  .ct-fld textarea {
-    resize: vertical;
-  }
-
-  .ct-fld input:focus,
-  .ct-fld select:focus,
-  .ct-fld textarea:focus {
-    border-color: var(--teal-400);
-    box-shadow: 0 0 0 3px rgba(15, 155, 110, 0.14);
-  }
-
-  .ct-fld input:disabled,
-  .ct-fld textarea:disabled,
-  .ct-fld select:disabled {
-    background: var(--bg-2);
-    opacity: 0.7;
-  }
-
-  .ct-captcha {
-    display: flex;
-  }
-
-  .ct-hp {
-    position: absolute;
-    left: -9999px;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-  }
-
-  .ct-err {
-    font-size: 13.5px;
-    color: #c0392b;
-    background: rgba(192, 57, 43, 0.06);
-    border: 1px solid rgba(192, 57, 43, 0.15);
-    border-radius: 8px;
-    padding: 10px 12px;
-    margin: 0;
-  }
-
-  .ct-submit {
-    padding: 14px 22px;
-    font-size: 15px;
-    font-weight: 600;
-    border-radius: 12px;
-  }
-
-  .ct-note {
-    font-size: 12.5px;
-    color: var(--mute);
-    margin: 0;
-    line-height: 1.5;
-    text-align: center;
-  }
-
-  .ct-note a {
-    color: var(--teal-700);
-    text-decoration: underline;
-  }
-
-  /* Success */
-  .ct-success {
-    text-align: center;
-    padding: 24px 8px;
-  }
-
-  .ct-success-ic {
-    font-size: 44px;
-    margin-bottom: 10px;
-  }
-
-  .ct-success h2 {
-    font-size: 22px;
-    font-weight: 600;
-    margin: 0 0 8px;
-    letter-spacing: -0.4px;
-  }
-
-  .ct-success p {
-    font-size: 15px;
-    color: var(--ink-2);
-    line-height: 1.6;
-    margin: 0 auto 20px;
-    max-width: 360px;
-  }
-
-  .btn-outline {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    padding: 11px 20px;
-    border-radius: 11px;
-    border: 1px solid var(--line);
-    background: #fff;
-    color: var(--ink-2);
-    font: inherit;
-    font-size: 14px;
-    font-weight: 600;
-    text-decoration: none;
-    cursor: pointer;
-  }
-
-  .btn-outline:hover {
-    border-color: var(--ink);
-    color: var(--ink);
-  }
-
-  @media (max-width: 820px) {
-    .ct-page {
-      padding: 90px 0 60px;
-    }
-
-    .ct-grid {
-      grid-template-columns: 1fr;
-      gap: 32px;
-    }
-
-    .ct-card {
-      padding: 24px;
-    }
-  }
-</style>
 
 <script>
   function contactForm(captchaEnabled) {
@@ -437,7 +172,8 @@ require __DIR__ . '/partials/header.php';
         phone: '',
         subject: 'General enquiry',
         message: '',
-        company: ''
+        company: '',
+        org: ''
       },
 
       // Load reCAPTCHA on first interaction (not page load) via the shared loader.
@@ -490,6 +226,7 @@ require __DIR__ . '/partials/header.php';
             },
             body: JSON.stringify({
               ...this.form,
+              message: this.form.message + (this.form.org.trim() ? '\n\nCompany: ' + this.form.org.trim() : ''),
               'g-recaptcha-response': captcha || undefined
             }),
           });
