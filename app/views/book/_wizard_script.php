@@ -23,8 +23,28 @@ document.addEventListener('alpine:init', () => {
     });
 });
 
+<?php
+$bookCaptchaOn  = class_exists(\App\Services\RecaptchaService::class) && \App\Services\RecaptchaService::enabled();
+$bookCaptchaKey = $bookCaptchaOn ? \App\Services\RecaptchaService::siteKey() : '';
+?>
 function bookingWizard() {
     const bookApi = <?= json_encode($bookConfig, JSON_UNESCAPED_SLASHES) ?>;
+    const AUTH_ERRORS = {
+        captcha_failed: 'Please tick “I’m not a robot” and try again.',
+        account_not_found: 'No account on this number. Switch to Create account.',
+        account_exists: 'Account already exists. Switch to Sign in.',
+        invalid_phone: 'That mobile number doesn’t look right.',
+        invalid_code: 'Wrong code — try again.',
+        expired: 'That code has expired. Go back and request a new one.',
+        no_code_issued: 'No code was requested for this number. Go back and request one.',
+        resend_too_soon: 'Please wait a moment before requesting another code.',
+        otp_locked: 'Too many attempts. Please try again in a few minutes.',
+        too_many_attempts: 'Too many attempts. Please try again in a few minutes.',
+        not_whatsapp: 'This number isn’t on WhatsApp, so we can’t send the code.',
+        account_disabled: 'This account has been disabled. Please contact support.',
+        phone_required: 'Please enter your mobile number.',
+        phone_and_code_required: 'Please enter the 6-digit code.',
+    };
     return {
         step: 1,
         doctorId: '<?= (int) ($doctorId ?? 0) ?>',
@@ -59,6 +79,43 @@ function bookingWizard() {
         authError: '',
         authDevCode: '',
         authBusy: false,
+        // reCAPTCHA (only when enabled in platform settings). One widget per step —
+        // a token is single-use, so the code step needs a fresh one.
+        captchaOn: <?= $bookCaptchaOn ? 'true' : 'false' ?>,
+        captchaKey: <?= json_encode($bookCaptchaKey) ?>,
+        capIds: { phone: null, code: null },
+
+        ensureCaptcha(kind) {
+            if (!this.captchaOn || !this.captchaKey || this.capIds[kind] !== null) return;
+            if (!window.grecaptcha && window.ecpLoadRecaptcha) {
+                window.ecpLoadRecaptcha();
+            } else if (!window.grecaptcha && !document.getElementById('ecp-recaptcha-js')) {
+                const sc = document.createElement('script');
+                sc.id = 'ecp-recaptcha-js';
+                sc.src = 'https://www.google.com/recaptcha/api.js';
+                sc.async = true; sc.defer = true;
+                document.head.appendChild(sc);
+            }
+            let tries = 0;
+            const t = setInterval(() => {
+                const el = this.$refs['cap_' + kind];
+                if (this.capIds[kind] !== null || ++tries > 80) { clearInterval(t); return; }
+                if (window.grecaptcha && typeof grecaptcha.render === 'function' && el) {
+                    try {
+                        this.capIds[kind] = grecaptcha.render(el, { sitekey: this.captchaKey });
+                    } catch (e) { /* already rendered */ }
+                    clearInterval(t);
+                }
+            }, 250);
+        },
+        captchaToken(kind) {
+            if (!this.captchaOn || this.capIds[kind] === null || !window.grecaptcha) return '';
+            try { return grecaptcha.getResponse(this.capIds[kind]) || ''; } catch (e) { return ''; }
+        },
+        resetCaptcha(kind) {
+            if (!this.captchaOn || this.capIds[kind] === null || !window.grecaptcha) return;
+            try { grecaptcha.reset(this.capIds[kind]); } catch (e) {}
+        },
 
         init() {
             this.loadSlots();
@@ -135,8 +192,14 @@ function bookingWizard() {
 
         async sendAuthOtp() {
             if (this.authPhoneDigits.length < 10) return;
-            this.authBusy = true;
             this.authError = '';
+            const cap = this.captchaToken('phone');
+            if (this.captchaOn && !cap) {
+                this.ensureCaptcha('phone');
+                this.authError = AUTH_ERRORS.captcha_failed;
+                return;
+            }
+            this.authBusy = true;
             this.authDevCode = '';
             try {
                 const r = await fetch(bookApi.authSendOtp, {
@@ -146,17 +209,13 @@ function bookingWizard() {
                     body: JSON.stringify({
                         phone: this.authPhoneDigits,
                         intent: this.authIntent,
+                        'g-recaptcha-response': cap || undefined,
                     }),
                 });
                 const data = await r.json();
                 if (!r.ok || !data.ok) {
-                    if (data.error === 'account_not_found') {
-                        this.authError = 'No account on this number. Switch to Create account.';
-                    } else if (data.error === 'account_exists') {
-                        this.authError = 'Account already exists. Switch to Sign in.';
-                    } else {
-                        this.authError = data.error || 'Could not send code';
-                    }
+                    this.resetCaptcha('phone');
+                    this.authError = AUTH_ERRORS[data.error] || 'Could not send the code. Please try again.';
                     return;
                 }
                 this.authExists = !!data.exists;
@@ -164,6 +223,8 @@ function bookingWizard() {
                 if (!this.authExists && this.authName) { /* keep typed name */ }
                 this.authDevCode = data.dev_code || '';
                 this.authStep = 'code';
+                this.resetCaptcha('phone');
+                this.$nextTick(() => this.ensureCaptcha('code'));
             } catch (e) {
                 this.authError = 'Network error — try again';
             } finally {
@@ -173,8 +234,14 @@ function bookingWizard() {
 
         async verifyAuthOtp() {
             if (this.authCode.length < 6) return;
-            this.authBusy = true;
             this.authError = '';
+            const cap = this.captchaToken('code');
+            if (this.captchaOn && !cap) {
+                this.ensureCaptcha('code');
+                this.authError = AUTH_ERRORS.captcha_failed;
+                return;
+            }
+            this.authBusy = true;
             try {
                 const r = await fetch(bookApi.authVerifyOtp, {
                     method: 'POST',
@@ -184,11 +251,13 @@ function bookingWizard() {
                         phone: this.authPhoneDigits,
                         code: this.authCode,
                         name: this.authExists ? undefined : this.authName,
+                        'g-recaptcha-response': cap || undefined,
                     }),
                 });
                 const data = await r.json();
                 if (!r.ok || !data.ok || !data.patient) {
-                    this.authError = data.error === 'invalid_code' ? 'Wrong code — try again' : (data.error || 'Verification failed');
+                    this.resetCaptcha('code');
+                    this.authError = AUTH_ERRORS[data.error] || 'Verification failed. Please try again.';
                     return;
                 }
                 this.applyPatient(data.patient);
