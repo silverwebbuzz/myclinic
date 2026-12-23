@@ -93,288 +93,167 @@ require __DIR__ . '/partials/header.php';
 
   <?php if (!$me): ?>
     <!-- LOGGED-OUT VIEW: features showcase + sign-in card -->
-    <section class="pt-hero">
+    <link rel="stylesheet" href="/assets/css/patient-landing.css?v=<?= @filemtime(__DIR__ . '/assets/css/patient-landing.css') ?: time() ?>">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
+    <section class="pt-hero pl">
       <div class="wrap">
-        <div class="pt-hero-split">
 
-          <!-- Left: value proposition + compact feature chips -->
-          <div class="pt-hero-copy">
-            <!-- Lab partnership offer. Co-branded lockup, feature row, split
-                 coupon, CTA into the sign-in card on the right. -->
-            <div class="pt-offer">
-             <div class="pt-offer-main">
-              <!-- Accreditation strip: partner + the certifications that make
-                   the offer credible. Our own logo is already in the site
-                   header directly above, so repeating it here added nothing. -->
-              <div class="pt-offer-assoc">
-                <span class="pt-offer-assoc-label">In association with</span>
-                <div class="pt-offer-assoc-logos">
-                  <!-- The Thyrocare asset has "In association with" baked into
-                       the artwork; it's cropped visually so the label above
-                       isn't printed twice. -->
-                  <span class="pt-offer-assoc-item is-partner">
-                    <img src="/assets/img/logos/thyrocare-logo.webp" alt="Thyrocare — tests you can trust" loading="lazy">
-                  </span>
-                  <span class="pt-offer-assoc-item">
-                    <img src="/assets/img/logos/cap-accredited-logo.webp" alt="CAP accredited — College of American Pathologists" loading="lazy">
-                  </span>
-                  <span class="pt-offer-assoc-item">
-                    <img src="/assets/img/logos/nabl-logo.webp" alt="NABL accredited" loading="lazy">
-                  </span>
-                  <span class="pt-offer-assoc-item">
-                    <img src="/assets/img/logos/isologo.webp" alt="ISO 9001 certified" loading="lazy">
-                  </span>
-                </div>
+        <!-- Lab-test offer hero -->
+        <div class="pl-band">
+          <div class="pl-offer">
+            <div>
+              <div class="pl-assoc">
+                <img src="/assets/img/logos/nabl-logo.webp" alt="NABL accredited" width="40" height="30">
+                <img src="/assets/img/logos/cap-accredited-logo.webp" alt="CAP accredited" width="40" height="30">
+                <span>In association with Thyrocare · NABL accredited</span>
               </div>
-
-              <span class="pt-offer-badge">Patient exclusive offer</span>
-              <h1>Trusted Lab Tests,<br><em>Now on eClinicPro</em></h1>
-              <p class="pt-offer-lede">
-                Associated with Thyrocare, book your lab tests easily and
-                get accurate reports — all in one place.
-              </p>
-
-              <!-- Four accreditation/service cards, per the reference. -->
-              <ul class="pt-offer-feats">
-                <li>
-                  <span class="pt-offer-feat-ic" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M9 3h6M10 3v7.5L5.6 18a2.5 2.5 0 0 0 2.1 3.8h8.6a2.5 2.5 0 0 0 2.1-3.8L14 10.5V3" />
-                      <path d="M7.5 15h9" />
-                    </svg>
-                  </span>
-                  <span class="pt-offer-feat-tx">
-                    <strong>NABL Certified Labs</strong>
-                    <em>Trusted &amp; Accurate Reports</em>
-                  </span>
-                </li>
-                <li>
-                  <span class="pt-offer-feat-ic" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M3 10.5 12 3l9 7.5" />
-                      <path d="M5.5 9.5V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.5" />
-                    </svg>
-                  </span>
-                  <span class="pt-offer-feat-tx">
-                    <strong>Home Sample Collection</strong>
-                    <em>Safe &amp; Convenient</em>
-                  </span>
-                </li>
-                <li>
-                  <span class="pt-offer-feat-ic" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                      <circle cx="12" cy="12" r="9" />
-                      <path d="M12 7v5.2l3.4 2" />
-                    </svg>
-                  </span>
-                  <span class="pt-offer-feat-tx">
-                    <strong>Reports in 24 Hours*</strong>
-                    <em>Quick &amp; Hassle-Free</em>
-                  </span>
-                </li>
-                <li>
-                  <span class="pt-offer-feat-ic" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M12 3 5 6v5.5c0 4.2 2.9 7.9 7 9.5 4.1-1.6 7-5.3 7-9.5V6l-7-3Z" />
-                      <path d="m9.2 12.2 2 2 3.6-3.8" />
-                    </svg>
-                  </span>
-                  <span class="pt-offer-feat-tx">
-                    <strong>Secure &amp; Private</strong>
-                    <em>Your Data Is Safe</em>
-                  </span>
-                </li>
+              <span class="pl-badge">Exclusive patient offer</span>
+              <h1>Book NABL-Certified Thyrocare Lab Tests at Home with Special Discounts</h1>
+              <p class="pl-lede">Get complete health checkups, comprehensive blood tests and diagnostic screenings from NABL-accredited Thyrocare labs. Sample collection at home by trained professionals. Digital reports delivered directly to your eClinicPro account.</p>
+              <ul class="pl-checks">
+                <li>NABL &amp; CAP Accredited Labs</li>
+                <li>Home Sample Collection</li>
+                <li>Digital Reports Directly on App</li>
+                <li>20% Off on All Lab Tests</li>
               </ul>
-
-              <ul class="pt-offer-reassure">
-                <li>Advanced technology</li>
-                <li>Expert pathologists</li>
-                <li>100% Quality Assured</li>
-              </ul>
-
-              <!-- Offer and action together: discount, then the button. -->
-              <div class="pt-offer-deal">
-                <div class="pt-offer-deal-copy">
-                  <p class="pt-offer-coupon-line">
-                    <b class="pt-offer-pct">20% OFF</b>
-                    <span>Sign up and get 20% off on all lab tests.</span>
-                  </p>
-                  <span class="pt-offer-deal-note">Applied automatically at checkout · New patients</span>
-                </div>
-                <button type="button" class="pt-offer-cta"
-                  @click="document.querySelector('.pt-card-signin')?.scrollIntoView({behavior:'smooth', block:'center'})">
-                  Book Your Lab Test →
-                </button>
+              <div class="pl-actions">
+                <button type="button" class="pl-btn" @click="document.querySelector('.pt-card-signin')?.scrollIntoView({behavior:'smooth', block:'center'})">Book a Lab Test <span aria-hidden="true">→</span></button>
+                <button type="button" class="pl-link" @click="document.querySelector('.pt-card-signin')?.scrollIntoView({behavior:'smooth', block:'center'})">See Health Packages</button>
               </div>
-
-              <p class="pt-offer-new">
-                Already have an account?
-                <button type="button" class="pt-linkbtn"
-                  @click="document.querySelector('.pt-card-signin')?.scrollIntoView({behavior:'smooth', block:'center'})">Patient Login</button>
-              </p>
-
-              <ul class="pt-feat-chips">
-                <li>Fever Panels</li>
-                <li>Healthy Reports</li>
-                <li>Flexible Booking</li>
-                <li>Home Collection</li>
-                <li>Trusted Partner</li>
-              </ul>
-             </div>
-
-             <!-- Photo column. Decorative: everything it conveys (home
-                  collection, accredited partner) is already stated in the copy
-                  beside it, so it carries an empty alt and is hidden on the
-                  narrow layout rather than pushing the CTA below the fold. -->
-             <div class="pt-offer-media" aria-hidden="true">
-               <img src="/assets/img/eclinicpro-thyrocare-hero.jpg" alt=""
-                 width="1200" height="800" loading="eager" decoding="async">
-             </div>
+              <p class="pl-note">Discount applied automatically at checkout · New patients</p>
             </div>
-
-</div>
-          <?php
-          $ptCaptcha        = ecp_recaptcha_config();
-          $ptCaptchaEnabled = !empty($ptCaptcha['enabled']);
-          $ptCaptchaSiteKey = (string) ($ptCaptcha['site_key'] ?? '');
-          ?>
-          <div class="pt-card pt-card-signin" x-data="patientInlineAuth(<?= $ptCaptchaEnabled ? 'true' : 'false' ?>)">
-            <div class="pt-card-head">
-              <h2 x-text="step === 'code' ? 'Verify your number' : 'My Health'"></h2>
-              <p class="lede" x-text="subline()"></p>
-            </div>
-
-            <!-- Sign in / Create account toggle (step 1 only) -->
-            <div class="pt-auth-tabs" x-show="step === 'phone'">
-              <button type="button" :class="intent === 'signin' ? 'is-active' : ''"
-                @click="intent = 'signin'; errorMsg = ''">Sign in</button>
-              <button type="button" :class="intent === 'signup' ? 'is-active' : ''"
-                @click="intent = 'signup'; errorMsg = ''">Create account</button>
-            </div>
-
-            <!-- STEP 1: phone -->
-            <form class="pt-auth-form" x-show="step === 'phone'" @submit.prevent="sendOtp()">
-              <label>
-                <span class="pt-auth-lbl">Mobile number</span>
-                <div class="pt-phone-field">
-                  <span class="pt-phone-cc">+91</span>
-                  <input type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10"
-                    x-model="phoneDigits"
-                    @input="phoneDigits = phoneDigits.replace(/\D/g, '').slice(0,10)"
-                    @focus="loadCaptcha()"
-                    :disabled="busy" placeholder="98XXXXXXXX" required>
-                </div>
-              </label>
-              <p class="pt-hint" x-text="intent === 'signup' ? 'We\'ll create your account once you confirm the code.' : 'We\'ll send a 6-digit code via WhatsApp. No password to remember.'"></p>
-              <p class="pt-auth-err" x-show="errorMsg" x-html="errorMsg"></p>
-              <?php if ($ptCaptchaEnabled && $ptCaptchaSiteKey !== ''): ?>
-                <div class="pt-auth-captcha">
-                  <div class="g-recaptcha" data-sitekey="<?= htmlspecialchars($ptCaptchaSiteKey) ?>"></div>
-                </div>
-              <?php endif; ?>
-              <button type="submit" class="btn btn-primary pt-cta-signin" :disabled="busy || phoneDigits.length < 10">
-                <span x-show="!busy" x-text="intent === 'signup' ? 'Create my account' : 'Send code'"></span>
-                <span x-show="busy">Sending…</span>
-              </button>
-              <p class="pt-auth-tos">By continuing you agree to our <a href="/security" target="_blank">privacy &amp; terms</a>.</p>
-            </form>
-
-            <!-- STEP 2: code -->
-            <form class="pt-auth-form" x-show="step === 'code'" @submit.prevent="verifyOtp()">
-              <div class="pt-auth-back" @click="step = 'phone'; errorMsg = ''">‹ Change number</div>
-
-              <template x-if="phoneExists && nameHint">
-                <div class="pt-auth-welcome">Welcome back, <strong x-text="nameHint"></strong> 👋
-                  <span>Enter the code we sent to <strong x-text="'+91 ' + phoneDigits"></strong>.</span>
-                </div>
-              </template>
-              <template x-if="!phoneExists">
-                <div class="pt-auth-welcome new">Setting up your account
-                  <span>We sent a code to <strong x-text="'+91 ' + phoneDigits"></strong>.</span>
-                </div>
-              </template>
-              <template x-if="devCode">
-                <div class="pt-auth-dev">DEV code: <strong x-text="devCode"></strong></div>
-              </template>
-
-              <label>
-                <span class="pt-auth-lbl">6-digit code</span>
-                <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6"
-                  x-model="code" x-ref="codeInput"
-                  @input="code = code.replace(/\D/g, '').slice(0,6)"
-                  :disabled="busy" placeholder="••••••" required>
-              </label>
-              <template x-if="!phoneExists">
-                <label>
-                  <span class="pt-auth-lbl">Your full name</span>
-                  <input type="text" x-model="name" :disabled="busy" placeholder="e.g. Riya Mehta" maxlength="120" required>
-                </label>
-              </template>
-              <template x-if="!phoneExists">
-                <label>
-                  <span class="pt-auth-lbl">Referral code <span style="font-weight:400;color:var(--mute)">(optional)</span></span>
-                  <input type="text" x-model="referral" :disabled="busy" placeholder="e.g. ECP-RAHUL7K" maxlength="20"
-                    autocapitalize="characters" @input="referral = referral.toUpperCase().replace(/\s/g, '')">
-                </label>
-              </template>
-              <p class="pt-auth-err" x-show="errorMsg" x-html="errorMsg"></p>
-              <?php if ($ptCaptchaEnabled && $ptCaptchaSiteKey !== ''): ?>
-                <div class="pt-auth-captcha">
-                  <div class="g-recaptcha" data-sitekey="<?= htmlspecialchars($ptCaptchaSiteKey) ?>"></div>
-                </div>
-              <?php endif; ?>
-              <button type="submit" class="btn btn-primary pt-cta-signin"
-                :disabled="busy || code.length !== 6 || (!phoneExists && !name.trim())">
-                <span x-show="!busy" x-text="phoneExists ? 'Sign in' : 'Create account'"></span>
-                <span x-show="busy">Verifying…</span>
-              </button>
-              <button type="button" class="pt-auth-resend" :disabled="busy || resendCountdown > 0" @click="resendOtp()">
-                <span x-show="resendCountdown === 0">Resend code</span>
-                <span x-show="resendCountdown > 0">Resend in <span x-text="resendCountdown"></span>s</span>
-              </button>
-            </form>
-
-            <div class="pt-trust" x-show="step === 'phone'">
-              <span>🔒 Private & secure</span>
-              <span>🇮🇳 ABHA-ready</span>
-            </div>
+            <figure class="pl-photo">
+              <img src="/assets/img/eclinicpro-thyrocare-hero.jpg" alt="A Thyrocare phlebotomist collecting a blood sample at home" width="1200" height="800" fetchpriority="high">
+            </figure>
           </div>
-
-          <!-- Value props: sit under both sections so they read as a
-               footer row rather than part of the offer. -->
-            <div class="ct-list-card">
-              <div class="ct-card">
-                <div class="ct-card-icon">
-                  <img src="assets/img/icon/eclinicpro-doctor-fil.png" alt="Doctor" width="70" height="50">
-                </div>
-                <h3>Find Trusted Doctors</h3>
-                <p>Connect with verified healthcare experts.</p>
-              </div>
-              <div class="ct-card">
-                <div class="ct-card-icon">
-                  <img src="assets/img/icon/eclinicpro-online-booking.png" alt="Doctor" width="70" height="50">
-                </div>
-                <h3>Book in Seconds</h3>
-                <p>Schedule appointments instantly.</p>
-              </div>
-              <div class="ct-card">
-                <div class="ct-card-icon">
-                  <img src="assets/img/icon/eclinicpro-medical-aid.png" alt="Doctor" width="70" height="50">
-                </div>
-                <h3>Health Records</h3>
-                <p>Keep records safe and accessible.</p>
-              </div>
-            </div>
         </div>
 
+        <!-- Sign in / create account + why create an account -->
+        <div class="pl-access">
+              <?php
+              $ptCaptcha        = ecp_recaptcha_config();
+              $ptCaptchaEnabled = !empty($ptCaptcha['enabled']);
+              $ptCaptchaSiteKey = (string) ($ptCaptcha['site_key'] ?? '');
+              ?>
+              <div class="pt-card pt-card-signin" x-data="patientInlineAuth(<?= $ptCaptchaEnabled ? 'true' : 'false' ?>)">
+                <div class="pt-card-head">
+                  <h2 x-text="step === 'code' ? 'Verify your number' : 'Access Your Health Account'"></h2>
+                  <p class="lede" x-text="subline()"></p>
+                </div>
 
+                <!-- Sign in / Create account toggle (step 1 only) -->
+                <div class="pt-auth-tabs" x-show="step === 'phone'">
+                  <button type="button" :class="intent === 'signin' ? 'is-active' : ''"
+                    @click="intent = 'signin'; errorMsg = ''">Sign in</button>
+                  <button type="button" :class="intent === 'signup' ? 'is-active' : ''"
+                    @click="intent = 'signup'; errorMsg = ''">Create account</button>
+                </div>
 
-        <!-- Right: INLINE sign-in / sign-up form (same OTP flow as the modal) -->
+                <!-- STEP 1: phone -->
+                <form class="pt-auth-form" x-show="step === 'phone'" @submit.prevent="sendOtp()">
+                  <label>
+                    <span class="pt-auth-lbl" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Mobile number</span>
+                    <div class="pt-phone-field">
+                      <span class="pt-phone-cc"><svg viewBox="0 0 22 15" aria-hidden="true"><rect width="22" height="5" fill="#ff9933"/><rect y="5" width="22" height="5" fill="#fff"/><rect y="10" width="22" height="5" fill="#138808"/><circle cx="11" cy="7.5" r="1.8" fill="none" stroke="#000080" stroke-width=".7"/></svg>+91</span>
+                      <input type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="10"
+                        x-model="phoneDigits"
+                        @input="phoneDigits = phoneDigits.replace(/\D/g, '').slice(0,10)"
+                        @focus="loadCaptcha()"
+                        :disabled="busy" placeholder="Enter 10-digit mobile number" required>
+                    </div>
+                  </label>
+                  <p class="pt-hint" x-text="intent === 'signup' ? 'We\'ll create your account once you confirm the code.' : 'We\'ll send a 6-digit code via WhatsApp. No password to remember.'"></p>
+                  <p class="pt-auth-err" x-show="errorMsg" x-html="errorMsg"></p>
+                  <?php if ($ptCaptchaEnabled && $ptCaptchaSiteKey !== ''): ?>
+                    <div class="pt-auth-captcha">
+                      <div class="g-recaptcha" data-sitekey="<?= htmlspecialchars($ptCaptchaSiteKey) ?>"></div>
+                    </div>
+                  <?php endif; ?>
+                  <button type="submit" class="btn btn-primary pt-cta-signin" :disabled="busy || phoneDigits.length < 10">
+                    <span x-show="!busy" x-text="(intent === 'signup' ? 'Create my account' : 'Send OTP') + ' →'"></span>
+                    <span x-show="busy">Sending…</span>
+                  </button>
+                  <p class="pt-auth-tos">By continuing, you agree to our <a href="/terms" target="_blank">Terms of Service</a> &amp; <a href="/privacy-policy" target="_blank">Privacy Policy</a>.</p>
+                </form>
 
+                <!-- STEP 2: code -->
+                <form class="pt-auth-form" x-show="step === 'code'" @submit.prevent="verifyOtp()">
+                  <div class="pt-auth-back" @click="step = 'phone'; errorMsg = ''">‹ Change number</div>
+
+                  <template x-if="phoneExists && nameHint">
+                    <div class="pt-auth-welcome">Welcome back, <strong x-text="nameHint"></strong> 👋
+                      <span>Enter the code we sent to <strong x-text="'+91 ' + phoneDigits"></strong>.</span>
+                    </div>
+                  </template>
+                  <template x-if="!phoneExists">
+                    <div class="pt-auth-welcome new">Setting up your account
+                      <span>We sent a code to <strong x-text="'+91 ' + phoneDigits"></strong>.</span>
+                    </div>
+                  </template>
+                  <template x-if="devCode">
+                    <div class="pt-auth-dev">DEV code: <strong x-text="devCode"></strong></div>
+                  </template>
+
+                  <label>
+                    <span class="pt-auth-lbl">6-digit code</span>
+                    <input type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6"
+                      x-model="code" x-ref="codeInput"
+                      @input="code = code.replace(/\D/g, '').slice(0,6)"
+                      :disabled="busy" placeholder="••••••" required>
+                  </label>
+                  <template x-if="!phoneExists">
+                    <label>
+                      <span class="pt-auth-lbl">Your full name</span>
+                      <input type="text" x-model="name" :disabled="busy" placeholder="e.g. Riya Mehta" maxlength="120" required>
+                    </label>
+                  </template>
+                  <template x-if="!phoneExists">
+                    <label>
+                      <span class="pt-auth-lbl">Referral code <span style="font-weight:400;color:var(--mute)">(optional)</span></span>
+                      <input type="text" x-model="referral" :disabled="busy" placeholder="e.g. ECP-RAHUL7K" maxlength="20"
+                        autocapitalize="characters" @input="referral = referral.toUpperCase().replace(/\s/g, '')">
+                    </label>
+                  </template>
+                  <p class="pt-auth-err" x-show="errorMsg" x-html="errorMsg"></p>
+                  <?php if ($ptCaptchaEnabled && $ptCaptchaSiteKey !== ''): ?>
+                    <div class="pt-auth-captcha">
+                      <div class="g-recaptcha" data-sitekey="<?= htmlspecialchars($ptCaptchaSiteKey) ?>"></div>
+                    </div>
+                  <?php endif; ?>
+                  <button type="submit" class="btn btn-primary pt-cta-signin"
+                    :disabled="busy || code.length !== 6 || (!phoneExists && !name.trim())">
+                    <span x-show="!busy" x-text="phoneExists ? 'Sign in' : 'Create account'"></span>
+                    <span x-show="busy">Verifying…</span>
+                  </button>
+                  <button type="button" class="pt-auth-resend" :disabled="busy || resendCountdown > 0" @click="resendOtp()">
+                    <span x-show="resendCountdown === 0">Resend code</span>
+                    <span x-show="resendCountdown > 0">Resend in <span x-text="resendCountdown"></span>s</span>
+                  </button>
+                </form>
+
+                <div class="pt-trust" x-show="step === 'phone'">
+                  <span>🔒 Private & secure</span>
+                  <span>🇮🇳 ABHA-ready</span>
+                </div>
+              </div>
+
+          <div class="pl-why">
+            <h2>Why create an eClinicPro Patient Account?</h2>
+            <div class="pl-why-grid">
+              <ul class="pl-why-list">
+                <li><h3>1. Find trusted doctors</h3><p>Search verified specialists, check real consultation fees, timings and patient reviews.</p></li>
+                <li><h3>2. Book appointments instantly</h3><p>Choose your date and time slot and get instant confirmation, no calls needed.</p></li>
+                <li><h3>3. Secure digital health records</h3><p>Store prescriptions, lab reports and vaccination history in one place for your whole family.</p></li>
+              </ul>
+              <figure class="pl-why-photo">
+                <img src="/assets/img/patient/why-account.webp" alt="A doctor talking with a patient" width="566" height="650" loading="lazy">
+              </figure>
+            </div>
+          </div>
+        </div>
 
       </div>
-</div>
-</section>
+    </section>
 
 <!-- ============ FEATURE SHOWCASE (alternating image + text) ============ -->
 <?php

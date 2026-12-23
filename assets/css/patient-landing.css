@@ -1,0 +1,77 @@
+/* Logged-out /patient — lab offer hero + sign-in / why-create-account. Scoped under .pl. */
+.pl { --pg:#14a373; --pg-dark:#0e855d; --pink:#0c1f19; --ptext:#2b3a36; --pmute:#5d6b67; --prule:#e3eae7; font-family:'Manrope','Inter',sans-serif; color:var(--ptext); }
+.pl h1,.pl h2,.pl h3 { font-family:'Manrope','Inter',sans-serif; color:var(--pink); letter-spacing:-.025em; margin:0; }
+.pl p { margin:0; }
+.pl a:focus-visible, .pl button:focus-visible { outline:3px solid var(--pink); outline-offset:2px; }
+
+/* ── Hero ── */
+.pl-band { margin:0 -20px; padding:44px 20px 56px; background:linear-gradient(120deg,#eaf7f1 0%,#f4fbf8 60%,#e9f7f0 100%); border-radius:24px; }
+.pl-offer { display:grid; grid-template-columns:minmax(0,1.1fr) minmax(0,1fr); gap:48px; align-items:center; max-width:1180px; margin:0 auto; padding:0 20px; }
+.pl-assoc { display:inline-flex; align-items:center; gap:12px; flex-wrap:wrap; background:#fff; border-radius:14px; padding:12px 20px; box-shadow:0 8px 24px rgba(7,61,43,.08); margin-bottom:26px; }
+.pl-assoc img { height:30px; width:auto; display:block; }
+.pl-assoc span { font-size:13.5px; font-weight:600; letter-spacing:.02em; text-transform:uppercase; color:#243a53; }
+.pl-badge { display:inline-block; background:#d8f1e5; color:#0b6b48; font-size:13.5px; font-weight:700; letter-spacing:.03em; text-transform:uppercase; padding:8px 16px; border-radius:8px; margin-bottom:18px; }
+.pl-offer h1 { font-size:clamp(30px,3.8vw,46px); line-height:1.15; font-weight:800; color:#0a3b2b; margin-bottom:20px; }
+.pl-lede { font-size:17px; line-height:1.7; max-width:600px; margin-bottom:24px; }
+.pl-checks { list-style:none; margin:0 0 30px; padding:0; display:grid; grid-template-columns:1fr 1fr; gap:12px 26px; max-width:620px; }
+.pl-checks li { position:relative; padding-left:28px; font-size:15px; font-weight:600; line-height:1.4; color:#26362f; }
+.pl-checks li::before { content:''; position:absolute; left:3px; top:3px; width:6px; height:11px; border:solid var(--pg); border-width:0 2px 2px 0; transform:rotate(40deg); }
+.pl-actions { display:flex; align-items:center; flex-wrap:wrap; gap:22px; }
+.pl-btn { display:inline-flex; align-items:center; gap:10px; background:var(--pg); color:#fff; border:0; cursor:pointer; font:inherit; font-weight:700; font-size:17px; padding:15px 28px; border-radius:10px; box-shadow:0 8px 20px rgba(20,163,115,.28); transition:background .15s, transform .15s; }
+.pl-btn:hover { background:var(--pg-dark); transform:translateY(-1px); }
+.pl-link { background:none; border:0; cursor:pointer; font:inherit; font-weight:700; font-size:17px; color:#0e855d; padding:4px 0; }
+.pl-link:hover { text-decoration:underline; }
+.pl-note { margin-top:20px; font-size:14.5px; color:var(--pmute); }
+.pl-photo { margin:0; border-radius:22px; overflow:hidden; box-shadow:0 24px 60px rgba(7,61,43,.16); }
+.pl-photo img { display:block; width:100%; height:auto; aspect-ratio:1/1; object-fit:cover; object-position:30% center; }
+
+/* ── Access: sign-in card + why create account ── */
+.pl-access { display:grid; grid-template-columns:minmax(0,.95fr) minmax(0,1.25fr); gap:44px; align-items:start; max-width:1180px; margin:56px auto 0; padding:0 20px; }
+.pl .pt-card-signin { max-width:none; margin:0; padding:0; border:1px solid var(--prule); border-radius:18px; overflow:hidden; box-shadow:0 14px 40px rgba(7,61,43,.07); }
+.pl .pt-auth-tabs { background:none; border-radius:0; padding:0; gap:0; margin:0; border-bottom:1px solid var(--prule); }
+.pl .pt-auth-tabs button { position:relative; padding:18px 12px; border-radius:0; font-size:17px; font-weight:600; color:#33433e; background:none; box-shadow:none; }
+.pl .pt-auth-tabs button.is-active, .pl .pt-auth-tabs button.is-active:hover { background:none; box-shadow:none; color:var(--pg); }
+.pl .pt-auth-tabs button.is-active::after { content:''; position:absolute; left:0; right:0; bottom:-1px; height:3px; background:var(--pg); }
+.pl .pt-card-head, .pl .pt-auth-form, .pl .pt-trust { padding-left:34px; padding-right:34px; }
+.pl .pt-card-head { padding-top:30px; margin-bottom:18px; order:0; }
+.pl .pt-card-head h2 { font-size:clamp(24px,2.4vw,29px); font-weight:800; margin-bottom:8px; }
+.pl .pt-card-head .lede { font-size:16.5px; color:#33433e; line-height:1.5; margin:0; }
+.pl .pt-card-signin { display:flex; flex-direction:column; }
+.pl .pt-card-signin > .pt-auth-tabs { order:-1; }
+.pl .pt-auth-form { padding-bottom:6px; gap:12px; }
+.pl .pt-phone-field { border-radius:10px; border-color:#dbe4e0; }
+.pl .pt-phone-cc { display:flex; align-items:center; gap:8px; background:#fff; padding:0 16px; font-size:16px; font-weight:600; color:#26362f; }
+.pl .pt-phone-cc svg { width:22px; height:15px; border-radius:2px; box-shadow:0 0 0 1px rgba(0,0,0,.12); }
+.pl .pt-phone-field input { padding:15px 16px; font-size:16px; }
+.pl .pt-hint { font-size:14px; color:var(--pmute); margin:0; }
+.pl .pt-cta-signin { display:flex; align-items:center; justify-content:center; gap:10px; width:100%; background:var(--pg); border:0; border-radius:10px; padding:16px; font-size:17px; font-weight:700; box-shadow:none; margin-top:6px; }
+.pl .pt-cta-signin:hover:not(:disabled) { background:var(--pg-dark); }
+.pl .pt-cta-signin:disabled { opacity:.55; }
+.pl .pt-auth-tos { text-align:left; font-size:13.5px; line-height:1.6; margin:10px 0 4px; }
+.pl .pt-auth-tos a { color:var(--pg); text-decoration:none; font-weight:600; }
+.pl .pt-trust { padding-top:6px; padding-bottom:26px; display:flex; gap:18px; flex-wrap:wrap; font-size:13px; color:var(--pmute); }
+.pl .pt-auth-form[x-show]:last-of-type { padding-bottom:26px; }
+
+.pl-why h2 { font-size:clamp(22px,2.4vw,28px); font-weight:800; margin-bottom:22px; }
+.pl-why-grid { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:22px; align-items:stretch; }
+.pl-why-list { list-style:none; margin:0; padding:0; display:grid; gap:14px; }
+.pl-why-list li { background:#fff; border:1px solid var(--prule); border-radius:14px; padding:20px 22px; box-shadow:0 4px 14px rgba(7,61,43,.04); }
+.pl-why-list h3 { font-size:15.5px; font-weight:800; text-transform:uppercase; letter-spacing:.01em; margin-bottom:8px; }
+.pl-why-list p { font-size:15.5px; line-height:1.6; }
+.pl-why-photo { margin:0; border-radius:18px; overflow:hidden; box-shadow:0 14px 40px rgba(7,61,43,.1); min-height:260px; }
+.pl-why-photo img { display:block; width:100%; height:100%; object-fit:cover; }
+
+@media (max-width:1000px) {
+  .pl-offer, .pl-access, .pl-why-grid { grid-template-columns:minmax(0,1fr); }
+  .pl-offer { gap:30px; }
+  .pl-photo img { aspect-ratio:4/3; }
+  .pl-access { gap:34px; }
+  .pl-why-photo { order:-1; max-height:340px; }
+}
+@media (max-width:600px) {
+  .pl-band { margin:0 -12px; padding:28px 12px 40px; border-radius:18px; }
+  .pl-checks { grid-template-columns:1fr; }
+  .pl-btn { width:100%; justify-content:center; }
+  .pl .pt-card-head, .pl .pt-auth-form, .pl .pt-trust { padding-left:20px; padding-right:20px; }
+  .pl-assoc { padding:10px 14px; }
+}
