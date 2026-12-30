@@ -10,6 +10,7 @@ while (count($packRows) < 4) {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Rx WhatsApp — Super Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -65,7 +66,7 @@ while (count($packRows) < 4) {
                     <p class="text-sm">Packs doctors can buy <span class="text-xs text-slate-500">(price in ₹ before 18% GST; leave a row blank to remove it)</span></p>
                     <div class="mt-2 grid gap-2 sm:grid-cols-4">
                         <?php foreach ($packRows as $p): ?>
-                        <div class="flex items-center gap-1 rounded border p-2 text-sm">
+                        <div class="flex flex-wrap items-center gap-1 rounded border p-2 text-sm">
                             <input type="number" min="1" name="pack_qty[]" value="<?= $h($p['qty']) ?>" placeholder="Qty" class="w-20 rounded border px-2 py-1">
                             <span class="text-slate-400">for ₹</span>
                             <input type="number" min="1" step="0.01" name="pack_price[]" value="<?= $h($p['price']) ?>" placeholder="Price" class="w-20 rounded border px-2 py-1">
@@ -123,7 +124,7 @@ while (count($packRows) < 4) {
         <section class="rounded-lg bg-white p-5 shadow-sm">
             <div class="flex flex-wrap items-center justify-between gap-3">
                 <h2 class="font-semibold">Clinics</h2>
-                <form method="get" class="flex gap-2">
+                <form method="get" class="flex flex-wrap gap-2">
                     <input type="search" name="q" value="<?= $h($q) ?>" placeholder="Clinic name or ID" class="rounded border px-2 py-1.5 text-sm">
                     <button class="rounded border px-3 py-1.5 text-sm">Search</button>
                 </form>

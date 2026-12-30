@@ -9,9 +9,9 @@ $statusColors = [
 ];
 ?>
 <header class="border-b bg-slate-900 text-white">
-    <div class="mx-auto flex max-w-5xl items-center justify-between px-6 py-3">
+    <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-3 sm:px-6">
         <a href="/partner/dashboard" class="font-semibold">eClinicPro Partners</a>
-        <nav class="flex items-center gap-4 text-sm">
+        <nav class="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
             <a href="/partner/dashboard" class="hover:underline">Dashboard</a>
             <a href="/partner/referrals" class="hover:underline">Referrals</a>
             <a href="/partner/earnings" class="hover:underline">Earnings</a>

@@ -25,6 +25,7 @@ $label = 'block text-[12.5px] font-medium text-tx2';
     <title>Become a Health Creator · eClinicPro Wellness Hub</title>
     <?php require dirname(__DIR__) . '/store_vendor/_pg_head.php'; ?>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+<?php require_once dirname(__DIR__) . '/components/mobile_fixes.php'; ?>
 </head>
 <body class="min-h-screen bg-bg font-sans text-tx">
 <div class="mx-auto max-w-3xl px-3 py-6 md:px-4 md:py-10">

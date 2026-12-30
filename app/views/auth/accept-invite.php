@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Accept invitation — ManageClinic</title>
     <script src="https://cdn.tailwindcss.com"></script>
+<?php require_once dirname(__DIR__) . '/components/mobile_fixes.php'; ?>
 </head>
 <body class="min-h-screen bg-slate-50 flex items-center justify-center p-4">
     <div class="w-full max-w-md rounded-xl border bg-white p-8 shadow-sm">

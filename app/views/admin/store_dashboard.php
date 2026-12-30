@@ -16,6 +16,7 @@ $r = static fn ($p): string => ((int) $p < 0 ? '−' : '') . '₹' . ProductServ
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Store dashboard — Super Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>

@@ -2,8 +2,10 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Invalid invitation</title>
     <script src="https://cdn.tailwindcss.com"></script>
+<?php require_once dirname(__DIR__) . '/components/mobile_fixes.php'; ?>
 </head>
 <body class="min-h-screen bg-slate-50 flex items-center justify-center p-4">
     <div class="max-w-md rounded-xl border bg-white p-8 text-center">

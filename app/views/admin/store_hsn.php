@@ -44,6 +44,7 @@ $form = static function (?array $r) use ($e, $rates, $in, $csrf): string {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>HSN codes &amp; GST — Super Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>

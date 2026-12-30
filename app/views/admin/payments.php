@@ -20,6 +20,7 @@ $rzpDash = 'https://dashboard.razorpay.com/app/payments/';
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Subscription Payments — Super Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -219,7 +220,7 @@ $rzpDash = 'https://dashboard.razorpay.com/app/payments/';
         <?php if (($pages ?? 1) > 1): ?>
         <div class="flex items-center justify-between text-sm">
             <div class="text-slate-500">Page <?= (int) $page ?> of <?= (int) $pages ?> · <?= (int) $total ?> invoices</div>
-            <div class="flex gap-2">
+            <div class="flex flex-wrap gap-2">
                 <?php if ($page > 1): ?>
                 <a href="<?= htmlspecialchars($urlWith(['page' => $page - 1])) ?>" class="rounded border bg-white px-3 py-1.5 hover:bg-slate-50">Previous</a>
                 <?php endif; ?>

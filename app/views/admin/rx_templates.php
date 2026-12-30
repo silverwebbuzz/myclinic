@@ -5,6 +5,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Rx Templates — Super Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -38,7 +39,7 @@
             <span class="text-sm text-slate-400"><?= count($templates) ?> templates</span>
         </form>
 
-        <div class="overflow-hidden rounded-xl border border-slate-200 bg-white">
+        <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
             <table data-filter="Mode,Status" class="w-full text-sm">
                 <thead class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
                     <tr>

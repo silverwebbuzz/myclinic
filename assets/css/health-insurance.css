@@ -243,24 +243,27 @@
   .hi-head.is-row { flex-direction: column; align-items: flex-start; }
 }
 @media (max-width: 900px) {
-  .hi-hero-grid, .hi-split, .hi-faq-grid, .hi-grid2c, .hi-gloss { grid-template-columns: 1fr; }
+  .hi-hero-grid, .hi-split, .hi-faq-grid, .hi-grid2c, .hi-gloss { grid-template-columns: minmax(0, 1fr); }
   .hi-hero-grid { gap: 32px; }
   .hi-card { position: static; margin-top: 0; }
   .hi-faq-grid .hi-head { position: static; }
   .hi-sec { padding: 64px 0; }
 }
 @media (max-width: 640px) {
-  .hi-grid3, .hi-grid4, .hi-grid5 { grid-template-columns: 1fr; }
-  .hi-bar .wrap > ul { grid-template-columns: 1fr; }
+  .hi-grid3, .hi-grid4, .hi-grid5 { grid-template-columns: minmax(0, 1fr); }
+  .hi-bar .wrap > ul { grid-template-columns: minmax(0, 1fr); }
   .hi-bar li { border-left: 0; }
   .hi-card { padding: 24px 18px 22px; border-radius: 22px; }
   .hi-card-head { flex-direction: column; }
   .hi-members, .hi-seg { gap: 8px; }
-  .hi-members button { padding: 0 10px; font-size: 14px; }
-  .hi-grid2 { grid-template-columns: 1fr; }
+  .hi-members button { padding: 0 6px; min-width: 0; font-size: 14px; }
+  .hi-grid2 { grid-template-columns: minmax(0, 1fr); }
   .hi-stats { flex-direction: column; gap: 16px; }
   .hi-stats div + div { padding: 16px 0 0; border: 0; border-top: 1px solid #1c6b52; }
   .hi-tax > div { padding: 22px 20px; flex-direction: column; align-items: flex-start; gap: 8px; }
   .hi-cov, .hi-claim > div { padding: 24px 20px; }
+}
+@media (max-width: 350px) {
+  .hi-pill { white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) { .hi-toast, .hi-faq summary svg { transition: none; } }

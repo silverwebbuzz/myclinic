@@ -8,6 +8,7 @@ $isCamp = $form['kind'] === 'free_camp';
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>List a <?= $isCamp ? 'free camp' : 'event' ?> · Wellness Hub · Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>

@@ -2,9 +2,11 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($profile['full_name'] ?? 'Doctor') ?> — ManageClinic</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script type="application/ld+json"><?= $jsonLd ?? '{}' ?></script>
+<?php require_once dirname(__DIR__) . '/components/mobile_fixes.php'; ?>
 </head>
 <body class="bg-slate-50">
     <header class="border-b bg-white px-4 py-4">

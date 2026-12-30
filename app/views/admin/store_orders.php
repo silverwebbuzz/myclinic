@@ -19,6 +19,7 @@ $badge = ['pending_payment' => 'bg-amber-100 text-amber-800', 'paid' => 'bg-sky-
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Store orders — Super Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>

@@ -11,6 +11,7 @@ foreach ($parameters as $p) {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($product['name']) ?> — Lab Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -162,7 +163,7 @@ foreach ($parameters as $p) {
                   class="mt-4 flex flex-wrap items-end gap-3"
                   onsubmit="return confirm('Permanently delete this product? This cannot be undone.');">
                 <input type="hidden" name="_csrf" value="<?= htmlspecialchars($csrf) ?>">
-                <label class="block text-sm">
+                <label class="block min-w-0 max-w-full text-sm">
                     <span class="text-rose-900">Type the product name to confirm</span>
                     <input type="text" name="confirm_name" required autocomplete="off"
                            placeholder="<?= htmlspecialchars($product['name']) ?>"

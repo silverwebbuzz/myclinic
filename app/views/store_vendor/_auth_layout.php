@@ -10,6 +10,7 @@ $e = static fn ($v): string => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8'
     <meta name="robots" content="noindex">
     <title><?= $e($pageTitle ?? 'Sellers') ?> · eClinicPro Store</title>
     <?php require __DIR__ . '/_pg_head.php'; ?>
+<?php require_once dirname(__DIR__) . '/components/mobile_fixes.php'; ?>
 </head>
 <body class="min-h-screen bg-bg font-sans text-tx">
 <div class="flex min-h-screen items-center justify-center px-4 py-10">

@@ -7,6 +7,7 @@ $reasons = ['fake' => 'Looks fake / spam', 'hidden_fees' => 'Hidden fees', 'medi
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Reports · Wellness Hub · Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -16,7 +17,7 @@ $reasons = ['fake' => 'Looks fake / spam', 'hidden_fees' => 'Hidden fees', 'medi
     <main class="mx-auto max-w-6xl px-6 py-6">
         <h1 class="text-xl font-semibold">Wellness Hub — reports</h1>
         <p class="text-sm text-slate-500">Visitors can report camps and events on the website, and posts too in the app. Open the item to unpublish it if the report is right.</p>
-        <div class="mt-4 flex gap-2">
+        <div class="mt-4 flex flex-wrap gap-2">
             <?php foreach (['open' => 'Open', 'resolved' => 'Resolved', 'dismissed' => 'Dismissed'] as $k => $l): ?>
                 <a href="/admin/wellness/reports?status=<?= $k ?>" class="rounded-full px-3 py-1.5 text-xs font-semibold <?= $status === $k ? 'bg-slate-800 text-white' : 'bg-white text-slate-700 ring-1 ring-slate-200' ?>"><?= $l ?></a>
             <?php endforeach; ?>

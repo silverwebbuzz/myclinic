@@ -14,6 +14,7 @@ $countFor = static function (string $t) use ($counts): ?int {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Camps &amp; events · Wellness Hub · Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>

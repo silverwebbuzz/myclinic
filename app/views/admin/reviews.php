@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Review moderation</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -14,7 +15,7 @@
             <div class="ui-card p-4" data-filter-row data-f-rating="<?= (int) ($r['rating'] ?? 0) ?>★">
                 <p class="font-medium"><?= htmlspecialchars($r['reviewer_name'] ?? '') ?> — <?= (int) ($r['rating'] ?? 0) ?>★</p>
                 <p class="mt-1 text-sm text-slate-600"><?= htmlspecialchars($r['body'] ?? '') ?></p>
-                <div class="mt-3 flex gap-2">
+                <div class="mt-3 flex flex-wrap gap-2">
                     <form method="post" action="/admin/reviews/approve">
                         <input type="hidden" name="_csrf" value="<?= htmlspecialchars($csrf ?? '') ?>">
                         <input type="hidden" name="review_id" value="<?= (int) ($r['id'] ?? 0) ?>">

@@ -10,6 +10,7 @@ $rows = array_pad($settings['packs'], 4, ['qty' => '', 'price' => '']);
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Billing &amp; credits · Wellness Hub · Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -50,7 +51,7 @@ $rows = array_pad($settings['packs'], 4, ['qty' => '', 'price' => '']);
                 <h2 class="font-semibold">Credit packs (price before GST)</h2>
                 <div class="mt-3 space-y-2">
                     <?php foreach ($rows as $p): ?>
-                        <div class="flex items-center gap-2 text-sm">
+                        <div class="flex flex-wrap items-center gap-2 text-sm">
                             <input type="number" name="pack_qty[]" min="1" max="1000" value="<?= $h($p['qty']) ?>" placeholder="posts" class="w-24 rounded border px-2 py-1.5">
                             <span class="text-slate-500">posts for ₹</span>
                             <input type="number" name="pack_price[]" min="1" step="0.01" value="<?= $h($p['price']) ?>" placeholder="price" class="w-28 rounded border px-2 py-1.5">

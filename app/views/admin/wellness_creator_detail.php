@@ -40,6 +40,7 @@ $isDoctor = $kind === 'doctor';
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= $h($c['display_name']) ?> · Health Creators · Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -181,7 +182,7 @@ $isDoctor = $kind === 'doctor';
                                 <input type="hidden" name="_csrf" value="<?= $h($csrf) ?>">
                                 <input name="register" maxlength="120" placeholder="Register checked, e.g. NMC IMR / Gujarat Medical Council (required to verify)" class="w-full rounded border px-2 py-1.5 text-sm">
                                 <input name="note" maxlength="600" placeholder="Note to creator (required to reject)" class="w-full rounded border px-2 py-1.5 text-sm">
-                                <div class="flex gap-2">
+                                <div class="flex flex-wrap gap-2">
                                     <button name="decision" value="verify" class="rounded bg-sky-700 px-3 py-1.5 text-xs font-semibold text-white hover:bg-sky-800" onclick="return confirm('Confirm you checked the official register and the documents match.')">Verify</button>
                                     <button name="decision" value="reject" class="rounded border bg-white px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-50">Reject</button>
                                 </div>

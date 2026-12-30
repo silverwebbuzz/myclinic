@@ -26,6 +26,7 @@ $input = 'mt-1 block w-full rounded border px-3 py-1.5 text-sm';
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Store email — Super Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -118,7 +119,7 @@ $input = 'mt-1 block w-full rounded border px-3 py-1.5 text-sm';
                     The wording must be approved by Meta, so it is edited on <a href="/admin/messaging" class="text-sky-700 hover:underline">Messaging</a>, not here.
                     A template sends only when it is switched on here, approved there, and platform messaging is on.</p>
             </div>
-            <div class="flex gap-2 text-xs">
+            <div class="flex flex-wrap gap-2 text-xs">
                 <span class="rounded-full px-2.5 py-1 <?= $messagingOn ? 'bg-emerald-100 text-emerald-800' : 'bg-red-100 text-red-700' ?>">Messaging <?= $messagingOn ? 'on' : 'off' ?></span>
                 <span class="rounded-full px-2.5 py-1 <?= $whatsappConfigured ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800' ?>">WhatsApp API <?= $whatsappConfigured ? 'configured' : 'not configured' ?></span>
             </div>
@@ -174,7 +175,7 @@ $input = 'mt-1 block w-full rounded border px-3 py-1.5 text-sm';
     <section id="log" class="rounded-xl border bg-white p-5 shadow-sm">
         <div class="flex flex-wrap items-center justify-between gap-2">
             <h2 class="font-semibold">Recent store emails &amp; WhatsApp</h2>
-            <div class="flex gap-1 text-xs">
+            <div class="flex flex-wrap gap-1 text-xs">
                 <?php foreach (['' => 'All', 'sent' => 'Sent', 'queued' => 'Queued', 'failed' => 'Failed', 'skipped' => 'Skipped', 'disabled' => 'Switched off'] as $k => $l): ?>
                     <a href="?status=<?= $k ?>#log" class="rounded-full px-2.5 py-1 <?= $status === $k ? 'bg-slate-800 text-white' : 'bg-slate-100' ?>"><?= $l ?></a>
                 <?php endforeach; ?>

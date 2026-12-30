@@ -41,6 +41,7 @@ $toggleBtn = static function (bool $on, string $action, string $csrf, string $re
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Lab Tests & Packages — Super Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -291,7 +292,7 @@ $toggleBtn = static function (bool $on, string $action, string $csrf, string $re
         <?php if ($pages > 1): ?>
         <div class="flex items-center justify-between text-sm">
             <span class="text-slate-500">Page <?= $page ?> of <?= $pages ?></span>
-            <div class="flex gap-2">
+            <div class="flex flex-wrap gap-2">
                 <?php if ($page > 1): ?>
                 <a href="?<?= htmlspecialchars($qs(['page' => $page - 1])) ?>" class="rounded border px-3 py-1 hover:bg-slate-50">Prev</a>
                 <?php endif; ?>

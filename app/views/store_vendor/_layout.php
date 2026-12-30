@@ -87,6 +87,7 @@ $initials = strtoupper(implode('', array_map(static fn ($w) => mb_substr($w, 0, 
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
     <!-- Date boxes show 06-10-2026 on desktop; phones keep their own date wheel (file lives on the main site). -->
     <script defer src="https://eclinicpro.com/assets/js/ecp-datepicker.js?v=20261007"></script>
+<?php require_once dirname(__DIR__) . '/components/mobile_fixes.php'; ?>
 </head>
 <body class="min-h-screen bg-bg font-sans text-tx" x-data="{ menu: false }">
 <div class="flex min-h-screen">

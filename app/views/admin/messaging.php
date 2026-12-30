@@ -14,6 +14,7 @@ $enabled = ($settings['messaging_enabled']['setting_value'] ?? '0') === '1';
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Messaging — Super Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -37,7 +38,7 @@ $enabled = ($settings['messaging_enabled']['setting_value'] ?? '0') === '1';
         </div>
         <?php endif; ?>
 
-        <nav class="flex gap-3 text-sm">
+        <nav class="flex flex-wrap gap-3 text-sm">
             <a href="#connection" class="text-emerald-700 hover:underline">Connection</a>
             <a href="#templates" class="text-emerald-700 hover:underline">Templates</a>
             <a href="#rules" class="text-emerald-700 hover:underline">Rules &amp; cost control</a>

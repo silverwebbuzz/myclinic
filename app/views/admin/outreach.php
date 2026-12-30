@@ -20,6 +20,7 @@ $statusBadge = [
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Outreach · Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -163,7 +164,7 @@ $statusBadge = [
         <?php if ($pages > 1): ?>
         <div class="mt-4 flex items-center justify-between text-sm">
             <span class="text-slate-500">Page <?= (int) $page ?> of <?= (int) $pages ?> · <?= (int) $total ?> clinics</span>
-            <div class="flex gap-2">
+            <div class="flex flex-wrap gap-2">
                 <?php
                 $mk = fn (int $p) => '/admin/outreach?' . http_build_query(array_merge($qsParts, ['page' => $p]));
                 ?>

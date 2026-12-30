@@ -11,6 +11,7 @@ $short = ['recipe' => 'Recipes', 'exercise' => 'Exercises', 'tip' => 'Tips', 'vi
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Health Creators · Wellness Hub · Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -29,7 +30,7 @@ $short = ['recipe' => 'Recipes', 'exercise' => 'Exercises', 'tip' => 'Tips', 'vi
                 </a>
             <?php endforeach; ?>
             <span class="flex-1"></span>
-            <form method="get" action="/admin/wellness/creators" class="flex gap-2">
+            <form method="get" action="/admin/wellness/creators" class="flex flex-wrap gap-2">
                 <input type="hidden" name="tab" value="<?= $h($tab) ?>">
                 <input name="q" value="<?= $h($q) ?>" placeholder="Name, email, city or phone" class="w-60 rounded border px-2 py-1.5 text-sm">
                 <button class="rounded bg-slate-800 px-3 py-1.5 text-xs font-semibold text-white">Search</button>

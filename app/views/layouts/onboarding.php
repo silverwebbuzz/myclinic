@@ -6,9 +6,10 @@
     <title><?= htmlspecialchars($title ?? 'Setup — ManageClinic') ?></title>
     <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&display=swap">
-    <link rel="stylesheet" href="/assets/app.css">
+    <link rel="stylesheet" href="/assets/app.css?v=<?= @filemtime(dirname(__DIR__, 2) . '/public/assets/app.css') ?: 1 ?>">
     <link rel="stylesheet" href="/assets/onboarding.css?v=<?= @filemtime(dirname(__DIR__, 2) . '/public/assets/onboarding.css') ?: 1 ?>">
     <script defer src="/assets/alpine.min.js"></script>
+<?php require_once dirname(__DIR__) . '/components/mobile_fixes.php'; ?>
 </head>
 <body class="ob-body min-h-screen bg-slate-50 text-slate-900">
     <header class="ob-top">

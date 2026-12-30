@@ -3606,6 +3606,7 @@ $otherSpecs = array_filter($allSpecs, fn($s) => $s['slug'] !== $spec['slug']);
 
         .spec-ben-img-ph {
             min-height: 360px;
+            transform: none;   /* the 1.3x zoom ran off narrow screens */
         }
 
         .spec-cmp-grid {

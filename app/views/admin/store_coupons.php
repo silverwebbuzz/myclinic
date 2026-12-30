@@ -16,6 +16,7 @@ $in = 'mt-1 w-full rounded border px-2 py-1.5 text-sm';
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Store coupons — Super Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>

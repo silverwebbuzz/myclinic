@@ -13,6 +13,7 @@ $e = static fn ($v): string => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8'
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Store settings — Super Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>

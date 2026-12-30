@@ -29,7 +29,7 @@ $d = static fn (?string $ymd): string => $ymd ? date('d M Y', strtotime($ymd)) :
     <main class="mx-auto max-w-6xl px-6 py-6">
         <h1 class="text-xl font-semibold">Clinics for corporate work</h1>
         <p class="text-sm text-slate-600">Switch clinics on after you've talked to them; companies can then add them. Verify each doctor's registration before they can sign fitness certificates.</p>
-        <nav class="mt-4 flex gap-4 border-b border-slate-200 text-sm font-medium">
+        <nav class="mt-4 flex flex-wrap gap-4 border-b border-slate-200 text-sm font-medium">
             <a href="/admin/corporate/providers" class="-mb-px border-b-2 px-1 pb-2 <?= $tabCls($tab === 'clinics') ?>">Clinics</a>
             <a href="/admin/corporate/providers?tab=doctors" class="-mb-px border-b-2 px-1 pb-2 <?= $tabCls($tab === 'doctors') ?>">Doctors to verify <?= $pending > 0 ? '<span class="ml-1 rounded-full bg-amber-100 px-1.5 text-xs text-amber-800">' . $pending . '</span>' : '' ?></a>
         </nav>
@@ -73,7 +73,7 @@ $d = static fn (?string $ymd): string => $ymd ? date('d M Y', strtotime($ymd)) :
                 </table>
             </div>
         <?php else: ?>
-            <div class="mt-4 flex gap-2 text-sm">
+            <div class="mt-4 flex flex-wrap gap-2 text-sm">
                 <?php foreach (['pending' => 'Waiting', 'verified' => 'Verified', 'rejected' => 'Rejected'] as $k => $label): ?>
                     <a href="/admin/corporate/providers?tab=doctors&status=<?= $k ?>" class="rounded-full px-3 py-1 <?= $status === $k ? 'bg-slate-800 text-white' : 'bg-white text-slate-600 ring-1 ring-slate-200' ?>"><?= $label ?></a>
                 <?php endforeach; ?>

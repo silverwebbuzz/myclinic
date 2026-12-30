@@ -21,6 +21,7 @@ $tabs = ['overview' => 'Overview & settings', 'referrals' => 'Referrals', 'custo
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Points &amp; referrals — Super Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -29,7 +30,7 @@ $tabs = ['overview' => 'Overview & settings', 'referrals' => 'Referrals', 'custo
 <main class="mx-auto max-w-6xl space-y-5 p-6">
     <h1 class="text-xl font-semibold">eClinicPro Points &amp; referrals</h1>
     <?php require __DIR__ . '/_store_flash.php'; ?>
-    <nav class="flex gap-2 text-sm">
+    <nav class="flex flex-wrap gap-2 text-sm">
         <?php foreach ($tabs as $k => $label): ?>
             <a href="/admin/store/rewards?tab=<?= $e($k) ?>" class="rounded-full px-3 py-1.5 <?= $tab === $k ? 'bg-slate-900 text-white' : 'bg-white text-slate-700 border' ?>"><?= $e($label) ?></a>
         <?php endforeach; ?>

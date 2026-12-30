@@ -594,6 +594,17 @@ $ecpPatientJson = $ecpPatient
         display: none !important
     }
 
+    /* Narrow or zoomed-in phones: a full-size logo pushes the menu button off screen. */
+    @media (max-width:350px) {
+        .logo {
+            width: 128px
+        }
+
+        .logo-img {
+            max-width: 128px
+        }
+    }
+
     @media (max-width:900px) {
         .nav-inner {
             padding: 0 20px;

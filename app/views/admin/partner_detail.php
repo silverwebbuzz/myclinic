@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Partner — Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -14,13 +15,13 @@
 
     <a href="/admin/partners" class="text-sm text-slate-500 hover:underline">← All partners</a>
 
-    <div class="mt-3 flex items-start justify-between">
+    <div class="mt-3 flex flex-wrap items-start justify-between gap-3">
         <div>
             <h1 class="text-lg font-semibold text-slate-900"><?= htmlspecialchars($partner['name']) ?></h1>
             <p class="text-sm text-slate-500"><?= htmlspecialchars($partner['email']) ?> · <?= htmlspecialchars((string) ($partner['phone'] ?? '—')) ?></p>
             <p class="text-xs text-slate-400">Code <span class="font-mono"><?= htmlspecialchars($partner['referral_code']) ?></span> · effective rate <?= number_format($effectivePercent, 2) ?>%</p>
         </div>
-        <div class="flex gap-2">
+        <div class="flex flex-wrap gap-2">
             <?php if ($partner['status'] !== 'active'): ?>
             <form method="post" action="/admin/partners/<?= (int) $partner['id'] ?>/approve">
                 <input type="hidden" name="_csrf" value="<?= htmlspecialchars($csrf) ?>">

@@ -237,7 +237,7 @@ $urlWith = static function (array $overrides) use ($q, $status, $payment, $dateF
         <?php if (($pages ?? 1) > 1): ?>
         <div class="flex items-center justify-between text-sm">
             <div class="text-slate-500">Page <?= (int) $page ?> of <?= (int) $pages ?></div>
-            <div class="flex gap-2">
+            <div class="flex flex-wrap gap-2">
                 <?php if ($page > 1): ?>
                 <a href="<?= htmlspecialchars($urlWith(['page' => $page - 1])) ?>" class="rounded border bg-white px-3 py-1.5 hover:bg-slate-50">Previous</a>
                 <?php endif; ?>

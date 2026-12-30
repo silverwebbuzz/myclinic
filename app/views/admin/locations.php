@@ -8,6 +8,7 @@ $citiesJson = htmlspecialchars(json_encode($cities ?? [], JSON_UNESCAPED_UNICODE
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>States &amp; Cities — Super Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -90,7 +91,7 @@ $citiesJson = htmlspecialchars(json_encode($cities ?? [], JSON_UNESCAPED_UNICODE
                 </label>
             </div>
 
-            <div class="overflow-hidden rounded-xl border bg-white shadow-sm">
+            <div class="overflow-x-auto rounded-xl border bg-white shadow-sm">
                 <table class="min-w-full text-left text-sm">
                     <thead class="bg-slate-50 text-xs uppercase text-slate-500">
                         <tr>
@@ -202,7 +203,7 @@ $citiesJson = htmlspecialchars(json_encode($cities ?? [], JSON_UNESCAPED_UNICODE
                        class="rounded border px-2 py-1.5 text-sm">
             </div>
 
-            <div class="overflow-hidden rounded-xl border bg-white shadow-sm">
+            <div class="overflow-x-auto rounded-xl border bg-white shadow-sm">
                 <table class="min-w-full text-left text-sm">
                     <thead class="bg-slate-50 text-xs uppercase text-slate-500">
                         <tr>

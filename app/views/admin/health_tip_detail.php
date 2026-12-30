@@ -54,6 +54,7 @@ foreach ($claimWords as $w) {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= $h($tip['title']) ?> · Health Tips review</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>

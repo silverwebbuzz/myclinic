@@ -3,7 +3,7 @@
         <h2 class="ui-section-title">Visits</h2>
     </div>
 
-    <div class="overflow-hidden ui-card">
+    <div class="overflow-x-auto ui-card">
         <table class="w-full text-sm">
             <thead class="bg-slate-50 text-left text-xs text-slate-500">
                 <tr>

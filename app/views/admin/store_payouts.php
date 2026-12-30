@@ -20,6 +20,7 @@ $totalAvailable = array_sum(array_map(static fn ($b) => max(0, (int) $b['availab
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Seller payouts — Super Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>

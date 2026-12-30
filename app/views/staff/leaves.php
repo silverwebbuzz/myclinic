@@ -18,7 +18,7 @@
         <button type="submit" class="rounded-lg bg-emerald-600 px-4 py-2 text-white sm:col-span-2 sm:w-auto">Submit</button>
     </form>
 
-    <div class="overflow-hidden ui-card">
+    <div class="overflow-x-auto ui-card">
         <table class="w-full text-sm">
             <thead class="bg-slate-50 text-xs text-slate-500"><tr><th class="px-4 py-3 text-left">Staff</th><th>Type</th><th>Dates</th><th>Status</th><th></th></tr></thead>
             <tbody class="divide-y">

@@ -83,6 +83,7 @@ $companyName = (string) (($company['trade_name'] ?? '') ?: ($company['legal_name
     <meta name="robots" content="noindex">
     <title><?= $e($pageTitle ?? 'Company portal') ?> · eClinicPro Workforce Health</title>
     <?php require __DIR__ . '/_head.php'; ?>
+<?php require_once dirname(__DIR__) . '/components/mobile_fixes.php'; ?>
 </head>
 <body class="min-h-screen bg-bg font-sans text-tx" x-data="{ menu: false }">
 <div class="flex min-h-screen">

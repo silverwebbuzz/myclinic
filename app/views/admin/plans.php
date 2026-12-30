@@ -23,6 +23,7 @@ $modulesSummary = static function ($raw): string {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Plans — Super Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <?php /* Alpine is loaded globally by admin/_nav.php */ ?>
@@ -161,7 +162,7 @@ $modulesSummary = static function ($raw): string {
         </form>
 
         <!-- ===== Existing plans ===== -->
-        <div class="overflow-hidden rounded-xl border bg-white shadow-sm">
+        <div class="overflow-x-auto rounded-xl border bg-white shadow-sm">
             <table data-filter="Status" class="w-full text-sm">
                 <thead class="bg-slate-50 text-left text-slate-500">
                     <tr>

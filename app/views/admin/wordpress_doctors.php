@@ -29,6 +29,7 @@ $filterQs = static function (string $filter) use ($search): string {
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>WordPress Doctors · Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -45,7 +46,7 @@ $filterQs = static function (string $filter) use ($search): string {
                 </p>
             </div>
             <?php if ($wpConfigured): ?>
-            <div class="flex gap-2">
+            <div class="flex flex-wrap gap-2">
                 <a href="/admin/wordpress-settings" class="rounded border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">
                     WordPress settings
                 </a>
@@ -78,7 +79,7 @@ $filterQs = static function (string $filter) use ($search): string {
         <?php endif; ?>
 
         <div class="mt-4 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex gap-2 text-sm">
+            <div class="flex flex-wrap gap-2 text-sm">
                 <?php foreach (['all' => 'All', 'without' => 'Access Required', 'with' => 'Access Granted'] as $val => $label): ?>
                 <a href="<?= htmlspecialchars($filterQs($val)) ?>"
                    class="rounded-lg px-3 py-1.5 font-medium <?= $accessFilter === $val ? 'bg-slate-800 text-white' : 'border border-slate-200 bg-white text-slate-600 hover:bg-slate-50' ?>">
@@ -97,7 +98,7 @@ $filterQs = static function (string $filter) use ($search): string {
             <button type="submit" class="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700">Search</button>
         </form>
 
-        <div class="mt-4 overflow-hidden rounded-xl border bg-white">
+        <div class="mt-4 overflow-x-auto rounded-xl border bg-white">
             <table class="min-w-full text-sm">
                 <thead class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
                     <tr>

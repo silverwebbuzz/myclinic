@@ -51,6 +51,7 @@ $initials = strtoupper(implode('', array_map(static fn ($w) => mb_substr($w, 0, 
     <title><?= $e($pageTitle ?? 'Creator Studio') ?> · eClinicPro Wellness Hub</title>
     <?php require dirname(__DIR__) . '/store_vendor/_pg_head.php'; ?>
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js"></script>
+<?php require_once dirname(__DIR__) . '/components/mobile_fixes.php'; ?>
 </head>
 <body class="min-h-screen bg-bg font-sans text-tx" x-data="{ menu: false }">
 <div class="flex min-h-screen">

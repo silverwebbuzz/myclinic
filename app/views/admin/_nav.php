@@ -21,7 +21,7 @@ $wellnessEventsPending = \App\Services\Wellness\EventService::pendingCount();
 $wellnessReports = \App\Services\Wellness\EventService::openReportCount();
 $wellnessComments = array_sum(\App\Services\Wellness\Comments::adminCounts());
 
-// Admin pages are standalone (own <head>, no clinic shell): pull in shared UI
+// Admin pages are standalone (own <head><meta name="viewport" content="width=device-width, initial-scale=1">, no clinic shell): pull in shared UI
 // helpers + token stylesheet. Neutral slate brand for the .ui-* colors.
 require_once dirname(__DIR__) . '/components/ui.php';
 
@@ -182,7 +182,7 @@ $crumbs = array_merge([$inStore ? 'Store admin' : 'Admin'], $crumbs);
 $activeGroup = $crumbs[1] ?? null;
 $sa = \App\Core\RequestContext::superAdmin() ?? [];
 $adminName = trim((string) ($sa['name'] ?? '')) ?: 'Super admin';
-$adminEmail = (string) ($sa['email'] ?? '');
+$navAdminEmail = (string) ($sa['email'] ?? '');
 $adminInitials = strtoupper(implode('', array_map(static fn ($w) => mb_substr($w, 0, 1), array_slice(preg_split('/\s+/', $adminName) ?: [], 0, 2)))) ?: 'A';
 ?>
 <?php require dirname(__DIR__) . '/components/ui_tokens.php'; ?>
@@ -531,13 +531,13 @@ if (!defined('ECP_ADMIN_ALPINE_LOADED')) {
                     <?php if ($gBadge > 0): ?><span class="adm-ng-badge grid h-4 min-w-[16px] place-items-center rounded-full bg-[#059669] px-1 text-[10px] font-semibold normal-case tracking-normal text-white"><?= $gBadge ?></span><?php endif; ?>
                 </summary>
                 <?php foreach ($items as $item): ?>
-                    <?php [$href, $label] = $item; $badge = (int) ($item[3] ?? 0); $active = $href === $activeHref; ?>
+                    <?php [$href, $label] = $item; $navBadge = (int) ($item[3] ?? 0); $active = $href === $activeHref; ?>
                     <a href="<?= htmlspecialchars($href) ?>" data-k="<?= htmlspecialchars(strtolower($group . ' ' . $label . ' ' . ($item[4] ?? ''))) ?>"
                        class="adm-ni flex h-8 w-full items-center gap-2.5 rounded-[7px] px-2.5 text-[13px] <?= $active ? 'bg-white/[.08] font-semibold text-white' : 'font-medium text-[#C8D1DF] hover:bg-white/5' ?>">
                         <span class="h-1.5 w-1.5 flex-none rounded-[2px] <?= $active ? 'bg-[#059669]' : 'bg-white/30' ?>"></span>
                         <span class="flex-1 truncate"><?= htmlspecialchars($label) ?></span>
-                        <?php if ($badge > 0): ?>
-                            <span class="grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[#059669] px-1.5 text-[10.5px] font-semibold text-white"><?= $badge ?></span>
+                        <?php if ($navBadge > 0): ?>
+                            <span class="grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[#059669] px-1.5 text-[10.5px] font-semibold text-white"><?= $navBadge ?></span>
                         <?php endif; ?>
                     </a>
                 <?php endforeach; ?>
@@ -595,7 +595,7 @@ if (!defined('ECP_ADMIN_ALPINE_LOADED')) {
         <div class="grid h-[30px] w-[30px] flex-none place-items-center rounded-full bg-[#1E293B] text-[11.5px] font-semibold text-[#E2E8F0]"><?= htmlspecialchars($adminInitials) ?></div>
         <div class="min-w-0 leading-tight">
             <div class="truncate text-[12.5px] font-medium text-white"><?= htmlspecialchars($adminName) ?></div>
-            <div class="truncate text-[11.5px] text-[#8391A8]"><?= htmlspecialchars($adminEmail ?: 'Platform admin') ?></div>
+            <div class="truncate text-[11.5px] text-[#8391A8]"><?= htmlspecialchars($navAdminEmail ?: 'Platform admin') ?></div>
         </div>
         <span class="flex-1"></span>
         <form method="post" action="/admin/logout">
@@ -615,10 +615,10 @@ if (!defined('ECP_ADMIN_ALPINE_LOADED')) {
         <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
     </button>
     <div class="flex min-w-0 items-center gap-1.5 whitespace-nowrap text-[13px] max-md:flex-1">
-        <?php foreach ($crumbs as $i => $c): $last = $i === count($crumbs) - 1; ?>
-            <span class="flex min-w-0 items-center gap-1.5 <?= $last ? 'truncate' : 'max-md:hidden' ?>">
+        <?php /* nav vars are prefixed: this file shares scope with the page including it */ foreach ($crumbs as $i => $navCrumb): $last = $i === count($crumbs) - 1; ?>
+            <span class="flex items-center gap-1.5 <?= $last ? 'min-w-0 truncate' : 'flex-none whitespace-nowrap max-md:hidden' ?>">
                 <?php if ($i > 0): ?><span class="text-[#e4e7ec] max-md:hidden">/</span><?php endif; ?>
-                <span class="<?= $last ? 'font-medium text-[#0f172a]' : 'text-[#64748b]' ?>"><?= htmlspecialchars($c) ?></span>
+                <span class="<?= $last ? 'font-medium text-[#0f172a]' : 'text-[#64748b]' ?>"><?= htmlspecialchars($navCrumb) ?></span>
             </span>
         <?php endforeach; ?>
     </div>

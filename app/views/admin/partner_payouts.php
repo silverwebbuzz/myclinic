@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Partner Payouts — Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -14,7 +15,7 @@
 
     <div class="flex items-center justify-between">
         <h1 class="text-lg font-semibold text-slate-900">Partner payout requests</h1>
-        <div class="flex gap-2 text-sm">
+        <div class="flex flex-wrap gap-2 text-sm">
             <?php foreach (['' => 'All', 'requested' => 'Requested', 'processing' => 'Processing', 'paid' => 'Paid', 'rejected' => 'Rejected'] as $val => $label): ?>
                 <a href="/admin/partner-payouts<?= $val ? '?status=' . $val : '' ?>"
                    class="rounded-lg px-3 py-1 <?= ($filterStatus ?? '') === $val ? 'bg-slate-800 text-white' : 'bg-white text-slate-600 border border-slate-200' ?>"><?= $label ?></a>

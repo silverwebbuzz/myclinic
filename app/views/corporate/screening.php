@@ -91,7 +91,7 @@ ob_start();
                     <li class="px-5 py-3" x-data="{ mode: '' }">
                         <div class="grid gap-x-4 gap-y-1 md:grid-cols-[minmax(0,1.6fr)_minmax(0,1.6fr)_minmax(0,1fr)_auto] md:items-center">
                             <div class="min-w-0">
-                                <a href="/company/employees/<?= (int) $r['employment_id'] ?>#screening" class="truncate font-medium hover:underline"><?= $e($r['full_name']) ?></a>
+                                <a href="/company/employees/<?= (int) $r['employment_id'] ?>#screening" class="block truncate font-medium hover:underline"><?= $e($r['full_name']) ?></a>
                                 <div class="truncate text-[13px] text-tx3"><span class="font-mono"><?= $e($r['employee_no']) ?></span> · <?= $e(implode(' · ', array_filter([$r['job_title'] ?? '', $r['branch_name'] ?? '']))) ?></div>
                             </div>
                             <div class="min-w-0 text-[13px]">

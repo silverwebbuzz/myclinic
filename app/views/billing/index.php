@@ -41,7 +41,7 @@ $statusStyles = [
         <a href="/billing" class="ui-btn ui-btn-secondary">Reset</a>
     </form>
 
-    <div class="overflow-hidden ui-card">
+    <div class="overflow-x-auto ui-card">
         <table class="w-full text-sm">
             <thead class="bg-slate-50 text-left text-xs text-slate-500">
                 <tr>

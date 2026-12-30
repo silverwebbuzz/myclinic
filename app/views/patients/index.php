@@ -74,7 +74,7 @@ $hasActiveFilters = !empty($filters['q']) || !empty($filters['gender'])
         </div>
     </form>
 
-    <div class="overflow-hidden ui-card">
+    <div class="overflow-x-auto ui-card">
         <table class="w-full text-sm">
             <thead class="border-b border-slate-100 bg-slate-50 text-left ui-group-label">
                 <tr>

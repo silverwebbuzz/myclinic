@@ -19,7 +19,7 @@ ob_start();
         <h1 class="text-[22px] font-semibold tracking-[-.015em]">GST invoices</h1>
         <p class="mt-1 text-sm text-tx3">Invoices issued in your name when your packages were dispatched, and credit notes for items refunded afterwards. Report these in your GST returns (share the CSV with your CA).</p>
     </div>
-    <form method="get" class="flex items-end gap-2 text-sm">
+    <form method="get" class="flex flex-wrap items-end gap-2 text-sm">
         <input type="month" name="month" value="<?= $e($month) ?>" class="rounded-[7px] border border-ln bg-sf px-3 py-2">
         <button class="rounded-[7px] border border-ln px-4 py-2 hover:bg-sf2">Show</button>
         <a href="/vendor/gst/export?month=<?= $e(rawurlencode($month)) ?>" class="rounded-[7px] bg-ac px-4 py-1.5 text-[13px] font-medium text-white hover:opacity-90">Download CSV</a>

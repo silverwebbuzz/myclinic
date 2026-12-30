@@ -17,6 +17,7 @@
  * --brand here is only a FALLBACK. layouts/base.php sets the real
  * per-clinic --brand earlier in :root, and the cascade keeps that value.
  */
+require_once __DIR__ . '/mobile_fixes.php';
 if (!defined('UI_TOKENS_EMITTED')) {
     define('UI_TOKENS_EMITTED', true);
 ?>

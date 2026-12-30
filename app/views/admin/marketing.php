@@ -233,7 +233,7 @@ foreach ($rows as $r) {
         <?php if ($page > 1 || $hasMore): ?>
         <div class="mt-4 flex items-center justify-between text-sm">
             <span class="text-slate-500">Page <?= (int) $page ?> · listings <?= number_format(($page - 1) * $perPage + 1) ?>–<?= number_format(($page - 1) * $perPage + count($rows)) ?></span>
-            <div class="flex gap-2">
+            <div class="flex flex-wrap gap-2">
                 <?php if ($page > 1): ?>
                 <a href="<?= $h($mk(['page' => $page - 1])) ?>" class="rounded border bg-white px-3 py-1.5 hover:bg-slate-50">← Prev</a>
                 <?php endif; ?>

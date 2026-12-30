@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($tenant['name'] ?? 'Clinic') ?> — Super Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -311,8 +312,8 @@
             <?php else: ?>
                 <ul class="mt-3 divide-y text-sm">
                     <?php foreach ($modules as $m): ?>
-                    <li class="flex items-center justify-between py-2">
-                        <span>
+                    <li class="flex items-center justify-between gap-3 py-2">
+                        <span class="min-w-0">
                             <?= htmlspecialchars($m['module_name'] ?? $m['module_id']) ?>
                             <?php if (empty($m['is_active'])): ?>
                                 <span class="ml-2 text-xs text-slate-400">(inactive)</span>
@@ -334,7 +335,7 @@
             <?php endif; ?>
 
             <form method="post" action="/admin/clinics/<?= (int) $tenant['id'] ?>/addon"
-                  class="mt-4 flex items-center gap-2 border-t pt-3">
+                  class="mt-4 flex flex-wrap items-center gap-2 border-t pt-3">
                 <input type="hidden" name="_csrf" value="<?= htmlspecialchars($csrf) ?>">
                 <input type="hidden" name="activate" value="1">
                 <select name="module_id" class="rounded border px-2 py-1 text-sm" required>

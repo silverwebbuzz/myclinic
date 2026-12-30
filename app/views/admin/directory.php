@@ -19,6 +19,7 @@ $btn = 'rounded px-2 py-1 text-[11px] font-semibold';
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Directory listings · Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -156,7 +157,7 @@ $btn = 'rounded px-2 py-1 text-[11px] font-semibold';
         ?>
         <div class="mt-4 flex items-center justify-between text-sm">
             <span class="text-slate-500">Page <?= (int) $page ?> of <?= number_format((int) $pages) ?></span>
-            <div class="flex gap-2">
+            <div class="flex flex-wrap gap-2">
                 <?php if ($page > 1): ?><a href="<?= $h($mk($page - 1)) ?>" class="rounded border px-3 py-1.5 hover:bg-white">← Prev</a><?php endif; ?>
                 <?php if ($page < $pages): ?><a href="<?= $h($mk($page + 1)) ?>" class="rounded border px-3 py-1.5 hover:bg-white">Next →</a><?php endif; ?>
             </div>

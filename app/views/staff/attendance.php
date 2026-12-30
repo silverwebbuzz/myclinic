@@ -157,7 +157,7 @@ $statusBadge = static function (string $s): array {
     </form>
 
     <!-- ===== Monthly per-staff summary ===== -->
-    <div class="overflow-hidden ui-card">
+    <div class="overflow-x-auto ui-card">
         <div class="flex items-center justify-between border-b px-5 py-3">
             <h3 class="text-sm font-semibold">Monthly summary — <?= htmlspecialchars($monthLabel) ?></h3>
             <p class="text-xs text-slate-500"><?= count($summary) ?> staff</p>
@@ -203,7 +203,8 @@ $statusBadge = static function (string $s): array {
             <span>Detailed daily log (<?= count($report) ?> entries)</span>
             <span x-text="showLog ? '▾' : '▸'"></span>
         </button>
-        <div x-show="showLog" x-collapse class="overflow-x-auto border-t">
+        <div x-show="showLog" x-collapse class="border-t">
+            <div class="overflow-x-auto"><!-- x-collapse hides overflow on its own element -->
             <table class="w-full min-w-[600px] text-sm">
                 <thead class="bg-slate-50 text-left text-xs uppercase tracking-wide text-slate-500">
                     <tr>
@@ -240,6 +241,7 @@ $statusBadge = static function (string $s): array {
                     <?php endforeach; ?>
                 </tbody>
             </table>
+            </div>
         </div>
     </div>
 </div>

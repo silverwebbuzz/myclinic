@@ -37,7 +37,7 @@ ob_start();
                     <div id="mfa-qr" class="grid h-[184px] w-[184px] flex-none place-items-center rounded-lg bg-white p-2 ring-1 ring-ln" data-uri="<?= $e($otpauth) ?>">
                         <span class="text-xs text-tx3">Loading QR code…</span>
                     </div>
-                    <div class="min-w-0 text-tx3">
+                    <div class="min-w-0 max-w-full text-tx3">
                         <p>Can't scan it? In the app choose <em>Enter a setup key</em> and type:</p>
                         <p class="mt-2 select-all break-words rounded-md bg-sf px-2.5 py-2 font-mono text-[13px] tracking-wide text-tx ring-1 ring-ln"><?= $e($secretGrouped) ?></p>
                         <p class="mt-2">Account: <span class="text-tx"><?= $e($email) ?></span> · Type: time-based</p>

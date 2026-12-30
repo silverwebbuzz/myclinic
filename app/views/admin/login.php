@@ -13,6 +13,7 @@
         /* Same console look as the seller login (store_vendor/_auth_layout.php). */
         body { font-family: Inter, ui-sans-serif, system-ui, sans-serif; font-size: 13px; font-feature-settings: 'tnum' 1, 'cv11' 1; -webkit-font-smoothing: antialiased; }
     </style>
+<?php require_once dirname(__DIR__) . '/components/mobile_fixes.php'; ?>
 </head>
 <body class="min-h-screen bg-[#f5f6f8] text-[#0f172a]">
 <div class="flex min-h-screen items-center justify-center px-4 py-10">

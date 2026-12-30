@@ -26,6 +26,7 @@ $banner = [
     <meta name="robots" content="noindex, nofollow">
     <title>Certificate check · eClinicPro</title>
     <script src="https://cdn.tailwindcss.com"></script>
+<?php require_once dirname(__DIR__) . '/components/mobile_fixes.php'; ?>
 </head>
 <body class="min-h-screen bg-slate-100 text-slate-900">
 <main class="mx-auto max-w-xl px-4 py-8">

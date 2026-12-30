@@ -80,7 +80,7 @@ ob_start();
             <h2 class="text-[15px] font-semibold">1. Prepare your file</h2>
             <p class="mt-1 text-tx3">Use our template, or your own sheet: you'll match its columns in the next step. The first row must hold the column names.</p>
             <a href="/company/employees/import/template" class="<?= $btn ?> mt-3 border border-ln bg-sf hover:bg-sf2">Download template (CSV)</a>
-            <div class="mt-4 overflow-hidden rounded-[7px] border border-ln2">
+            <div class="mt-4 overflow-x-auto rounded-[7px] border border-ln2">
                 <table class="w-full text-left text-[13px]">
                     <thead class="bg-sf2 text-[12px] text-tx3"><tr><th class="px-3 py-2 font-medium">Column</th><th class="px-3 py-2 font-medium">Notes</th></tr></thead>
                     <tbody class="divide-y divide-ln2">

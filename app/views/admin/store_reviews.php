@@ -6,6 +6,7 @@ $e = static fn ($v): string => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8'
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Store reviews — Super Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
@@ -15,7 +16,7 @@ $e = static fn ($v): string => htmlspecialchars((string) $v, ENT_QUOTES, 'UTF-8'
     <h1 class="text-xl font-semibold">Product reviews</h1>
     <?php require __DIR__ . '/_store_flash.php'; ?>
     <p class="text-sm text-slate-500">Verified buyers only. Reject reviews with medical claims ("cured my…"), personal data, abuse or spam. Ratings update when you publish or reject.</p>
-    <nav class="flex gap-2 text-sm">
+    <nav class="flex flex-wrap gap-2 text-sm">
         <?php foreach (['pending' => 'To moderate', 'published' => 'Published', 'rejected' => 'Rejected', '' => 'All'] as $k => $l): ?>
             <a href="?status=<?= $k ?>" class="rounded-full px-3 py-1 <?= $status === $k ? 'bg-slate-800 text-white' : 'bg-white' ?>"><?= $l ?></a>
         <?php endforeach; ?>

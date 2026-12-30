@@ -350,6 +350,16 @@ body.st-body {
 
   .st-header-row {
     height: 56px;
+    gap: 8px;
+  }
+
+  .st-icons {
+    gap: 0;
+  }
+
+  .st-cart-pill {
+    padding: 0 8px;
+    gap: 6px;
   }
 
   .st-logo-text small {
@@ -1919,5 +1929,23 @@ body.st-body {
 @media (max-width: 640px) {
   .st-trust-sell {
     margin-left: 0;
+  }
+}
+
+/* Narrow or zoomed-in phones: keep the cart and menu buttons on screen. */
+@media (max-width: 380px) {
+  .st-brand {
+    padding: 0 10px;
+    font-size: 13px;
+  }
+
+  .st-icon-btn {
+    width: 38px;
+  }
+}
+
+@media (max-width: 340px) {
+  .st-brand span {
+    display: none;
   }
 }

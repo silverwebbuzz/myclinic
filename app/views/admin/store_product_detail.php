@@ -25,6 +25,7 @@ $requiredDoc = (string) ($category['required_vendor_doc'] ?? '');
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= $e($product['name']) ?> — Store product</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>

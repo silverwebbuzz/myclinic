@@ -23,6 +23,7 @@ $planPrice = \App\Services\BillingGatewayService::monthlyPriceInr();
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Plan Discounts — Super Admin</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <?php /* Alpine is loaded globally by admin/_nav.php */ ?>
