@@ -213,8 +213,21 @@ $createdNice = date('d M Y, h:i A', strtotime((string) $lead['created_at']));
                     <li>✓ Prescription, billing, and patient records</li>
                     <li>✓ Free trial — no credit card required</li>
                 </ul>
-                <button type="button" class="L-cta-claim"
-                        onclick="if (window.ecpClaim) window.ecpClaim.open('claim', { id: <?= (int) $lead['doctor_id'] ?>, name: <?= json_encode($lead['clinic_name'], JSON_UNESCAPED_UNICODE) ?>, city: <?= json_encode($lead['city'], JSON_UNESCAPED_UNICODE) ?>, area: <?= json_encode($lead['area'], JSON_UNESCAPED_UNICODE) ?>, clinicName: <?= json_encode($lead['clinic_name'], JSON_UNESCAPED_UNICODE) ?>, doctorName: <?= json_encode($lead['doctor_name'], JSON_UNESCAPED_UNICODE) ?> });">
+                <?php
+                // Passed via a data- attribute: json_encode() inlined into
+                // onclick="..." breaks on the first quote of any string value.
+                $claimCtx = e(json_encode([
+                    'id'         => (int) $lead['doctor_id'],
+                    'name'       => (string) ($lead['clinic_name'] ?? ''),
+                    'clinicName' => (string) ($lead['clinic_name'] ?? ''),
+                    'doctorName' => (string) ($lead['doctor_name'] ?? ''),
+                    'area'       => (string) ($lead['area'] ?? ''),
+                    'city'       => (string) ($lead['city'] ?? ''),
+                    'spec'       => (string) ($lead['doctor_specialty'] ?? ''),
+                ], JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE));
+                ?>
+                <button type="button" class="L-cta-claim" data-claim-ctx="<?= $claimCtx ?>"
+                        onclick="window.ecpClaim &amp;&amp; window.ecpClaim.open('claim', JSON.parse(this.dataset.claimCtx))">
                     🚀 Claim my clinic free
                 </button>
                 <p class="L-trust">
@@ -292,4 +305,5 @@ $createdNice = date('d M Y, h:i A', strtotime((string) $lead['created_at']));
 }
 </style>
 
+<?php require __DIR__ . '/partials/doctor-claim-modal.php'; ?>
 <?php require __DIR__ . '/partials/footer.php'; ?>

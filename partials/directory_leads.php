@@ -538,7 +538,8 @@ function ecp_lead_for_token(string $token): ?array {
 
     $stmt = $db->prepare(
         'SELECT dl.*, dd.id AS doctor_id, dd.name AS clinic_name,
-                dd.doctor_name, dd.area, dd.city, dd.state, dd.phone AS clinic_phone,
+                dd.doctor_name, dd.specialty AS doctor_specialty,
+                dd.area, dd.city, dd.state, dd.phone AS clinic_phone,
                 dd.is_claimed,
                 pi.name AS patient_name, pi.first_name AS patient_first_name,
                 pi.phone AS patient_phone, pi.email AS patient_email

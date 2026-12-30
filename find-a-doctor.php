@@ -1804,6 +1804,7 @@ require __DIR__ . '/partials/header.php';
     }
 </script>
 
+<?php require __DIR__ . '/partials/doctor-claim-modal.php'; ?>
 <?php require __DIR__ . '/partials/footer.php'; ?>
 <?php
 // ---- Write the rendered page to the disk cache (miss path) ----
