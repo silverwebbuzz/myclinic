@@ -329,6 +329,7 @@
             </header>
 
             <main class="mx-auto w-full max-w-[1800px] flex-1 p-4 lg:px-5 lg:py-6">
+                <?php require dirname(__DIR__) . '/components/action_notice.php'; ?>
                 <?= $content ?? '' ?>
                 <?php
                 // "View a Demo" button: only while the clinic is on its free trial, on every panel page.

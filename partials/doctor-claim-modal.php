@@ -193,9 +193,9 @@ $claimSpecialties = (static function (): array {
       <h3>Request submitted</h3>
       <p>
         Thanks! Our team will review your request within 1–2 business days.
-        We'll text you on <strong x-text="'+91 ' + phoneDigits"></strong> when it's approved.
+        We'll contact you on <strong x-text="'+91 ' + phoneDigits"></strong><template x-if="form.email"><span> and <strong x-text="form.email"></strong></span></template> when it's approved.
       </p>
-      <p class="claim-ref">Reference #<span x-text="resultId"></span></p>
+      <p class="claim-ref">Your reference number: #<span x-text="resultId"></span></p>
       <button type="button" class="auth-btn primary" @click="close()">Close</button>
     </div>
   </div>
@@ -333,7 +333,7 @@ function ecpClaimModal() {
       if (this.context) {
         this.form.clinic_name = this.context.clinicName || this.context.name || '';
         this.form.city        = this.context.city  || '';
-        this.form.specialty   = this.context.spec  || '';
+        this.form.specialty   = this.knownSpec(this.context.spec);
         this.form.full_name   = this.context.doctorName || '';
       } else {
         this.form = { full_name: '', clinic_name: '', city: '', specialty: '',
@@ -347,6 +347,11 @@ function ecpClaimModal() {
       this.open = false;
       document.body.style.overflow = '';
       if (this._resendTimer) { clearInterval(this._resendTimer); this._resendTimer = null; }
+    },
+
+    /** Only pre-select a specialty the list really has; otherwise leave "Choose…" so the doctor picks one. */
+    knownSpec(id) {
+      return this.specialties.some(s => s.id === id) ? id : '';
     },
 
     headline() {
@@ -408,7 +413,7 @@ function ecpClaimModal() {
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ phone: '+91' + this.phoneDigits, code: this.code }),
         });
-        const j = await r.json();
+        const j = await r.json().catch(() => ({ error: 'server_error' }));
         if (!j.ok) { this.errorMsg = this.errorText(j.error); return; }
         this.step = 3;
       } catch (e) {
@@ -417,7 +422,10 @@ function ecpClaimModal() {
     },
 
     async submitForm() {
-      this.busy = true; this.errorMsg = '';
+      this.errorMsg = '';
+      const doc = this.$refs.documentInput && this.$refs.documentInput.files && this.$refs.documentInput.files[0];
+      if (doc && doc.size > 5 * 1024 * 1024) { this.errorMsg = this.errorText('file_too_large'); return; }
+      this.busy = true;
       try {
         const fd = new FormData();
         fd.append('type', this._type);
@@ -426,16 +434,18 @@ function ecpClaimModal() {
         for (const [k, v] of Object.entries(this.form)) {
           fd.append(k, v || '');
         }
-        const fileInput = this.$refs.documentInput;
-        if (fileInput && fileInput.files && fileInput.files[0]) {
-          fd.append('document', fileInput.files[0]);
-        }
+        if (doc) fd.append('document', doc);
 
         const r = await fetch('/api/doctor_claim?action=submit', {
           method: 'POST', body: fd,
         });
-        const j = await r.json();
-        if (!j.ok) { this.errorMsg = this.errorText(j.error) + (j.hint ? ' — ' + j.hint : ''); return; }
+        const j = await r.json().catch(() => ({ error: r.status === 413 ? 'file_too_large' : 'server_error' }));
+        if (!j.ok) {
+          this.errorMsg = this.errorText(j.error, null, j.max_mb);
+          // Verification ran out: back to the phone step. Everything typed is kept.
+          if (j.error === 'phone_not_verified') { this.step = 1; this.code = ''; this.devCode = null; }
+          return;
+        }
         this.resultId = j.request_id;
         this.done = true;
       } catch (e) {
@@ -443,7 +453,7 @@ function ecpClaimModal() {
       } finally { this.busy = false; }
     },
 
-    errorText(code, retryAfter) {
+    errorText(code, retryAfter, maxMb) {
       switch (code) {
         case 'invalid_phone':           return "That number doesn't look right.";
         case 'resend_too_soon':         return retryAfter
@@ -453,12 +463,17 @@ function ecpClaimModal() {
         case 'expired':                 return 'Code expired. Tap Resend.';
         case 'too_many_attempts':       return 'Too many attempts. Request a new code.';
         case 'no_code_issued':          return 'No active code. Tap Resend.';
-        case 'phone_not_verified':      return 'Your verification expired. Please start over.';
+        case 'phone_not_verified':      return 'Your phone check timed out. Please verify your number again. The details you typed are still here.';
         case 'missing_required_fields': return 'Please fill in all required (*) fields.';
-        case 'file_too_large':          return 'File too large (max 5 MB).';
+        case 'file_too_large':          return `That file is too large (max ${maxMb || 5} MB). Choose a smaller one, or remove it and submit without it.`;
         case 'file_type_not_allowed':   return 'Only JPG, PNG, WebP or PDF allowed.';
-        case 'directory_doctor_id_required': return 'Internal error — couldn\'t identify the listing.';
-        case 'db_unavailable':          return 'Database unreachable. Please try again shortly.';
+        case 'upload_failed':           return 'The file didn\'t upload. Try again, or remove it and submit without it.';
+        case 'invalid_email':           return 'That email address doesn\'t look right.';
+        case 'sms_send_failed':
+        case 'sms_not_configured':      return 'We couldn\'t send the code right now. Please try again in a few minutes.';
+        case 'directory_doctor_id_required': return 'We couldn\'t tell which listing this is. Please reload the page and try again.';
+        case 'db_unavailable':
+        case 'server_error':            return 'Something went wrong on our side and your request was not saved. Please try again in a few minutes.';
         default:                        return 'Something went wrong. Please try again.';
       }
     },

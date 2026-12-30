@@ -10,6 +10,9 @@
     <?php require __DIR__ . '/_nav.php'; ?>
     <main class="mx-auto max-w-4xl p-6">
         <h1 class="text-xl font-semibold">Pending doctor reviews</h1>
+        <?php if (in_array($_GET['message'] ?? '', ['approved', 'rejected'], true)): ?>
+        <p class="mt-3 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800"><?= $_GET['message'] === 'approved' ? 'Review approved. It is now public.' : 'Review rejected.' ?></p>
+        <?php endif; ?>
         <div class="mt-4 space-y-3" data-filter="rating:Rating">
             <?php foreach ($reviews as $r): ?>
             <div class="ui-card p-4" data-filter-row data-f-rating="<?= (int) ($r['rating'] ?? 0) ?>★">

@@ -314,11 +314,12 @@ function ecp_save_demo_request(array $data): bool
              VALUES (:name, :email, :phone, :clinic, :specialty, :message)'
         );
         return $stmt->execute([
-            'name' => $data['name'] ?? '',
-            'email' => $data['email'] ?? '',
-            'phone' => $data['phone'] ?? null,
-            'clinic' => $data['clinic_name'] ?? null,
-            'specialty' => $data['specialty'] ?? null,
+            // Cut to the column sizes: an over-long value would lose the whole request.
+            'name' => mb_substr((string) ($data['name'] ?? ''), 0, 120),
+            'email' => mb_substr((string) ($data['email'] ?? ''), 0, 160),
+            'phone' => mb_substr((string) ($data['phone'] ?? ''), 0, 40),
+            'clinic' => mb_substr((string) ($data['clinic_name'] ?? ''), 0, 160),
+            'specialty' => mb_substr((string) ($data['specialty'] ?? ''), 0, 40),
             'message' => $data['message'] ?? null,
         ]);
     } catch (Throwable $e) {
@@ -346,16 +347,16 @@ function ecp_save_insurance_lead(array $data): bool
                 (:name, :phone, :email, :gender, :cover_for, :age_band, :children_ages, :city, :call_time, :plan_interest)'
         );
         return $stmt->execute([
-            'name' => $data['name'] ?? '',
-            'phone' => $data['phone'] ?? '',
+            'name' => mb_substr((string) ($data['name'] ?? ''), 0, 120),
+            'phone' => mb_substr((string) ($data['phone'] ?? ''), 0, 40),
             'email' => ($data['email'] ?? '') !== '' ? $data['email'] : null,
-            'gender' => $data['gender'] ?? null,
-            'cover_for' => $data['cover_for'] ?? null,
-            'age_band' => $data['age_band'] ?? null,
-            'children_ages' => ($data['children_ages'] ?? '') !== '' ? $data['children_ages'] : null,
-            'city' => $data['city'] ?? null,
-            'call_time' => $data['call_time'] ?? null,
-            'plan_interest' => ($data['plan_interest'] ?? '') !== '' ? $data['plan_interest'] : null,
+            'gender' => mb_substr((string) ($data['gender'] ?? ''), 0, 20),
+            'cover_for' => mb_substr((string) ($data['cover_for'] ?? ''), 0, 160),
+            'age_band' => mb_substr((string) ($data['age_band'] ?? ''), 0, 20),
+            'children_ages' => ($data['children_ages'] ?? '') !== '' ? mb_substr((string) $data['children_ages'], 0, 120) : null,
+            'city' => mb_substr((string) ($data['city'] ?? ''), 0, 120),
+            'call_time' => mb_substr((string) ($data['call_time'] ?? ''), 0, 40),
+            'plan_interest' => ($data['plan_interest'] ?? '') !== '' ? mb_substr((string) $data['plan_interest'], 0, 120) : null,
         ]);
     } catch (Throwable $e) {
         error_log('[marketing insurance] ' . $e->getMessage());
@@ -756,4 +757,42 @@ function ecp_specialty_label(?string $slug): string
     }
     if (!$slug) return 'General Physician';
     return $map[$slug] ?? ucwords(str_replace('_', ' ', $slug));
+}
+
+/**
+ * What went wrong with one uploaded file, before looking at its content.
+ * PHP drops a file that is over the server's own limit and leaves tmp_name
+ * empty, which looks the same as "no file chosen" unless `error` is read: the
+ * form would then save without the file and still report success.
+ *
+ * @param array<string,mixed>|null $file one $_FILES entry
+ * @return string|null null = fine or no file chosen; else file_too_large | upload_failed
+ */
+function ecp_upload_error(?array $file): ?string
+{
+    return match ((int) ($file['error'] ?? UPLOAD_ERR_NO_FILE)) {
+        UPLOAD_ERR_OK, UPLOAD_ERR_NO_FILE => null,
+        UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE => 'file_too_large',
+        default => 'upload_failed',
+    };
+}
+
+/** True when the whole request was over post_max_size: PHP then empties $_POST and $_FILES. */
+function ecp_post_too_large(): bool
+{
+    return ($_SERVER['REQUEST_METHOD'] ?? '') === 'POST'
+        && $_POST === [] && $_FILES === []
+        && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0
+        && str_contains(strtolower((string) ($_SERVER['CONTENT_TYPE'] ?? '')), 'multipart/form-data');
+}
+
+/** The largest upload that will really be accepted: our own cap or the server's, whichever is lower (whole MB). */
+function ecp_upload_max_mb(int $capBytes): int
+{
+    $bytes = static function (string $v): int {
+        $n = (int) $v;
+        return match (strtolower(substr(trim($v), -1))) { 'g' => $n << 30, 'm' => $n << 20, 'k' => $n << 10, default => $n };
+    };
+    $limits = array_filter([$capBytes, $bytes((string) ini_get('upload_max_filesize')), $bytes((string) ini_get('post_max_size'))], static fn (int $n): bool => $n > 0);
+    return max(1, (int) floor(min($limits) / 1048576));
 }

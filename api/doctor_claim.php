@@ -35,13 +35,14 @@ require_once __DIR__ . '/../partials/sms.php';
 set_exception_handler(function (Throwable $e) {
     error_log('[api/doctor_claim] ' . $e->getMessage() . "\n" . $e->getTraceAsString());
     http_response_code(500);
-    echo json_encode(['ok' => false, 'error' => 'server_error', 'hint' => $e->getMessage()]);
+    echo json_encode(['ok' => false, 'error' => 'server_error']);   // details stay in the log
     exit;
 });
 
 const DOC_OTP_TTL_SECONDS      = 600;
 const DOC_OTP_MAX_ATTEMPTS     = 5;
 const DOC_OTP_RESEND_SECONDS   = 30;
+const DOC_VERIFIED_SECONDS     = 3600;   // time to fill in the details after verifying the phone
 const DOC_DOC_MAX_BYTES        = 5 * 1024 * 1024;   // 5 MB upload cap
 
 function out(int $status, array $payload): void {
@@ -155,6 +156,10 @@ if ($action === 'verify_otp') {
 if ($action === 'submit') {
     if ($method !== 'POST') out(405, ['ok' => false, 'error' => 'method_not_allowed']);
 
+    if (ecp_post_too_large()) {
+        out(413, ['ok' => false, 'error' => 'file_too_large', 'max_mb' => ecp_upload_max_mb(DOC_DOC_MAX_BYTES)]);
+    }
+
     // Form-encoded because we have a file upload.
     $type        = (string) ($_POST['type'] ?? '');
     $directoryId = (int)    ($_POST['directory_doctor_id'] ?? 0);
@@ -179,8 +184,23 @@ if ($action === 'submit') {
     if ($fullName === '' || $phone === '' || $specialty === null || $city === null || $clinicName === null) {
         out(400, ['ok' => false, 'error' => 'missing_required_fields']);
     }
+    if ($email !== null && !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        out(400, ['ok' => false, 'error' => 'invalid_email']);
+    }
+    // Cut to the column sizes: imported clinic names can be longer than the
+    // column, and MySQL would refuse the whole request.
+    $cut = static fn (?string $v, int $max): ?string => $v === null ? null : mb_substr($v, 0, $max);
+    $fullName   = (string) $cut($fullName, 120);
+    $email      = $cut($email, 160);
+    $clinicName = $cut($clinicName, 180);
+    $city       = $cut($city, 80);
+    $state      = $cut($state, 80);
+    $specialty  = $cut($specialty, 80);
+    $regNumber  = $cut($regNumber, 60);
+    $regCouncil = $cut($regCouncil, 80);
+    $message    = $cut($message, 2000);
 
-    // Phone must have been OTP-verified within the last 15 minutes.
+    // Phone must have been OTP-verified recently (DOC_VERIFIED_SECONDS).
     $stmt = $db->prepare(
         'SELECT consumed_at FROM doctor_otp_codes
          WHERE phone = :p AND purpose = "claim" AND consumed_at IS NOT NULL
@@ -188,16 +208,20 @@ if ($action === 'submit') {
     );
     $stmt->execute(['p' => $phone]);
     $consumed = $stmt->fetchColumn();
-    if (!$consumed || strtotime((string) $consumed) < time() - 900) {
+    if (!$consumed || strtotime((string) $consumed) < time() - DOC_VERIFIED_SECONDS) {
         out(403, ['ok' => false, 'error' => 'phone_not_verified']);
     }
 
     // Optional document upload.
     $docPath = null;
+    $uploadError = ecp_upload_error($_FILES['document'] ?? null);
+    if ($uploadError !== null) {
+        out(400, ['ok' => false, 'error' => $uploadError, 'max_mb' => ecp_upload_max_mb(DOC_DOC_MAX_BYTES)]);
+    }
     if (!empty($_FILES['document']['tmp_name']) && is_uploaded_file($_FILES['document']['tmp_name'])) {
         $f = $_FILES['document'];
         if ((int) $f['size'] > DOC_DOC_MAX_BYTES) {
-            out(413, ['ok' => false, 'error' => 'file_too_large', 'max_mb' => DOC_DOC_MAX_BYTES / 1024 / 1024]);
+            out(413, ['ok' => false, 'error' => 'file_too_large', 'max_mb' => ecp_upload_max_mb(DOC_DOC_MAX_BYTES)]);
         }
         $mime = mime_content_type($f['tmp_name']) ?: '';
         $allowed = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
@@ -285,6 +309,25 @@ if ($action === 'submit') {
         }
     } catch (\Throwable $e) {
         error_log('[api/doctor_claim] admin notify failed: ' . $e->getMessage());
+    }
+
+    // Written confirmation for the doctor, when they gave an email. Best-effort too.
+    if ($email !== null) {
+        try {
+            require_once __DIR__ . '/../partials/mailer.php';
+            $h = static fn (string $v): string => htmlspecialchars($v, ENT_QUOTES, 'UTF-8');
+            ecp_send_mail(
+                $email,
+                'We received your eClinicPro listing request',
+                ecp_email_template('Your request is in', '<p>Hi ' . $h($fullName) . ',</p>'
+                    . '<p>Thanks. We received your request ' . ($type === 'claim' ? 'to claim the listing for ' : 'to list ')
+                    . '<strong>' . $h((string) $clinicName) . '</strong>. Our team will review it within 1–2 business days and contact you on '
+                    . $h($phone) . '.</p><p>Your reference number is <strong>#' . $requestId . '</strong>.</p>'),
+                $fullName,
+            );
+        } catch (\Throwable $e) {
+            error_log('[api/doctor_claim] applicant mail failed: ' . $e->getMessage());
+        }
     }
 
     out(200, ['ok' => true, 'request_id' => $requestId]);

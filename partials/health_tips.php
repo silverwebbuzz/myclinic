@@ -978,7 +978,8 @@ function ecp_ht_video_embed(?string $url): ?array
 function ecp_ht_store_photo(int $contributorId, array $file): array
 {
     if ((int) ($file['error'] ?? UPLOAD_ERR_OK) !== UPLOAD_ERR_OK) {
-        return ['ok' => false, 'error' => 'A photo failed to upload. Please try again.'];
+        return ['ok' => false, 'error' => in_array((int) $file['error'], [UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE], true)
+            ? 'That photo is too large. Please use a smaller one.' : 'A photo failed to upload. Please try again.'];
     }
     if ((int) ($file['size'] ?? 0) > ECP_HT_PHOTO_MAX) {
         return ['ok' => false, 'error' => 'Each photo must be under ' . (int) (ECP_HT_PHOTO_MAX / 1024 / 1024) . ' MB.'];
@@ -1006,10 +1007,13 @@ function ecp_ht_normalize_files(array $files): array
         return $out;
     }
     foreach ($files['name'] as $i => $name) {
-        if (($files['error'][$i] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE || empty($files['tmp_name'][$i])) {
+        $err = (int) ($files['error'][$i] ?? UPLOAD_ERR_NO_FILE);
+        if ($err === UPLOAD_ERR_NO_FILE) {
             continue;
         }
-        if (!is_uploaded_file($files['tmp_name'][$i])) {
+        // Failed uploads (e.g. over the server limit) stay in the list so the save
+        // reports them instead of quietly dropping the photo.
+        if ($err === UPLOAD_ERR_OK && !is_uploaded_file((string) ($files['tmp_name'][$i] ?? ''))) {
             continue;
         }
         $out[] = [

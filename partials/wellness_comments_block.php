@@ -142,8 +142,11 @@ $GLOBALS['whcRenderRef'] = $whcRender;
       },
       async act(action, id, confirmText) {
         if (confirmText && !confirm(confirmText)) return;
-        const j = await this.call({ action, id });
-        if (j && j.ok) location.reload();
+        this.msg = '';
+        let j = {};
+        try { j = await this.call({ action, id }); } catch (e) { this.msg = 'Network problem. Please try again.'; return; }
+        if (j && j.ok) { location.reload(); return; }
+        if (j) this.msg = 'That didn’t work. Please try again.';
       },
       async report() {
         if (!this.reportReason) { this.msg = 'Please choose a reason.'; return; }
@@ -151,8 +154,9 @@ $GLOBALS['whcRenderRef'] = $whcRender;
         try {
           const j = await this.call({ action: 'report', id: this.reportId, reason: this.reportReason });
           this.msg = j && j.ok ? 'Thank you — our team will check it.' : ((j && j.message) || 'Could not send the report.');
-          this.reportId = 0; this.reportReason = '';
-        } finally { this.busy = false; }
+          if (j && j.ok) { this.reportId = 0; this.reportReason = ''; }
+        } catch (e) { this.msg = 'Network problem. Please try again.'; }
+        finally { this.busy = false; }
       },
     };
   }

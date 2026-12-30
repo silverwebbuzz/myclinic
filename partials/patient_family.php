@@ -128,7 +128,7 @@ function ecp_fam_save_member(int $ownerId, array $data): array
     if (!$db || $ownerId <= 0) return ['ok' => false, 'error' => 'db_unavailable'];
 
     $memberId = (int) ($data['member_id'] ?? 0);
-    $name     = trim((string) ($data['name'] ?? ''));
+    $name     = mb_substr(trim((string) ($data['name'] ?? '')), 0, 120);
     if ($name === '') return ['ok' => false, 'error' => 'name_required'];
 
     $existing = $memberId > 0 ? ecp_fam_member($ownerId, $memberId) : null;

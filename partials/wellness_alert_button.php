@@ -44,11 +44,13 @@ $waHasEmail = $viewer && trim((string) ($viewer['email'] ?? '')) !== '';
             const { j } = await this.call({ action: 'subscribe', kind: this.kind, city: this.city, email: this.email });
             if (j.ok) { this.on = true; this.msg = 'Done — we’ll email ' + j.email + '.'; setTimeout(() => location.reload(), 900); }
             else this.msg = j.error === 'email_required' ? 'Please enter your email.' : 'Could not save. Please try again.';
-          } finally { this.busy = false; }
+          } catch (e) { this.msg = 'Network problem. Please try again.'; }
+          finally { this.busy = false; }
         },
         async stop() {
           this.busy = true;
-          try { const { j } = await this.call({ action: 'unsubscribe', id: this.id }); if (j.ok) { this.on = false; this.msg = 'Stopped.'; } }
+          try { const { j } = await this.call({ action: 'unsubscribe', id: this.id }); if (j.ok) { this.on = false; this.msg = 'Stopped. We won’t email you about these any more.'; } else { this.msg = 'Could not stop the emails. Please try again.'; } }
+          catch (e) { this.msg = 'Network problem. Please try again.'; }
           finally { this.busy = false; }
         },
       };

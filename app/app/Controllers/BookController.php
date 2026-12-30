@@ -53,7 +53,14 @@ final class BookController
             if (session_status() !== PHP_SESSION_ACTIVE) {
                 session_start();
             }
-            $_SESSION['ecp_book_error'] = $e->getMessage();
+            // Our own messages ("slot just taken"…) are written for patients; a
+            // database error is not, so log it and say what to do instead.
+            if ($e instanceof \PDOException || $e instanceof \Error) {
+                error_log('[public booking] ' . $e->getMessage());
+                $_SESSION['ecp_book_error'] = 'We could not save your booking, so no appointment was made. Please try again in a minute.';
+            } else {
+                $_SESSION['ecp_book_error'] = $e->getMessage();
+            }
 
             return Response::redirect($redirectTo, 303);
         }

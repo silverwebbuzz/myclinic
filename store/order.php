@@ -332,7 +332,7 @@ function storePay(orderNo, autoOpen) {
       if (this.busy) return;
       this.busy = true; this.msg = '';
       const s = await post({ action: 'start' }).catch(() => ({}));
-      if (!s.ok) { this.busy = false; this.msg = s.error || 'Could not start the payment. Please try again.'; return; }
+      if (!s.ok) { this.busy = false; this.msg = s.error === 'login_required' ? 'You have been signed out. Please reload the page and sign in to pay.' : (s.error || 'Could not start the payment. Please try again.'); return; }
       if (typeof Razorpay === 'undefined') { this.busy = false; this.msg = 'The payment window could not load. Check your connection and try again.'; return; }
       const c = s.checkout;
       const rzp = new Razorpay({

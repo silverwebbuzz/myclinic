@@ -47,7 +47,10 @@ final class ClinicSettingsController
             return Response::redirect('/leaves' . ($qs ? '?' . http_build_query($qs) : ''));
         }
         if ($tab === 'subscription') {
-            return Response::redirect('/subscription');
+            // Keep ?paid=1 / ?payment=pending: that page shows the payment result.
+            $qs = $request->query;
+            unset($qs['tab']);
+            return Response::redirect('/subscription' . ($qs ? '?' . http_build_query($qs) : ''));
         }
         if (!in_array($tab, $tabs, true)) {
             $tab = 'general';

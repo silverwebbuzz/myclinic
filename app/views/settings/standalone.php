@@ -8,7 +8,7 @@
  */
 ?>
 <?php if (!empty($message)): ?>
-<div class="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800">Saved.</div>
+<div class="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800"><?= htmlspecialchars(['saved' => 'Saved.', 'removed' => 'Leave removed.'][$message] ?? (string) $message) ?></div>
 <?php endif; ?>
 <?php if (!empty($_GET['error'])): ?>
 <div class="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800"><?= htmlspecialchars((string) $_GET['error']) ?></div>

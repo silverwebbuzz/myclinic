@@ -25,6 +25,31 @@ const ECP_PAGE_CACHE_DIR = __DIR__ . '/../storage/page_cache';
 $GLOBALS['ecp_page_cache_file'] = null;
 
 /**
+ * When the site's page code last changed (newest page, partial, stylesheet or
+ * script). A saved copy older than this was made by the previous version, so it
+ * is rebuilt: uploading new files is enough, nobody has to delete saved pages.
+ *
+ * Uses ctime as well as mtime because FTP/zip uploads often keep the file's old
+ * modified date, while ctime is always the moment it landed on this server.
+ */
+function ecp_page_code_time(): int
+{
+    static $latest = null;
+    if ($latest !== null) {
+        return $latest;
+    }
+    $latest = 0;
+    $root = dirname(__DIR__);
+    foreach (['/profile.php', '/find-a-doctor.php', '/partials/*.php', '/partials/views/*.php', '/assets/css/*.css', '/assets/js/*.js'] as $pattern) {
+        foreach (glob($root . $pattern) ?: [] as $f) {
+            $latest = max($latest, (int) @filemtime($f), (int) @filectime($f));
+        }
+    }
+    // A wrong server clock or a future-dated file must not switch the cache off.
+    return $latest = min($latest, time());
+}
+
+/**
  * True when this request may be served from / written to the shared cache:
  * GET, logged-out, no store-preview cookie (it adds a nav link), and no query
  * params other than $allowedGetKeys (so ?ref=, ?utm_… etc. always render live).
@@ -52,7 +77,7 @@ function ecp_page_cache_start(string $key, int $ttl, array $allowedGetKeys, bool
     }
     $file = ECP_PAGE_CACHE_DIR . '/' . $key . '.html';
     $mtime = is_file($file) ? (int) filemtime($file) : 0;
-    if ($mtime > 0 && time() - $mtime < $ttl && (!$sameDayOnly || date('Y-m-d', $mtime) === date('Y-m-d'))) {
+    if ($mtime > 0 && time() - $mtime < $ttl && $mtime > ecp_page_code_time() && (!$sameDayOnly || date('Y-m-d', $mtime) === date('Y-m-d'))) {
         header('Content-Type: text/html; charset=UTF-8');
         header('Cache-Control: public, max-age=300');
         header('X-Page-Cache: hit');

@@ -342,7 +342,7 @@ final class DoctorClaimService
         $phone        = trim((string) ($req['phone'] ?? ''));
         $name         = self::resolveDoctorDisplayName($req, $tenantId);
         $clinic       = (string) ($req['clinic_name'] ?? '');
-        $supportPhone = trim((string) ($_ENV['SUPPORT_PHONE'] ?? $_ENV['HELP_PHONE'] ?? '+91 98765 43210'));
+        $supportPhone = trim((string) ($_ENV['SUPPORT_PHONE'] ?? $_ENV['HELP_PHONE'] ?? '+91 99980 10029'));
 
         $emailPayload = [
             'doctor_name' => $name,

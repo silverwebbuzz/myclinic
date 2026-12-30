@@ -616,8 +616,7 @@ function ecpAuthModal() {
         let j;
         try { j = JSON.parse(text); }
         catch (e) {
-          this.errorMsg = 'Server returned an unexpected response (HTTP ' + r.status + '). ' +
-                          (text.slice(0, 160) || 'Empty body');
+          this.errorMsg = 'Something went wrong on our side. Please try again in a minute.';
           console.error('[ecpAuth] non-JSON response:', text);
           return;
         }
@@ -626,10 +625,10 @@ function ecpAuthModal() {
           // Smart messages: if user picked the wrong tab, offer to flip it.
           if (j.error === 'account_not_found') {
             this.errorMsg = "We don't see an account with this number. " +
-              '<a onclick="document.querySelector(\'#ecp-auth-modal\').__x.$data.flipTo(\'signup\')">Create one instead?</a>';
+              '<a onclick="Alpine.$data(document.querySelector(\'#ecp-auth-modal\')).flipTo(\'signup\')">Create one instead?</a>';
           } else if (j.error === 'account_exists') {
             this.errorMsg = 'This number is already registered. ' +
-              '<a onclick="document.querySelector(\'#ecp-auth-modal\').__x.$data.flipTo(\'signin\')">Sign in instead?</a>';
+              '<a onclick="Alpine.$data(document.querySelector(\'#ecp-auth-modal\')).flipTo(\'signin\')">Sign in instead?</a>';
           } else {
             this.errorMsg = this.errorText(j.error, j.retry_after) + (j.hint ? ' — ' + j.hint : '');
           }
@@ -644,7 +643,7 @@ function ecpAuthModal() {
         this.startResendCountdown(30);
         this.$nextTick(() => this.$refs.codeInput && this.$refs.codeInput.focus());
       } catch (e) {
-        this.errorMsg = "Couldn't reach server: " + (e.message || e);
+        this.errorMsg = "Couldn't reach the server. Check your connection and try again.";
         this.resetCaptcha();
       } finally {
         this.busy = false;
@@ -701,8 +700,7 @@ function ecpAuthModal() {
         let j;
         try { j = JSON.parse(text); }
         catch (e) {
-          this.errorMsg = 'Server returned an unexpected response (HTTP ' + r.status + '). ' +
-                          (text.slice(0, 160) || 'Empty body');
+          this.errorMsg = 'Something went wrong on our side. Please try again in a minute.';
           console.error('[ecpAuth] non-JSON response:', text);
           return;
         }
@@ -754,7 +752,7 @@ function ecpAuthModal() {
         case 'account_disabled':  return 'This account is closed. Please email hello@eclinicpro.com for help.';
         case 'too_many_attempts': return 'Too many attempts. Request a new code.';
         case 'no_code_issued':    return 'No active code. Tap Resend.';
-        case 'db_unavailable':    return 'Database is unreachable. Check /app/.env credentials.';
+        case 'db_unavailable':    return 'Sign-in is temporarily unavailable. Please try again in a few minutes.';
         case 'whatsapp_not_configured': return 'WhatsApp OTP is not configured yet. Contact support.';
         case 'wa_template_missing': return 'WhatsApp OTP template is missing. Contact support.';
         case 'wa_template_unapproved': return 'WhatsApp OTP template is not approved yet.';
@@ -763,7 +761,7 @@ function ecpAuthModal() {
         case 'sms_not_configured': return 'SMS isn\'t configured yet. Contact support.';
         case 'sms_send_failed':   return 'We couldn\'t send the SMS. Try again or use a different number.';
         case 'captcha_failed':    return 'Please complete the captcha and try again.';
-        case 'server_error':      return 'Server error.';
+        case 'server_error':      return 'Something went wrong on our side. Please try again in a minute.';
         default:                  return 'Something went wrong. Please try again.';
       }
     },

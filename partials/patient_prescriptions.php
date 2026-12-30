@@ -127,9 +127,13 @@ function ecp_rx_add_upload(int $ownerId, array $data, ?array $file): array
         $familyMemberId = $fmId;
     }
 
-    // Optional file.
+    // Optional file. A file that failed to arrive must not be saved as "no file".
     $storedPath = null;
     $mime = null;
+    $uploadError = ecp_upload_error($file);
+    if ($uploadError !== null) {
+        return ['ok' => false, 'error' => $uploadError, 'max_mb' => ecp_upload_max_mb(ECP_RX_MAX_BYTES)];
+    }
     if ($file && !empty($file['tmp_name']) && is_uploaded_file($file['tmp_name'])) {
         $saved = ecp_rx_store_file($ownerId, $file);
         if (!$saved['ok']) {
@@ -198,7 +202,7 @@ function ecp_rx_remove(int $ownerId, int $id): array
 function ecp_rx_store_file(int $ownerId, array $file): array
 {
     if ((int) ($file['size'] ?? 0) > ECP_RX_MAX_BYTES) {
-        return ['ok' => false, 'error' => 'file_too_large', 'max_mb' => (int) (ECP_RX_MAX_BYTES / 1024 / 1024)];
+        return ['ok' => false, 'error' => 'file_too_large', 'max_mb' => ecp_upload_max_mb(ECP_RX_MAX_BYTES)];
     }
     $mime = mime_content_type($file['tmp_name']) ?: '';
     if (!isset(ECP_RX_MIMES[$mime])) {

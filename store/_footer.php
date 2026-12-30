@@ -33,7 +33,8 @@ async function storeToggleWish(btn, productId) {
       headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
       body: JSON.stringify({ product_id: productId }),
     });
-    if (r.status === 401) { window.ecpAuth && window.ecpAuth.open('default'); return; }
+    // Sign in, then save the item that was tapped (the modal reloads the page afterwards).
+    if (r.status === 401) { window.ecpAuth && window.ecpAuth.require('default', send); return; }
     const j = await r.json().catch(() => ({}));
     if (!j.ok) { storeToast('Could not update your wishlist. Please try again.'); return; }
     document.querySelectorAll('[data-wish="' + productId + '"]').forEach(b => {

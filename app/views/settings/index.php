@@ -30,11 +30,23 @@ $openByDefault = 'general';
 // Render order — single column, general first.
 $order = ['general', 'hours', 'specialty', 'notifications', 'branding'];
 ?>
-<?php if (!empty($message)): ?>
-<div class="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800">Settings saved.</div>
+<?php
+// Codes become sentences; anything else (e.g. "WhatsApp OTP sent…") is already one.
+$setCodes = [
+    'saved'           => 'Settings saved.',
+    'revoked'         => 'API key revoked.',
+    'domain_started'  => 'Domain saved. Add the DNS record shown below, then check it.',
+    'domain_verified' => 'Domain verified.',
+];
+$setPending = ($message ?? '') === 'domain_pending';
+?>
+<?php if ($setPending): ?>
+<div class="mb-4 rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">Your domain is not verified yet: we couldn't find the DNS record. New records can take a few hours. Please check again later.</div>
+<?php elseif (!empty($message)): ?>
+<div class="mb-4 rounded-lg bg-emerald-50 px-3 py-2 text-sm text-emerald-800"><?= htmlspecialchars($setCodes[$message] ?? (string) $message) ?></div>
 <?php endif; ?>
 <?php if (!empty($_GET['error'])): ?>
-<div class="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800"><?= htmlspecialchars($_GET['error']) ?></div>
+<div class="mb-4 rounded-lg bg-red-50 px-3 py-2 text-sm text-red-800"><?= htmlspecialchars($_GET['error'] === 'create_failed' ? 'Could not create the API key. Please try again.' : (string) $_GET['error']) ?></div>
 <?php endif; ?>
 
 <?= ui_page_header('Settings', 'Personalize your clinic and manage preferences securely.') ?>

@@ -94,6 +94,10 @@ function ecp_profile_save(int $ownerId, array $data): array
     // rather than surfacing a raw 23000 from the driver.
     if (array_key_exists('email', $data)) {
         $email = ecp_profile_clean_email($data['email']);
+        // A typo must be reported, not silently saved as "no email".
+        if ($email === null && trim((string) $data['email']) !== '') {
+            return ['ok' => false, 'error' => 'invalid_email'];
+        }
         if ($email !== null && ecp_profile_email_taken($ownerId, $email)) {
             return ['ok' => false, 'error' => 'email_in_use'];
         }
@@ -231,11 +235,15 @@ function ecp_profile_save_photo(int $ownerId, ?array $file): array
     $db = ecp_db();
     if (!$db || $ownerId <= 0) return ['ok' => false, 'error' => 'db_unavailable'];
 
+    $uploadError = ecp_post_too_large() ? 'file_too_large' : ecp_upload_error($file);
+    if ($uploadError !== null) {
+        return ['ok' => false, 'error' => $uploadError, 'max_mb' => ecp_upload_max_mb(ECP_PROFILE_PHOTO_MAX)];
+    }
     if (!$file || ($file['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK || empty($file['tmp_name'])) {
         return ['ok' => false, 'error' => 'no_file'];
     }
     if ((int) ($file['size'] ?? 0) > ECP_PROFILE_PHOTO_MAX) {
-        return ['ok' => false, 'error' => 'file_too_large', 'max_mb' => (int) (ECP_PROFILE_PHOTO_MAX / 1024 / 1024)];
+        return ['ok' => false, 'error' => 'file_too_large', 'max_mb' => ecp_upload_max_mb(ECP_PROFILE_PHOTO_MAX)];
     }
 
     $mime = ecp_profile_detect_mime((string) $file['tmp_name']);

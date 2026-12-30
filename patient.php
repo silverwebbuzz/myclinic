@@ -3562,6 +3562,17 @@ require __DIR__ . '/partials/header.php';
     color: var(--teal-700);
   }
 
+  .pt-toast {
+    position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom, 0px));
+    transform: translate(-50%, 16px); z-index: 1200;
+    width: max-content; max-width: calc(100vw - 32px);
+    padding: 12px 18px; border-radius: 12px;
+    background: #0B7F5A; color: #fff; font-size: 14.5px; font-weight: 600; line-height: 1.4;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, .22);
+    opacity: 0; pointer-events: none; transition: opacity .2s, transform .2s;
+  }
+  .pt-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+  .pt-toast.is-error { background: #b3261e; }
   .pt-save-ok {
     display: flex;
     align-items: center;
@@ -4076,7 +4087,7 @@ require __DIR__ . '/partials/header.php';
           try {
             j = JSON.parse(text);
           } catch (e) {
-            this.errorMsg = 'Server returned an unexpected response (HTTP ' + r.status + ').';
+            this.errorMsg = 'Something went wrong on our side. Please try again in a minute.';
             return;
           }
           if (!j.ok) {
@@ -4100,7 +4111,7 @@ require __DIR__ . '/partials/header.php';
           this.startResendCountdown(30);
           this.$nextTick(() => this.$refs.codeInput && this.$refs.codeInput.focus());
         } catch (e) {
-          this.errorMsg = "Couldn't reach server: " + (e.message || e);
+          this.errorMsg = "Couldn't reach the server. Check your connection and try again.";
           this.resetCaptcha();
         } finally {
           this.busy = false;
@@ -4157,7 +4168,7 @@ require __DIR__ . '/partials/header.php';
           try {
             j = JSON.parse(text);
           } catch (e) {
-            this.errorMsg = 'Server returned an unexpected response (HTTP ' + r.status + ').';
+            this.errorMsg = 'Something went wrong on our side. Please try again in a minute.';
             return;
           }
           if (!j.ok) {
@@ -4211,6 +4222,62 @@ require __DIR__ . '/partials/header.php';
         }
       },
     };
+  }
+
+  /** Short confirmation at the bottom of the screen; every save/remove in the panel uses it. */
+  function ptToast(msg, isError) {
+    let el = document.getElementById('pt-toast');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'pt-toast';
+      el.className = 'pt-toast';
+      el.setAttribute('role', 'status');
+      document.body.appendChild(el);
+    }
+    el.textContent = (isError ? '' : '✓ ') + msg;
+    el.classList.toggle('is-error', !!isError);
+    el.classList.add('is-on');
+    clearTimeout(el._t);
+    el._t = setTimeout(() => el.classList.remove('is-on'), isError ? 6000 : 3500);
+  }
+
+  /** Plain words for the API error codes shared by the panel's forms. */
+  function ptErr(j, fallback) {
+    const max = (j && j.max_mb) || 10;
+    return ({
+      login_required: 'You have been signed out. Please reload the page and sign in again.',
+      file_too_large: 'That file is too large (max ' + max + ' MB). Please choose a smaller one.',
+      file_type_not_allowed: 'Only images or PDF files are allowed.',
+      upload_failed: 'The file didn’t upload, so nothing was saved. Please try again.',
+      label_required: 'Please enter a title.',
+      name_required: 'Please enter a name.',
+      member_not_found: 'That family member could not be found.',
+      not_authorized: 'That entry could not be found. Please reload the page.',
+      not_found: 'That entry could not be found. Please reload the page.',
+    })[j && j.error] || fallback || 'Could not save. Please try again in a minute.';
+  }
+
+  /** POST JSON for a "remove" button. True only when the server confirms it. */
+  async function ptRemove(url, body, doneMsg) {
+    try {
+      const r = await fetch(url, {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(body),
+      });
+      const j = await r.json();
+      if (j.ok) {
+        ptToast(doneMsg);
+        return true;
+      }
+      ptToast(ptErr(j, 'Could not remove it. Please try again.'), true);
+    } catch (e) {
+      ptToast('Network error, nothing was removed. Please try again.', true);
+    }
+    return false;
   }
 
   function patientPanel(isLoggedIn) {
@@ -4293,6 +4360,7 @@ require __DIR__ . '/partials/header.php';
             });
             const j = await r.json();
             this.members = j.ok ? (j.members || []) : [];
+            if (!j.ok) ptToast(ptErr(j, 'Could not load your family list. Please reload the page.'), true);
             if (j.ok && j.max_members) this.maxMembers = j.max_members;
             if (j.ok && typeof j.can_add === 'boolean') this.canAddFlag = j.can_add;
           } catch (e) {
@@ -4389,12 +4457,14 @@ require __DIR__ . '/partials/header.php';
             });
             const j = await r.json();
             if (j.ok) {
+              const isNew = !this.form.member_id;
               this.editing = false;
+              ptToast(isNew ? 'Family member added.' : 'Changes saved.');
               await this.load();
             } else {
               this.formError = j.error === 'member_limit_reached' ?
                 'You can add up to ' + this.maxMembers + ' family members only.' :
-                ('Could not save. ' + (j.error || ''));
+                ptErr(j);
             }
           } catch (e) {
             this.formError = 'Network error — please try again.';
@@ -4404,19 +4474,7 @@ require __DIR__ . '/partials/header.php';
         },
         async removeMember(m) {
           if (!confirm('Remove ' + m.name + ' from your family list?')) return;
-          try {
-            await fetch('/api/family?action=remove_member', {
-              method: 'POST',
-              credentials: 'same-origin',
-              headers: {
-                'Content-Type': 'application/json'
-              },
-              body: JSON.stringify({
-                member_id: m.id
-              }),
-            });
-            await this.load();
-          } catch (e) {}
+          if (await ptRemove('/api/family?action=remove_member', { member_id: m.id }, 'Family member removed.')) await this.load();
         },
       },
 
@@ -4443,8 +4501,10 @@ require __DIR__ . '/partials/header.php';
             });
             const j = await r.json();
             this.items = j.ok ? (j.items || []) : [];
+            if (!j.ok) ptToast(ptErr(j, 'Could not load this list. Please reload the page.'), true);
           } catch (e) {
             this.items = [];
+            ptToast('Could not load this list. Check your connection.', true);
           } finally {
             this.loading = false;
             this.loaded = true;
@@ -4466,7 +4526,7 @@ require __DIR__ . '/partials/header.php';
           this.form = this.blankForm();
           this.adding = true;
           // Family members feed the "For" dropdown — make sure they're loaded.
-          this.$data.family.loadOnce();
+          window.ptPanel && window.ptPanel.family.loadOnce();
         },
         cancelAdd() {
           this.adding = false;
@@ -4502,14 +4562,10 @@ require __DIR__ . '/partials/header.php';
             if (j.ok) {
               this.adding = false;
               this.file = null;
+              ptToast('Prescription saved.');
               await this.load();
             } else {
-              this.formError = ({
-                label_required: 'Please enter a title.',
-                file_too_large: 'That file is too large (max ' + (j.max_mb || 10) + ' MB).',
-                file_type_not_allowed: 'Only images or PDF files are allowed.',
-                member_not_found: 'That family member could not be found.',
-              })[j.error] || ('Could not save. ' + (j.error || ''));
+              this.formError = ptErr(j);
             }
           } catch (e) {
             this.formError = 'Network error — please try again.';
@@ -4519,19 +4575,7 @@ require __DIR__ . '/partials/header.php';
         },
         async remove(p) {
           if (!confirm('Remove "' + p.label + '" from your prescriptions?')) return;
-          try {
-            await fetch('/api/patient_prescriptions?action=remove', {
-              method: 'POST',
-              credentials: 'same-origin',
-              headers: {
-                'Content-Type': 'application/json'
-              },
-              body: JSON.stringify({
-                id: p.id
-              }),
-            });
-            await this.load();
-          } catch (e) {}
+          if (await ptRemove('/api/patient_prescriptions?action=remove', { id: p.id }, 'Prescription removed.')) await this.load();
         },
         fmtDate(d) {
           try {
@@ -4568,8 +4612,10 @@ require __DIR__ . '/partials/header.php';
             const r = await fetch('/api/patient_lab_orders.php', { credentials: 'same-origin' });
             const j = await r.json();
             this.items = j.ok ? (j.items || []) : [];
+            if (!j.ok) ptToast(ptErr(j, 'Could not load this list. Please reload the page.'), true);
           } catch (e) {
             this.items = [];
+            ptToast('Could not load this list. Check your connection.', true);
           } finally {
             this.loading = false;
             this.loaded = true;
@@ -4621,6 +4667,7 @@ require __DIR__ . '/partials/header.php';
             }
             this.openId = null;
             this.detail = null;
+            ptToast('Lab booking cancelled.');
             await this.load();
           } catch (e) {
             this.error = 'Network error — please try again.';
@@ -4653,8 +4700,10 @@ require __DIR__ . '/partials/header.php';
             });
             const j = await r.json();
             this.items = j.ok ? (j.items || []) : [];
+            if (!j.ok) ptToast(ptErr(j, 'Could not load this list. Please reload the page.'), true);
           } catch (e) {
             this.items = [];
+            ptToast('Could not load this list. Check your connection.', true);
           } finally {
             this.loading = false;
             this.loaded = true;
@@ -4678,7 +4727,7 @@ require __DIR__ . '/partials/header.php';
           this.form = this.blankForm();
           this.adding = true;
           // Family members feed the "For" dropdown — make sure they're loaded.
-          this.$data.family.loadOnce();
+          window.ptPanel && window.ptPanel.family.loadOnce();
         },
         cancelAdd() {
           this.adding = false;
@@ -4716,14 +4765,10 @@ require __DIR__ . '/partials/header.php';
             if (j.ok) {
               this.adding = false;
               this.file = null;
+              ptToast('Lab report saved.');
               await this.load();
             } else {
-              this.formError = ({
-                label_required: 'Please enter a title.',
-                file_too_large: 'That file is too large (max ' + (j.max_mb || 10) + ' MB).',
-                file_type_not_allowed: 'Only images or PDF files are allowed.',
-                member_not_found: 'That family member could not be found.',
-              })[j.error] || ('Could not save. ' + (j.error || ''));
+              this.formError = ptErr(j);
             }
           } catch (e) {
             this.formError = 'Network error — please try again.';
@@ -4733,19 +4778,7 @@ require __DIR__ . '/partials/header.php';
         },
         async remove(r) {
           if (!confirm('Remove "' + r.label + '" from your lab reports?')) return;
-          try {
-            await fetch('/api/patient_lab_reports?action=remove', {
-              method: 'POST',
-              credentials: 'same-origin',
-              headers: {
-                'Content-Type': 'application/json'
-              },
-              body: JSON.stringify({
-                id: r.id
-              }),
-            });
-            await this.load();
-          } catch (e) {}
+          if (await ptRemove('/api/patient_lab_reports?action=remove', { id: r.id }, 'Report removed.')) await this.load();
         },
         fmtDate(d) {
           try {
@@ -4861,8 +4894,9 @@ require __DIR__ . '/partials/header.php';
             if (!j.ok) {
               this.formError = ({
                 email_in_use: 'That email is already used by another account.',
+                invalid_email: 'That email address doesn’t look right.',
                 name_required: 'Please enter your name.',
-              })[j.error] || 'Could not save. Please try again.';
+              })[j.error] || ptErr(j);
               return;
             }
             if (j.profile) this.form = j.profile;
@@ -4871,6 +4905,7 @@ require __DIR__ . '/partials/header.php';
               minute: '2-digit'
             });
             this.saveSuccess = true;
+            ptToast('Profile saved.');
             // Auto-dismiss the banner after a few seconds.
             setTimeout(() => {
               this.saveSuccess = false;
@@ -4982,7 +5017,7 @@ require __DIR__ . '/partials/header.php';
             this.phoneChange.devCode = j.dev_code || '';
             this.startResendCountdown(30);
           } catch (e) {
-            this.formError = 'Network error. Please try again.';
+            this.phoneChange.error = 'Network error. Please try again.';
           } finally {
             this.phoneChange.sending = false;
           }
@@ -5023,12 +5058,13 @@ require __DIR__ . '/partials/header.php';
             this.phoneChange.devCode = '';
             this.phoneChange.availabilityText = 'Primary phone updated and verified.';
             this.phoneChange.open = false;
+            ptToast('Phone number updated and verified.');
             this.saveSuccess = true;
             setTimeout(() => {
               this.saveSuccess = false;
             }, 4000);
           } catch (e) {
-            this.formError = 'Network error. Please try again.';
+            this.phoneChange.error = 'Network error. Please try again.';
           } finally {
             this.phoneChange.verifying = false;
           }
@@ -5050,19 +5086,24 @@ require __DIR__ . '/partials/header.php';
             const j = await r.json();
             if (!j.ok) {
               this.formError = ({
-                file_too_large: 'That image is too large (max 4 MB).',
+                file_too_large: 'That image is too large (max ' + (j.max_mb || 4) + ' MB).',
                 file_type_not_allowed: 'Please upload a JPG, PNG or WebP image.',
-              })[j.error] || 'Could not upload photo. Please try again.';
+              })[j.error] || ptErr(j, 'Could not upload photo. Please try again.');
+              ptToast(this.formError, true);
               return;
             }
             this.form.has_photo = true;
             this.photoBusted = false;
             this.photoVer = Date.now(); // force the profile-tab <img> to refetch
             // Update the hero avatar live too (header updates on next page load).
-            this.$root.heroHasPhoto = true;
-            this.$root.heroPhotoVer = Date.now();
+            if (window.ptPanel) {
+              window.ptPanel.heroHasPhoto = true;
+              window.ptPanel.heroPhotoVer = Date.now();
+            }
+            ptToast('Photo updated.');
           } catch (e) {
             this.formError = 'Network error while uploading. Please try again.';
+            ptToast(this.formError, true);
           } finally {
             this.uploadingPhoto = false;
           }
@@ -5070,6 +5111,9 @@ require __DIR__ . '/partials/header.php';
       },
 
       async init() {
+        // The nested tabs (rx, labs, profile…) can't reach the panel through
+        // `this`, so they use this handle.
+        window.ptPanel = this;
         if (!this.loggedIn) {
           return;
         }
@@ -5187,22 +5231,10 @@ require __DIR__ . '/partials/header.php';
       },
 
       async removeFromWishlist(id) {
-        // Optimistic: drop locally first, then call API.
+        // Drop it from the list first; put it back if the server says no.
         const prev = this.wishlist;
         this.wishlist = this.wishlist.filter(d => d.id !== id);
-        try {
-          await fetch('/api/wishlist?action=remove', {
-            method: 'POST',
-            credentials: 'same-origin',
-            headers: {
-              'Content-Type': 'application/json'
-            },
-            body: JSON.stringify({
-              doctor_id: id
-            }),
-          });
-        } catch (e) {
-          // Rollback on network failure.
+        if (!await ptRemove('/api/wishlist?action=remove', { doctor_id: id }, 'Doctor removed from your shortlist.')) {
           this.wishlist = prev;
         }
       },

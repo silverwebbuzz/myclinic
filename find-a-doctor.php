@@ -46,8 +46,11 @@ if (
         $ecpPageCacheFile = $ecpPageCacheDir . '/' . $ecpPageCacheKey . '.html';
 
         // Serve a fresh cached copy immediately — before any DB work.
+        // (Copies made before the last code upload are ignored: see page_cache.php.)
+        require_once __DIR__ . '/partials/page_cache.php';
         if (is_file($ecpPageCacheFile)
-            && (time() - filemtime($ecpPageCacheFile)) < $ecpPageCacheTtl) {
+            && (time() - filemtime($ecpPageCacheFile)) < $ecpPageCacheTtl
+            && filemtime($ecpPageCacheFile) > ecp_page_code_time()) {
             header('Content-Type: text/html; charset=UTF-8');
             header('Cache-Control: public, max-age=120, s-maxage=600, stale-while-revalidate=3600');
             header('X-Page-Cache: hit');
@@ -1680,7 +1683,7 @@ require __DIR__ . '/partials/header.php';
                     // Optimistic remove
                     this.favs = this.favs.filter(x => x !== id);
                     try {
-                        await fetch('/api/wishlist?action=remove', {
+                        const r = await fetch('/api/wishlist?action=remove', {
                             method: 'POST',
                             credentials: 'same-origin',
                             headers: {
@@ -1690,6 +1693,7 @@ require __DIR__ . '/partials/header.php';
                                 doctor_id: id
                             }),
                         });
+                        if (!(await r.json()).ok) throw new Error('remove failed');
                     } catch (e) {
                         this.favs = [...this.favs, id]; // rollback
                     }
@@ -1718,6 +1722,8 @@ require __DIR__ . '/partials/header.php';
                         this.favs = this.favs.filter(x => x !== id);
                         if (j.error === 'limit_reached') {
                             alert('Your shortlist is full (5 max).');
+                        } else {
+                            alert('Could not save this doctor. Please try again.');
                         }
                     }
                 } catch (e) {

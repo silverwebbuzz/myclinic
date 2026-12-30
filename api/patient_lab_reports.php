@@ -52,6 +52,10 @@ set_exception_handler(function (Throwable $e) {
 switch ($action) {
     case 'add':
         ecp_lab_require_post($isPost);
+        if (ecp_post_too_large()) {
+            echo json_encode(['ok' => false, 'error' => 'file_too_large', 'max_mb' => ecp_upload_max_mb(ECP_LAB_MAX_BYTES)]);
+            break;
+        }
         // multipart form: text fields in $_POST, file in $_FILES['file'].
         $file = $_FILES['file'] ?? null;
         echo json_encode(ecp_lab_add_upload($ownerId, $_POST, $file));

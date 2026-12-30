@@ -9,6 +9,12 @@ $uhid = htmlspecialchars($config['uhid_prefix'] ?? 'MC');
 <h1 class="ob-h1">Set up your clinic</h1>
 <p class="ob-sub">Basic details patients and staff will see.</p>
 
+<?php if (!empty($_GET['paid'])): ?>
+<p class="ob-note ob-note-ok" role="status">Payment received. Thank you! Your plan is active. Now set up your clinic.</p>
+<?php elseif (($_GET['payment'] ?? '') === 'pending'): ?>
+<p class="ob-note ob-note-wait" role="status">We are still confirming your payment. If money was taken from your account, your plan will turn on by itself within a few minutes. You can carry on with the setup meanwhile.</p>
+<?php endif; ?>
+
 <?php if (!empty($newUsername)): ?>
 <div class="ob-account">
     <span class="ob-account-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span>
