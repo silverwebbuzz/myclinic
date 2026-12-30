@@ -186,8 +186,14 @@ window.ecpLoadRecaptcha = window.ecpLoadRecaptcha || (function () {
   background: rgba(15, 23, 30, 0.55);
   backdrop-filter: blur(6px);
   -webkit-backdrop-filter: blur(6px);
-  display: flex; align-items: center; justify-content: center;
-  z-index: 1000; padding: 16px;
+  /* The overlay itself scrolls (the page behind is locked), so forms taller
+     than a phone screen stay reachable. Centring is done by .auth-card's auto
+     margins: align-items:center would push a tall card's top out of reach. */
+  display: flex; align-items: flex-start; justify-content: center;
+  overflow-y: auto; overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  z-index: 1100; /* above the floating chat button (1000) */
+  padding: 16px;
   animation: ecpFadeIn .15s ease;
 }
 @keyframes ecpFadeIn { from { opacity: 0; } to { opacity: 1; } }
@@ -196,6 +202,7 @@ window.ecpLoadRecaptcha = window.ecpLoadRecaptcha || (function () {
   background: #fff;
   border-radius: 22px;
   width: 100%; max-width: 420px;
+  margin: auto;
   padding: 32px 32px 28px;
   box-shadow: 0 30px 80px rgba(0,0,0,0.25);
   position: relative;

@@ -16,6 +16,17 @@
 // Phone is verified before they fill the rest, so we never collect doctor
 // details from a fake number.
 // =====================================================================
+
+// Specialty dropdown options. Loaded here so the modal works on any page
+// (profile pages have no FD_DATA). Closure keeps the data file's variables
+// out of the including page.
+$claimSpecialties = (static function (): array {
+    $seed = require __DIR__ . '/find-doctor-data.php';
+    return array_map(
+        static fn (array $s): array => ['id' => (string) $s['id'], 'label' => (string) $s['label']],
+        (array) ($seed['specialties'] ?? [])
+    );
+})();
 ?>
 
 <div id="ecp-claim-modal" x-data="ecpClaimModal()" x-show="open" x-cloak
@@ -298,7 +309,7 @@ function ecpClaimModal() {
       reg_council: '',
       message: '',
     },
-    specialties: [],
+    specialties: <?= json_encode($claimSpecialties, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_INVALID_UTF8_SUBSTITUTE) ?: '[]' ?>,
 
     init() {
       // Expose a tiny global API the find-a-doctor page calls.
@@ -306,10 +317,6 @@ function ecpClaimModal() {
         open:  (type, ctx) => this.openModal(type, ctx),
         close: ()          => this.close(),
       };
-      // Reuse the specialty list from FD_DATA if find-a-doctor is on this page.
-      if (window.FD_DATA && Array.isArray(window.FD_DATA.specialties)) {
-        this.specialties = window.FD_DATA.specialties;
-      }
     },
 
     openModal(type, ctx) {
