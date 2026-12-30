@@ -164,12 +164,12 @@ $loginUrl = $loginUrl ?? 'https://app.eclinicpro.com/login';
                 $showPassword = $flashUserId === $memberId && $flashPassword !== '' && !$flashCreated;
             ?>
             <li class="py-3">
-                <div class="flex flex-wrap items-start gap-3">
-                    <div class="min-w-0 flex-1">
-                        <p class="text-sm font-medium text-slate-800"><?= htmlspecialchars($member['name']) ?></p>
+                <div class="flex flex-col gap-3 sm:flex-row sm:items-start">
+                    <div class="min-w-0 sm:flex-1">
+                        <p class="break-words text-sm font-medium text-slate-800"><?= htmlspecialchars($member['name']) ?></p>
                         <?php if ($loginId !== ''): ?>
                         <p class="mt-0.5 text-xs text-slate-500">
-                            Login: <span class="font-mono text-slate-700"><?= htmlspecialchars($loginId) ?></span>
+                            Login: <span class="break-all font-mono text-slate-700"><?= htmlspecialchars($loginId) ?></span>
                             <?php if (preg_match('/^\d{10}$/', $loginId)): ?>
                             <span class="text-slate-400">(mobile)</span>
                             <?php endif; ?>
@@ -200,11 +200,14 @@ $loginUrl = $loginUrl ?? 'https://app.eclinicpro.com/login';
                     </div>
                     <form method="post" action="/settings/team/<?= $memberId ?>" class="flex flex-wrap items-center gap-3">
                         <input type="hidden" name="_csrf" value="<?= htmlspecialchars($csrf) ?>">
-                        <select name="role" class="ui-input w-32 shrink-0" <?= !empty($member['is_owner']) ? 'disabled' : '' ?>>
+                        <?php /* Width sits on the wrapper: .ui-input is width:100% and overrides w-32. */ ?>
+                        <div class="w-32 shrink-0">
+                        <select name="role" class="ui-input" <?= !empty($member['is_owner']) ? 'disabled' : '' ?>>
                             <?php foreach (['admin','doctor','nurse','receptionist','labtech'] as $r): ?>
                             <option value="<?= $r ?>" <?= ($member['role'] ?? '') === $r ? 'selected' : '' ?>><?= ucfirst($r) ?></option>
                             <?php endforeach; ?>
                         </select>
+                        </div>
                         <label class="flex shrink-0 items-center gap-1.5 text-xs text-slate-600">
                             <input class="ui-checkbox" type="checkbox" name="is_active" value="1" <?= (int) ($member['is_active'] ?? 1) ? 'checked' : '' ?> <?= !empty($member['is_owner']) ? 'disabled' : '' ?>>
                             Active
