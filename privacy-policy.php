@@ -12,7 +12,7 @@ require_once __DIR__ . '/partials/helpers.php';
 $pageTitle  = 'Privacy Policy — eClinicPro';
 $metaDesc   = 'How eClinicPro (a brand of Silver Webbuzz Pvt Ltd) collects, uses, stores and protects personal and health data — DPDP, GDPR and HIPAA aligned.';
 $activePage = 'legal';
-$lastUpdated = 'November 30, 2026';
+$lastUpdated = 'December 31, 2026';
 
 require __DIR__ . '/partials/header.php';
 ?>
@@ -25,8 +25,8 @@ require __DIR__ . '/partials/header.php';
         <p class="lede">
             eClinicPro is a brand operated by <strong>Silver Webbuzz Pvt Ltd</strong> ("eClinicPro",
             "we", "us", "our"). This policy explains what information we collect through
-            <a href="https://eclinicpro.com">eclinicpro.com</a> and the eClinicPro clinic platform
-            (the "Services"), how we use it, and the choices and rights you have.
+            <a href="https://eclinicpro.com">eclinicpro.com</a>, the eClinicPro mobile app and the eClinicPro
+            clinic platform (the "Services"), how we use it, and the choices and rights you have.
         </p>
     </div>
 </section>
@@ -58,11 +58,16 @@ require __DIR__ . '/partials/header.php';
             <li><strong>Billing data:</strong> billing name, GSTIN, and payment confirmations. Card/UPI details are handled by our payment gateway (Razorpay) and are not stored on our servers.</li>
             <li><strong>Patient &amp; health data (entered by clinics):</strong> patient demographics, contact details, visit notes, vitals, diagnoses, prescriptions, lab/test results, invoices and uploaded documents. This is entered and controlled by the clinic.</li>
             <li><strong>Directory &amp; booking data:</strong> doctor profile details and, when a patient books, the patient's name, phone and reason for visit.</li>
+            <li><strong>Patient account data (website and app):</strong> name, mobile number and, if you choose to add them, email, photo, date of birth, gender, address, emergency contact, blood group, lifestyle and medical notes, and profiles of family members.</li>
+            <li><strong>Files you upload:</strong> prescriptions, lab reports, a profile photo, and photos you attach to a store return. The app reads only the photo or file you take or choose; it does not have access to the rest of your photos or files.</li>
+            <li><strong>Store data:</strong> your orders, delivery addresses, wishlist, returns and reviews.</li>
             <li><strong>Communications:</strong> support requests, demo enquiries and feedback you send us.</li>
         </ul>
         <h3>2.2 Information collected automatically</h3>
         <ul>
             <li><strong>Technical data:</strong> IP address, device and browser type, and pages viewed, used for security, diagnostics and analytics.</li>
+            <li><strong>Approximate location (app, only with your permission):</strong> if you ask the app to find doctors near you, it sends your approximate location to our server to find your city and show nearby doctors. We do not save it to your account, use it for advertising, or collect it in the background. The app remembers your city on your phone. You can choose a city yourself instead, or turn the permission off in your phone's settings.</li>
+            <li><strong>App notifications:</strong> if you allow them, a notification token, your phone type and the app version, so we can send booking, record and order updates. You can turn them off in the app or in your phone's settings.</li>
             <li><strong>Cookies:</strong> see Section 8.</li>
         </ul>
         <p>
@@ -74,7 +79,9 @@ require __DIR__ . '/partials/header.php';
         <ul>
             <li>To provide, operate, secure and improve the Services;</li>
             <li>To let clinics manage patients, appointments, prescriptions and billing;</li>
-            <li>To power the public directory and appointment booking;</li>
+            <li>To power the public directory and appointment booking, including doctors near you;</li>
+            <li>To keep the health records, family profiles and files you save in your patient account;</li>
+            <li>To process, deliver and support store orders, returns and refunds;</li>
             <li>To process subscriptions, send invoices and apply GST;</li>
             <li>To send service, security and (with consent) product communications;</li>
             <li>To detect, prevent and investigate fraud, abuse and security incidents;</li>
@@ -89,6 +96,8 @@ require __DIR__ . '/partials/header.php';
         <p>We share personal data only as needed and with appropriate safeguards:</p>
         <ul>
             <li><strong>With the clinic:</strong> patient data is accessible to the authorised staff of the clinic that created it, based on their role-based permissions.</li>
+            <li><strong>When you book:</strong> the clinic receives the patient's name, phone number and the booking details you enter.</li>
+            <li><strong>When you order from the store:</strong> the seller and the delivery company receive the name, phone number, address and order details they need to deliver it.</li>
             <li><strong>With sub-processors:</strong> vetted vendors who help us run the Services (hosting, messaging via Meta WhatsApp / MSG91, app notifications via Google Firebase and, on iPhones, Apple, email, and payments via Razorpay), under contract and only on a need-to-know basis.</li>
             <li><strong>For legal reasons:</strong> where required by law, court order, or a valid request from a competent authority, or to protect rights, safety and the integrity of the Services.</li>
             <li><strong>Business transfers:</strong> in connection with a merger, acquisition or reorganisation, subject to this policy.</li>
@@ -111,6 +120,12 @@ require __DIR__ . '/partials/header.php';
             needed, data is deleted or anonymised securely. Clinics control their patient data and
             can export or delete it; on account closure we erase production data within 30 days and
             from backups within the backup-rotation window, except where law requires retention.
+        </p>
+        <p>
+            <strong>Patient accounts:</strong> you can delete your account in the app under
+            <em>Profile &amp; Settings → Delete account</em>, or by email. It closes at once, and we delete
+            its data after a 14-day period in which you can sign in again to keep it. See
+            <a href="/delete-account">what we delete and what we must keep</a>.
         </p>
 
         <h2>7. Your rights</h2>
@@ -158,7 +173,8 @@ require __DIR__ . '/partials/header.php';
         <p>
             The Services are intended for clinics and adults. We do not knowingly create accounts for
             minors. Children's health records may be stored <em>by a clinic</em> as part of treatment,
-            under the clinic's responsibility and the consent of a parent or guardian.
+            under the clinic's responsibility and the consent of a parent or guardian. A parent or
+            guardian may also add a child as a family member in their own patient account.
         </p>
 
         <h2>10. Changes to this policy</h2>

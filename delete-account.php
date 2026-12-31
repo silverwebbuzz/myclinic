@@ -29,7 +29,7 @@ require __DIR__ . '/partials/header.php';
     <div class="wrap-narrow legal-prose">
         <h2>How to ask</h2>
         <ul>
-            <li><strong>In the app:</strong> if your version has a <em>Delete account</em> option in your profile, tap it and confirm with the code we send to your WhatsApp.</li>
+            <li><strong>In the app:</strong> open <em>Profile &amp; Settings</em>, tap <em>Delete account</em> and confirm with the code we send to your WhatsApp.</li>
             <li><strong>By email:</strong> write to <a href="<?= e($mailto) ?>">hello@eclinicpro.com</a> with the mobile number on your account. We’ll check that the account is yours before we delete anything. Please don’t send us any sign-in codes.</li>
         </ul>
 

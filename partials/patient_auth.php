@@ -47,6 +47,31 @@ function ecp_test_otp_applies(PDO $db, string $normalizedPhone): bool {
 }
 
 /**
+ * Google Play / App Store reviewers can't receive our WhatsApp code, so ONE number signs
+ * in with a fixed code. Both come from app/.env and it is off unless both are valid:
+ *   REVIEW_LOGIN_PHONE=0XXXXXXXXX   10 digits starting with 0
+ *   REVIEW_LOGIN_CODE=XXXXXX        6 random digits, never committed
+ * Indian mobiles start with 6-9, so a number starting with 0 can't be a real person's:
+ * even a wrong setting can't open a patient's account. The code also confirms deleting
+ * that account (reviewers test it), but never a change of number.
+ *
+ * @return string|null the fixed code, or null for the normal WhatsApp OTP
+ */
+function ecp_review_login_code(string $normalizedPhone, string $intent): ?string {
+    if (!in_array($intent, ['signin', 'signup', 'account_delete'], true)
+        || preg_match('/^\+910\d{9}$/D', $normalizedPhone) !== 1) {
+        return null;
+    }
+    $code = ecp_env('REVIEW_LOGIN_CODE');
+    if (preg_match('/^\d{6}$/D', $code) !== 1
+        || ecp_normalize_phone(ecp_env('REVIEW_LOGIN_PHONE')) !== $normalizedPhone) {
+        return null;
+    }
+
+    return $code;
+}
+
+/**
  * Platform reCAPTCHA config (same keys as /admin/recaptcha).
  *
  * @return array{enabled: bool, site_key: string, secret_key: string}
@@ -127,9 +152,13 @@ function ecp_patient_send_otp(string $rawPhone, string $intent = 'signin', int $
         return ['ok' => false, 'phone' => $phone, 'mode' => 'n/a',
                 'dev_code' => null, 'error' => 'db_unavailable'];
     }
-    $testPhone = ecp_test_otp_applies($db, $phone);
+    $reviewCode = ecp_review_login_code($phone, $intent);
+    $fixedCode  = $reviewCode ?? (ecp_test_otp_applies($db, $phone) ? ECP_TEST_OTP_CODE : null);
 
-    $lock = ecp_patient_otp_lock_check($db, $phone, $intent);
+    // No message is sent for the reviewer, so the per-number send lock doesn't apply: a few
+    // sign-ins in a row must not lock Google out. The 30-second wait, the 5 guesses per code
+    // and the per-visitor limits still do.
+    $lock = $reviewCode !== null ? ['ok' => true] : ecp_patient_otp_lock_check($db, $phone, $intent);
     if (!$lock['ok']) {
         return ['ok' => false, 'phone' => $phone, 'mode' => 'n/a',
                 'dev_code' => null, 'error' => 'otp_locked',
@@ -154,7 +183,7 @@ function ecp_patient_send_otp(string $rawPhone, string $intent = 'signin', int $
     }
 
     // Generate, hash, store.
-    $code = $testPhone ? ECP_TEST_OTP_CODE : str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
+    $code = $fixedCode ?? str_pad((string) random_int(0, 999999), 6, '0', STR_PAD_LEFT);
     $hash = hash('sha256', $code);
 
     $ins = $db->prepare(
@@ -167,11 +196,11 @@ function ecp_patient_send_otp(string $rawPhone, string $intent = 'signin', int $
         'ttl'  => ECP_PAT_OTP_TTL_SECONDS,
     ]);
 
-    // Send WhatsApp OTP only (not for store test accounts, see ecp_test_otp_applies()).
-    $sent = $testPhone
+    // Send WhatsApp OTP only (not for the store reviewer or store test accounts, see above).
+    $sent = $fixedCode !== null
         ? ['ok' => true, 'mode' => 'test', 'message_id' => null, 'dev_code' => null, 'error' => null]
         : ecp_whatsapp_send_otp($phone, $code);
-    if (!empty($sent['ok'])) {
+    if (!empty($sent['ok']) && $reviewCode === null) {
         ecp_patient_otp_lock_record($db, $phone, $intent);
     }
 
