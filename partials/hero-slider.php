@@ -84,8 +84,8 @@ $hsJsBust = @filemtime(__DIR__ . '/../assets/js/hero-slider.js') ?: time();
         <!-- SLIDE 1: Christmas Offer -->
         <div class="hh-slide hh-active diwali-slide" data-name="Christmas Offer" aria-label="1 of 4: Christmas Offer" aria-roledescription="slide">
             <a href="/pricing" class="hh-offer-banner">
-                <img class="desktop-banner" src="/assets/img/hero/christmas.webp" alt="eClinicPro Christmas Offer — Clinic Management Software free till 31st Dec 2026" fetchpriority="high" decoding="async">
-                <img class="mobile-banner" src="/assets/img/hero/christmas-mobile-view.webp" alt="eClinicPro Christmas Offer — Clinic Management Software free till 31st Dec 2026" fetchpriority="high" decoding="async">
+                <img class="desktop-banner" src="/assets/img/hero/christmas.webp" alt="eClinicPro Christmas Offer — Clinic Management Software free till 15th Jan 2027" fetchpriority="high" decoding="async">
+                <img class="mobile-banner" src="/assets/img/hero/christmas-mobile-view.webp" alt="eClinicPro Christmas Offer — Clinic Management Software free till 15th Jan 2027" fetchpriority="high" decoding="async">
             </a>
         </div>
 

@@ -103,6 +103,7 @@ function bookingWizard() {
                 if (window.grecaptcha && typeof grecaptcha.render === 'function' && el) {
                     try {
                         this.capIds[kind] = grecaptcha.render(el, { sitekey: this.captchaKey });
+                        if (window.ecpFitCaptcha) window.ecpFitCaptcha(); // slot is created after page load
                     } catch (e) { /* already rendered */ }
                     clearInterval(t);
                 }

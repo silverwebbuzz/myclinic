@@ -279,7 +279,7 @@ function ecp_plan_price_label(): string
  * Diwali launch offer: free trial until this date for every signup. Must match
  * PlanService::TRIAL_OFFER_UNTIL in the app (that one sets the real date).
  */
-const ECP_TRIAL_OFFER_UNTIL = '2026-12-31';
+const ECP_TRIAL_OFFER_UNTIL = '2027-01-15';
 
 /** True while the Diwali free-trial offer is running. */
 function ecp_trial_offer_active(): bool

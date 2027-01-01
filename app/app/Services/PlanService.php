@@ -118,7 +118,7 @@ final class PlanService
      * free trial up to this date. From the day after, signups go back to the
      * normal trial_days trial.
      */
-    public const TRIAL_OFFER_UNTIL = '2026-12-31';
+    public const TRIAL_OFFER_UNTIL = '2027-01-15';
 
     public static function trialOfferActive(): bool
     {

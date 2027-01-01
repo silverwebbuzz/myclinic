@@ -694,7 +694,7 @@ require __DIR__ . '/partials/header.php';
                     <?php endforeach; ?>
                 </ul>
 
-                <a href="<?= e($signupUrl) ?>" class="pr-btn pr-btn-solid pr-plan-cta"><?= $offer ? 'Start Free Till 31 Dec' : 'Start Free Trial' ?> <span aria-hidden="true">→</span></a>
+                <a href="<?= e($signupUrl) ?>" class="pr-btn pr-btn-solid pr-plan-cta"><?= $offer ? 'Start Free Till 15 Jan' : 'Start Free Trial' ?> <span aria-hidden="true">→</span></a>
                 <p class="pr-plan-fine">No card to start <i>•</i> Renew later via Razorpay <i>•</i> UPI, cards, net banking</p>
             </article>
         </div>

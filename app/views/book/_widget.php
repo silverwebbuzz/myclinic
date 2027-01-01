@@ -280,7 +280,7 @@ $cardClass = 'dp-book-card overflow-hidden rounded-2xl border border-slate-200 b
                                                        class="w-full border-0 px-3 py-2.5 text-sm focus:outline-none focus:ring-0">
                                             </div>
                                         </label>
-                                        <div x-ref="cap_phone" x-show="captchaOn" class="overflow-hidden"></div>
+                                        <div x-ref="cap_phone" x-show="captchaOn" class="ecp-captcha-slot"></div>
                                         <p class="text-xs text-rose-700" x-show="authError" x-text="authError"></p>
                                         <button type="button" @click="sendAuthOtp()" :disabled="authBusy || authPhoneDigits.length < 10"
                                                 class="w-full rounded-lg bg-brand py-2.5 text-sm font-semibold text-white disabled:opacity-50">
@@ -316,7 +316,7 @@ $cardClass = 'dp-book-card overflow-hidden rounded-2xl border border-slate-200 b
                                                    placeholder="••••••"
                                                    class="mt-1.5 w-full rounded-lg border border-slate-300 px-3 py-2.5 text-center text-lg tracking-widest focus:border-brand focus:outline-none focus:ring-2 ring-brand">
                                         </label>
-                                        <div x-ref="cap_code" x-show="captchaOn" class="overflow-hidden"></div>
+                                        <div x-ref="cap_code" x-show="captchaOn" class="ecp-captcha-slot"></div>
                                         <p class="text-xs text-rose-700" x-show="authError" x-text="authError"></p>
                                         <button type="button" @click="verifyAuthOtp()" :disabled="authBusy || authCode.length < 6"
                                                 class="w-full rounded-lg bg-brand py-2.5 text-sm font-semibold text-white disabled:opacity-50">

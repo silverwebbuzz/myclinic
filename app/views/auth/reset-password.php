@@ -29,7 +29,7 @@ ob_start();
                        class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-500 focus:outline-none">
             </div>
             <?php if (!empty($captchaEnabled) && !empty($captchaSiteKey)): ?>
-                <div class="overflow-hidden rounded-lg border border-slate-200 p-2">
+                <div>
                     <div class="g-recaptcha" data-sitekey="<?= htmlspecialchars((string) $captchaSiteKey) ?>"></div>
                 </div>
             <?php endif; ?>

@@ -37,7 +37,7 @@ ob_start();
             </div>
         </div>
         <?php if (!empty($captchaEnabled) && !empty($captchaSiteKey)): ?>
-            <div class="overflow-hidden rounded-lg border border-slate-200 p-2">
+            <div>
                 <div class="g-recaptcha" data-sitekey="<?= htmlspecialchars((string) $captchaSiteKey) ?>"></div>
             </div>
         <?php endif; ?>

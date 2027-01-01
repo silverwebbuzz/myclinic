@@ -23,4 +23,5 @@ if (!defined('MOBILE_FIXES_EMITTED')) {
         form:has(select), label:has(select), label:has(input[type="file"]) { min-width: 0; max-width: 100%; }
     }
 </style>
+<?php require_once __DIR__ . '/captcha_fit.php'; ?>
 <?php } ?>

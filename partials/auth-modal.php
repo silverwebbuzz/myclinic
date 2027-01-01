@@ -176,6 +176,8 @@ window.ecpLoadRecaptcha = window.ecpLoadRecaptcha || (function () {
 </script>
 <?php endif; ?>
 
+<?php require_once __DIR__ . '/../app/views/components/captcha_fit.php'; ?>
+
 <style>
 /* Hide until Alpine removes x-cloak — must beat .auth-overlay { display:flex }
    and must not wait on async styles.css (see critical CSS in header.php). */
