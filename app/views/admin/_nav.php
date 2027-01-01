@@ -20,6 +20,8 @@ $wellnessPending = \App\Services\Wellness\CreatorAdminService::pendingCount();
 $wellnessEventsPending = \App\Services\Wellness\EventService::pendingCount();
 $wellnessReports = \App\Services\Wellness\EventService::openReportCount();
 $wellnessComments = array_sum(\App\Services\Wellness\Comments::adminCounts());
+// Doctors waiting in the support chat (0 until the patch is run).
+$supportQueue = \App\Services\SupportChatService::queueCounts();
 
 // Admin pages are standalone (own <head><meta name="viewport" content="width=device-width, initial-scale=1">, no clinic shell): pull in shared UI
 // helpers + token stylesheet. Neutral slate brand for the .ui-* colors.
@@ -35,6 +37,7 @@ $adminPath = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH) ?: '';
 $navGroups = [
     'Overview' => [
         ['/admin/dashboard', 'Dashboard', 'M3 12l9-9 9 9M5 10v10h14V10'],
+        ['/admin/support-chats', 'Support chats', 'M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2zM8 9h8M8 13h5', (int) $supportQueue['waiting'], 'chat live agent help doctors support'],
     ],
     'Clinics & doctors' => [
         ['/admin/clinics', 'Clinics', 'M3 21V8l9-5 9 5v13M9 21v-6h6v6', 0, 'tenants subscribers'],
@@ -536,7 +539,9 @@ if (!defined('ECP_ADMIN_ALPINE_LOADED')) {
                        class="adm-ni flex h-8 w-full items-center gap-2.5 rounded-[7px] px-2.5 text-[13px] <?= $active ? 'bg-white/[.08] font-semibold text-white' : 'font-medium text-[#C8D1DF] hover:bg-white/5' ?>">
                         <span class="h-1.5 w-1.5 flex-none rounded-[2px] <?= $active ? 'bg-[#059669]' : 'bg-white/30' ?>"></span>
                         <span class="flex-1 truncate"><?= htmlspecialchars($label) ?></span>
-                        <?php if ($navBadge > 0): ?>
+                        <?php if ($href === '/admin/support-chats'): ?>
+                            <span data-support-badge <?= $navBadge > 0 ? '' : 'style="display:none"' ?> class="grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[#f59e0b] px-1.5 text-[10.5px] font-semibold text-white"><?= $navBadge ?></span>
+                        <?php elseif ($navBadge > 0): ?>
                             <span class="grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[#059669] px-1.5 text-[10.5px] font-semibold text-white"><?= $navBadge ?></span>
                         <?php endif; ?>
                     </a>
@@ -638,7 +643,82 @@ if (!defined('ECP_ADMIN_ALPINE_LOADED')) {
     <?php endif; ?>
     <a href="<?= $inStore ? 'https://eclinicpro.com/store' : 'https://eclinicpro.com/' ?>" target="_blank" rel="noopener"
        class="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-[7px] border border-[#e4e7ec] bg-white px-3 text-[13px] font-medium text-[#0f172a] hover:bg-[#f8fafc] max-md:hidden"><?= $inStore ? 'View store ↗' : 'View site ↗' ?></a>
+    <?php if ($isSuperAdmin): ?>
+        <!-- Live support queue: shown while doctors are waiting (kept fresh by the poller below) -->
+        <a href="/admin/support-chats" id="ecp-support-pill" <?= (int) $supportQueue['waiting'] > 0 ? '' : 'style="display:none"' ?>
+           class="inline-flex h-[26px] flex-none items-center gap-1.5 whitespace-nowrap rounded-full bg-[#fef3c7] px-2.5 text-xs font-semibold text-[#92400e] ring-1 ring-[#fcd34d] hover:bg-[#fde68a]"
+           title="Doctors waiting in support chat">
+            <span class="relative flex h-2 w-2"><span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#f59e0b] opacity-75"></span><span class="relative inline-flex h-2 w-2 rounded-full bg-[#f59e0b]"></span></span>
+            <span id="ecp-support-pill-text"><?= (int) $supportQueue['waiting'] ?> waiting</span>
+        </a>
+    <?php endif; ?>
     <span class="inline-flex h-[26px] items-center gap-1.5 whitespace-nowrap rounded-full bg-[#f1f5f9] max-md:hidden px-2.5 text-xs font-medium text-[#475569]">
         <span class="h-1.5 w-1.5 rounded-full bg-[#059669]"></span>Super admin
     </span>
 </header>
+<?php if ($isSuperAdmin && !defined('ECP_SUPPORT_POLLER')): define('ECP_SUPPORT_POLLER', true); ?>
+<script>
+// Support chat alerts on every admin page: badge + header pill, a short beep,
+// a desktop notification and a "(n)" title prefix when a doctor asks for an agent.
+(function () {
+    const SEEN = 'ecpSupportSeenId';
+    const baseTitle = document.title.replace(/^\(\d+\)\s*/, '');
+    let audio = null;
+    window.ecpSupportBeep = function () {
+        try {
+            audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+            [0, 0.18].forEach(function (at) {
+                const o = audio.createOscillator(), g = audio.createGain();
+                o.type = 'sine'; o.frequency.value = 880;
+                g.gain.setValueAtTime(0.0001, audio.currentTime + at);
+                g.gain.exponentialRampToValueAtTime(0.2, audio.currentTime + at + 0.02);
+                g.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + at + 0.15);
+                o.connect(g); g.connect(audio.destination);
+                o.start(audio.currentTime + at); o.stop(audio.currentTime + at + 0.16);
+            });
+        } catch (e) {}
+    };
+    // Browsers only allow sound after the page has been clicked once.
+    document.addEventListener('click', function () {
+        try { audio = audio || new (window.AudioContext || window.webkitAudioContext)(); audio.resume(); } catch (e) {}
+    }, { once: true });
+
+    function paint(n) {
+        const pill = document.getElementById('ecp-support-pill');
+        const text = document.getElementById('ecp-support-pill-text');
+        if (pill) pill.style.display = n > 0 ? '' : 'none';
+        if (text) text.textContent = n + ' waiting';
+        document.querySelectorAll('[data-support-badge]').forEach(function (b) { b.textContent = n; b.style.display = n > 0 ? '' : 'none'; });
+        document.title = (n > 0 ? '(' + n + ') ' : '') + baseTitle;
+    }
+
+    async function check() {
+        try {
+            const r = await fetch('/admin/support-chats/pending', { credentials: 'same-origin', headers: { 'Accept': 'application/json' } });
+            if (!r.ok || r.redirected) return;
+            const d = await r.json();
+            paint(d.waiting || 0);
+            window.dispatchEvent(new CustomEvent('ecp-support-queue', { detail: d }));
+            const latest = d.latest;
+            const seen = +(localStorage.getItem(SEEN) || 0);
+            if (latest && latest.id > seen) {
+                localStorage.setItem(SEEN, String(latest.id));   // first admin tab to see it raises the alert
+                if (seen === 0 && !sessionStorage.getItem('ecpSupportArmed')) { sessionStorage.setItem('ecpSupportArmed', '1'); return; }
+                window.ecpSupportBeep();
+                if (window.Notification && Notification.permission === 'granted') {
+                    try {
+                        const n = new Notification(latest.user_name + (latest.clinic_name ? ' (' + latest.clinic_name + ')' : '') + ' wants to chat', {
+                            body: latest.message || 'Open the chat to join.', tag: 'ecp-support-' + latest.id, requireInteraction: true,
+                        });
+                        n.onclick = function () { window.focus(); location.href = '/admin/support-chats/' + latest.id; };
+                    } catch (e) {}
+                }
+            }
+            sessionStorage.setItem('ecpSupportArmed', '1');
+        } catch (e) {}
+    }
+    check();
+    setInterval(check, 8000);
+})();
+</script>
+<?php endif; ?>

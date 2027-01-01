@@ -303,6 +303,13 @@ return static function (RouteRegistrar $router): void {
         'middleware' => ['refresh', 'tenant', 'auth', 'csrf', 'rbac', 'module', 'rate'],
     ], static function (GroupedRouteRegistrar $api): void {
         $api->get('/ping', static fn () => \App\Http\Response::json(['pong' => true]));
+        // Chat button (bottom-left): eClinic AI + live chat with the eClinicPro team.
+        $api->get('/support-chat', [\App\Controllers\SupportChatController::class, 'state']);
+        $api->post('/support-chat/ai', [\App\Controllers\SupportChatController::class, 'sendAi']);
+        $api->post('/support-chat/ai/new', [\App\Controllers\SupportChatController::class, 'newAi']);
+        $api->get('/support-chat/agent', [\App\Controllers\SupportChatController::class, 'pollAgent']);
+        $api->post('/support-chat/agent', [\App\Controllers\SupportChatController::class, 'sendAgent']);
+        $api->post('/support-chat/agent/close', [\App\Controllers\SupportChatController::class, 'closeAgent']);
         $api->get('/dashboard/queue', [DashboardController::class, 'queueApi']);
         $api->get('/patients/search', [PatientController::class, 'searchApi']);
         $api->get('/patients/check-phone', [PatientController::class, 'checkPhoneApi']);
@@ -438,6 +445,14 @@ return static function (RouteRegistrar $router): void {
         'middleware' => ['rate', 'csrf', 'superadmin'],
     ], static function (GroupedRouteRegistrar $admin): void {
         $admin->get('/dashboard', [SuperAdminController::class, 'dashboard']);
+        // Doctor chat requests (Agent tab of the doctor panel chat). /pending before /{id}.
+        $admin->get('/support-chats', [\App\Controllers\SupportChatAdminController::class, 'index']);
+        $admin->get('/support-chats/pending', [\App\Controllers\SupportChatAdminController::class, 'pending']);
+        $admin->get('/support-chats/{id}', [\App\Controllers\SupportChatAdminController::class, 'show']);
+        $admin->get('/support-chats/{id}/messages', [\App\Controllers\SupportChatAdminController::class, 'messages']);
+        $admin->post('/support-chats/{id}/join', [\App\Controllers\SupportChatAdminController::class, 'join']);
+        $admin->post('/support-chats/{id}/reply', [\App\Controllers\SupportChatAdminController::class, 'reply']);
+        $admin->post('/support-chats/{id}/close', [\App\Controllers\SupportChatAdminController::class, 'close']);
         $admin->get('/clinics', [SuperAdminController::class, 'clinics']);
 
         // Workforce Health (corporate) — companies, countries, settings. Design: document/workforce-health-phase0-design.md
