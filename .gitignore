@@ -44,3 +44,11 @@ storage/corporate_imports/
 # Generated daily on the server by app/workers/sitemap_build.php
 /sitemap.xml
 /sitemap.xml.tmp
+
+# Local Docker setup (kept on this machine only)
+/docker-compose.yml
+/docker/
+
+# Demo video and thumbnail (kept out of the repo)
+/eClinicPro-Doctor-Demo.mp4
+/eClinicPro-Doctor-Demo-Thumbnail.png
