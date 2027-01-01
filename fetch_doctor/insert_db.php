@@ -98,18 +98,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['files'])) {
          :types, :opening_hours, :photo_reference, :photo_references, :quality_score, :is_active, :dropped_reason,
          :fetched_at, NOW())
         ON DUPLICATE KEY UPDATE
-            name = VALUES(name),
+            -- Claimed listings belong to the doctor: a re-import refreshes only
+            -- the data Google owns (rating, reviews, photos, map, status) and never
+            -- the details the doctor gave in the claim or in Settings.
+            name = IF(is_claimed = 1, name, VALUES(name)),
             -- Don't overwrite doctor_name with NULL if a previous import parsed
             -- it successfully. COALESCE keeps the existing value when the new
             -- row's doctor_name is empty.
-            doctor_name = COALESCE(VALUES(doctor_name), doctor_name),
-            specialty = VALUES(specialty),
-            state = VALUES(state),
-            area = COALESCE(VALUES(area), area),
-            address = VALUES(address),
+            doctor_name = IF(is_claimed = 1, doctor_name, COALESCE(VALUES(doctor_name), doctor_name)),
+            specialty = IF(is_claimed = 1, specialty, VALUES(specialty)),
+            state = IF(is_claimed = 1, state, VALUES(state)),
+            area = IF(is_claimed = 1, area, COALESCE(VALUES(area), area)),
+            address = IF(is_claimed = 1, address, VALUES(address)),
             lat = VALUES(lat), lng = VALUES(lng), plus_code = VALUES(plus_code),
-            phone = VALUES(phone), intl_phone = VALUES(intl_phone),
-            website = VALUES(website), gmaps_url = VALUES(gmaps_url),
+            phone = IF(is_claimed = 1, phone, VALUES(phone)),
+            intl_phone = IF(is_claimed = 1, intl_phone, VALUES(intl_phone)),
+            website = IF(is_claimed = 1, website, VALUES(website)), gmaps_url = VALUES(gmaps_url),
             status = VALUES(status),
             rating = VALUES(rating), reviews = VALUES(reviews),
             price_level = VALUES(price_level),

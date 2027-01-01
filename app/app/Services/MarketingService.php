@@ -206,7 +206,7 @@ final class MarketingService
 
         // 2) details for those ids only (ids are ints from step 1 → safe to inline).
         $optional = '';
-        foreach (['entity_type', 'listing_slug'] as $col) {
+        foreach (['entity_type', 'listing_slug', 'public_path'] as $col) {
             if (self::hasColumn($col)) {
                 $optional .= ', dd.' . $col;
             }

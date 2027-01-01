@@ -57,8 +57,9 @@ final class ClinicSettingsController
         }
         $clinicId = (int) $clinic['id'];
         $listing = ClinicSettingsService::publicListing($clinicId);
-        if (!empty($listing['name'])) {
-            // General tab should show the listing-side clinic name.
+        if (trim((string) ($clinic['name'] ?? '')) === '' && !empty($listing['name'])) {
+            // The clinic's own name always wins: showing the listing name here
+            // made the next save overwrite it with the imported Google name.
             $clinic['name'] = (string) $listing['name'];
         }
         $config = OnboardingService::specialtyConfig($clinicId) ?? [];

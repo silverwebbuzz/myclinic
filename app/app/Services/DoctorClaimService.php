@@ -90,9 +90,14 @@ final class DoctorClaimService
      * (email / SMS / WhatsApp) describing whether it fired and why not — so
      * the admin sees, e.g. "WhatsApp: skipped (not configured yet)".
      *
+     * The claim's details replace the imported ones on the listing and in the
+     * doctor's account. $edits are the reviewer's corrections from the claim
+     * page (see finalDetails()); the claim row itself keeps what was submitted.
+     *
+     * @param array<string, mixed> $edits
      * @return array{ok: true, user_id: int, notifications: list<string>}|array{ok: false, error: string, step?: string}
      */
-    public static function approve(int $requestId, int $reviewerId, ?string $notes = null): array
+    public static function approve(int $requestId, int $reviewerId, ?string $notes = null, array $edits = []): array
     {
         $req = self::find($requestId);
         if ($req === null) {
@@ -111,6 +116,16 @@ final class DoctorClaimService
         if ($schemaError !== null) {
             return ['ok' => false, 'error' => $schemaError, 'step' => 'schema'];
         }
+
+        $final = self::finalDetails($req, $edits);
+        $req = array_merge($req, [
+            'clinic_name' => $final['clinic_name'],
+            'full_name'   => $final['doctor_name'],
+            'specialty'   => $final['specialty'],
+            'city'        => $final['city'],
+            'state'       => $final['state'],
+        ]);
+        $dataNotes = [];
 
         $db->beginTransaction();
         try {
@@ -173,8 +188,13 @@ final class DoctorClaimService
             );
             $tenantDir->execute(['id' => $tenantId]);
             $existingDirId = $tenantDir->fetchColumn();
+            $otherListing = false;
             if (!empty($existingDirId)) {
                 $directoryId = (int) $existingDirId;
+                // This account already has a different listing: the claim is about
+                // another clinic, so its details must not replace this one's.
+                $otherListing = !empty($req['directory_doctor_id'])
+                    && (int) $req['directory_doctor_id'] !== $directoryId;
             } elseif (!empty($req['directory_doctor_id'])) {
                 $directoryId = (int) $req['directory_doctor_id'];
                 $db->prepare(
@@ -187,6 +207,30 @@ final class DoctorClaimService
                 ]);
             } elseif ($req['type'] === 'new_listing') {
                 $directoryId = self::createDirectoryRow($db, $req, $tenantId);
+            }
+
+            // Show what the doctor submitted everywhere: public listing and account.
+            if ($otherListing) {
+                $dataNotes[] = 'Details: NOT updated. This doctor already has another listing (#' . $directoryId
+                    . '), so listing #' . (int) $req['directory_doctor_id'] . ' was not linked or changed.';
+            } else {
+                if ($directoryId !== null) {
+                    self::applyToListing($db, $directoryId, $final, (string) $req['phone']);
+                    $dataNotes[] = 'Listing: updated with the claim details.';
+                }
+                if ($existing !== null && $existing['was_owner']) {
+                    self::applyToAccount($db, $tenantId, $userId, $final);
+                    $db->prepare(
+                        'UPDATE tenants SET phone = :phone, email = COALESCE(:email, email) WHERE id = :id'
+                    )->execute([
+                        'phone' => $req['phone'],
+                        'email' => trim((string) ($req['email'] ?? '')) ?: null,
+                        'id'    => $tenantId,
+                    ]);
+                    $dataNotes[] = 'Existing account: updated with the claim details.';
+                } elseif ($existing !== null) {
+                    $dataNotes[] = 'Existing account: clinic details NOT changed, because this doctor is not the clinic owner. Please check clinic #' . $tenantId . '.';
+                }
             }
 
             // 4) Flip the tenant to "publicly listed". Trial signups that
@@ -216,23 +260,22 @@ final class DoctorClaimService
             $db->commit();
 
             // The listing is now claimed: drop the saved copies of public profile
-            // pages (repo-root storage/page_cache, see partials/page_cache.php) so
-            // it shows as claimed with the real booking widget straight away.
-            // Claims are rare, so clearing every profile copy is simplest.
-            foreach (glob(dirname(__DIR__, 3) . '/storage/page_cache/prof_*.html') ?: [] as $cached) {
-                @unlink($cached);
-            }
+            // and find-a-doctor pages (repo-root storage/page_cache, see
+            // partials/page_cache.php) so the new details and the real booking
+            // widget show straight away.
+            DirectoryAdminService::purgePublicCache();
 
             // Portal bootstrap: trial plan, modules, specialty config, skip
             // onboarding wizard — claim approval already collected clinic info.
-            self::bootstrapApprovedTenant($tenantId, $req);
+            $keepSpecialty = $existing !== null && ($otherListing || !$existing['was_owner']);
+            self::bootstrapApprovedTenant($tenantId, $req, $keepSpecialty);
 
             // Notify the doctor that they're approved across every available
             // channel — best-effort, AFTER the commit so a notification problem
             // never rolls back the account. Each channel is independently
             // guarded; the returned lines tell the admin what fired and what
             // was skipped (e.g. SMS/WhatsApp not configured yet).
-            $notifications = self::notifyApproved($req, $tenantId);
+            $notifications = array_merge($dataNotes, self::notifyApproved($req, $tenantId));
 
             return ['ok' => true, 'user_id' => $userId, 'notifications' => $notifications];
         } catch (\Throwable $e) {
@@ -246,19 +289,190 @@ final class DoctorClaimService
     }
 
     /**
+     * The details that go live for a claim: the reviewer's correction if given,
+     * else what the doctor submitted, else what the listing already has.
+     *
+     * @param array<string, mixed> $req   claim row from find() (with _listing)
+     * @param array<string, mixed> $edits clinic_name, doctor_name, specialty, city, state
+     * @return array{clinic_name: string, doctor_name: string, specialty: string, city: string, state: ?string}
+     */
+    public static function finalDetails(array $req, array $edits = []): array
+    {
+        $listing = is_array($req['_listing'] ?? null) ? $req['_listing'] : [];
+        $pick = static function (int $max, mixed ...$values): string {
+            foreach ($values as $value) {
+                $value = is_scalar($value) ? trim((string) $value) : '';
+                if ($value !== '') {
+                    return mb_substr($value, 0, $max);
+                }
+            }
+
+            return '';
+        };
+
+        // Lengths: the shortest column each value is written to (tenants.name, users.name).
+        $doctor = $pick(100, $edits['doctor_name'] ?? '', $req['full_name'] ?? '', $listing['doctor_name'] ?? '');
+        $city   = $pick(80, $edits['city'] ?? '', $req['city'] ?? '', $listing['city'] ?? '');
+        // "jaipur" and "Jaipur" are the same city: keep the directory's spelling.
+        $listingCity = trim((string) ($listing['city'] ?? ''));
+        if ($listingCity !== '' && mb_strtolower($city) === mb_strtolower($listingCity)) {
+            $city = $listingCity;
+        }
+
+        return [
+            'clinic_name' => $pick(150, $edits['clinic_name'] ?? '', $req['clinic_name'] ?? '', $listing['name'] ?? '', $doctor),
+            'doctor_name' => $doctor,
+            'specialty'   => self::matchSpecialty($pick(80, $edits['specialty'] ?? ''))
+                ?? self::matchSpecialty((string) ($req['specialty'] ?? ''))
+                ?? ($pick(40, $listing['specialty'] ?? '') ?: 'gp'),
+            'city'        => $city,
+            'state'       => $pick(80, $edits['state'] ?? '', $req['state'] ?? '', $listing['state'] ?? '') ?: null,
+        ];
+    }
+
+    /**
+     * Put the claim details on the public listing. Its URL stays the same, and
+     * so do Google's address, map, photos, rating and reviews.
+     *
+     * @param array{clinic_name: string, doctor_name: string, specialty: string, city: string, state: ?string} $final
+     * @param string|null $phone OTP-verified phone; null leaves the listing's phone alone
+     */
+    private static function applyToListing(PDO $db, int $directoryId, array $final, ?string $phone): void
+    {
+        $sel = $db->prepare('SELECT * FROM directory_doctors WHERE id = :id LIMIT 1');
+        $sel->execute(['id' => $directoryId]);
+        $row = $sel->fetch(PDO::FETCH_ASSOC);
+        if (!$row) {
+            return;
+        }
+        DirectoryProfileUrlService::keepCurrentUrl($row);
+
+        $set = [
+            'name'        => $final['clinic_name'],
+            'doctor_name' => $final['doctor_name'],
+            'specialty'   => $final['specialty'],
+            'city'        => $final['city'],
+            'state'       => $final['state'],
+        ];
+        if ($phone !== null && $phone !== '') {
+            $set['phone'] = $set['intl_phone'] = DoctorOtpService::normalizePhone($phone) ?: $phone;
+        }
+        $sql = implode(', ', array_map(static fn (string $c): string => "$c = :$c", array_keys($set)));
+        $db->prepare("UPDATE directory_doctors SET $sql WHERE id = :id")->execute($set + ['id' => $directoryId]);
+    }
+
+    /**
+     * Put the claim details on the doctor's clinic (Settings) and user.
+     *
+     * @param array{clinic_name: string, doctor_name: string, specialty: string, city: string, state: ?string} $final
+     */
+    private static function applyToAccount(PDO $db, int $tenantId, int $userId, array $final): void
+    {
+        $db->prepare('UPDATE tenants SET name = :name, specialty = :spec WHERE id = :id')
+            ->execute(['name' => $final['clinic_name'], 'spec' => $final['specialty'], 'id' => $tenantId]);
+        $db->prepare('UPDATE users SET name = :name, specialization = :spec WHERE id = :id AND clinic_id = :cid')
+            ->execute([
+                'name' => $final['doctor_name'],
+                'spec' => $final['specialty'],
+                'id'   => $userId,
+                'cid'  => $tenantId,
+            ]);
+    }
+
+    /**
+     * Claims approved before approval copied the details: the listing still
+     * shows other data. A listing leaves this list once it has been corrected
+     * here or renamed by the doctor (both save its public_path).
+     *
+     * @return list<array<string, mixed>>
+     */
+    public static function approvedWithOldDetails(): array
+    {
+        try {
+            $rows = self::pdo()->query(
+                "SELECT r.id, r.full_name, r.clinic_name, r.specialty, r.city, r.reviewed_at,
+                        dd.name AS listing_name, dd.doctor_name AS listing_doctor,
+                        dd.specialty AS listing_specialty, dd.city AS listing_city
+                   FROM doctor_claim_requests r
+                   JOIN directory_doctors dd
+                     ON dd.id = r.directory_doctor_id AND dd.claimed_tenant_id = r.created_tenant_id
+                  WHERE r.status = 'approved' AND r.type = 'claim' AND dd.public_path IS NULL
+                  ORDER BY r.reviewed_at DESC
+                  LIMIT 300"
+            )->fetchAll(PDO::FETCH_ASSOC);
+        } catch (\Throwable $e) {
+            error_log('[DoctorClaimService::approvedWithOldDetails] ' . $e->getMessage());
+
+            return [];
+        }
+
+        $norm = static fn (mixed $v): string => (string) preg_replace('/[^\p{L}\p{N}]+/u', '', mb_strtolower((string) $v));
+
+        return array_values(array_filter($rows, static fn (array $r): bool =>
+            $norm($r['clinic_name']) !== $norm($r['listing_name'])
+            || $norm($r['full_name']) !== $norm($r['listing_doctor'])
+            || $norm($r['city']) !== $norm($r['listing_city'])
+            || (self::matchSpecialty((string) $r['specialty']) ?? $r['listing_specialty']) !== $r['listing_specialty']
+        ));
+    }
+
+    /**
+     * Correct the listing + account of an already approved claim. The phone is
+     * left alone: the doctor may have changed it since, and it is their login.
+     *
+     * @param array<string, mixed> $edits
+     * @return array{ok: bool, error?: string}
+     */
+    public static function applyToApproved(int $requestId, array $edits): array
+    {
+        $req = self::find($requestId);
+        $tenantId = (int) ($req['created_tenant_id'] ?? 0);
+        if ($req === null || $req['status'] !== 'approved' || $tenantId <= 0
+            || (int) ($req['_listing']['claimed_tenant_id'] ?? 0) !== $tenantId) {
+            return ['ok' => false, 'error' => 'This claim is not approved, or its listing is no longer linked to the clinic it created.'];
+        }
+        $db = self::pdo();
+        $schemaError = self::preflightApprovalSchema($db);
+        if ($schemaError !== null) {
+            return ['ok' => false, 'error' => $schemaError];
+        }
+
+        $final = self::finalDetails($req, $edits);
+        $db->beginTransaction();
+        try {
+            self::applyToListing($db, (int) $req['directory_doctor_id'], $final, null);
+            self::applyToAccount($db, $tenantId, (int) ($req['created_user_id'] ?? 0), $final);
+            $db->commit();
+        } catch (\Throwable $e) {
+            if ($db->inTransaction()) {
+                $db->rollBack();
+            }
+            error_log('[DoctorClaimService::applyToApproved] request=' . $requestId . ' ' . $e->getMessage());
+
+            return ['ok' => false, 'error' => self::humanizeApprovalError($e)];
+        }
+        OnboardingService::refreshClinicContext($tenantId);
+        DirectoryAdminService::purgePublicCache();
+
+        return ['ok' => true];
+    }
+
+    /**
      * Ready an approved doctor's clinic for day-one use. Without this, the
      * tenant stays at onboarding_step=1 and every login lands on clinic setup.
      *
      * @param array<string, mixed> $req
      */
-    private static function bootstrapApprovedTenant(int $tenantId, array $req): void
+    private static function bootstrapApprovedTenant(int $tenantId, array $req, bool $keepSpecialty = false): void
     {
         try {
             $spec = self::resolveSpecialtyDbValue((string) ($req['specialty'] ?? ''));
 
-            \App\Core\QueryBuilder::table('tenants')->where('id', '=', $tenantId)->update([
-                'specialty' => $spec,
-            ]);
+            if (!$keepSpecialty) {
+                \App\Core\QueryBuilder::table('tenants')->where('id', '=', $tenantId)->update([
+                    'specialty' => $spec,
+                ]);
+            }
 
             $tenant = \App\Core\QueryBuilder::table('tenants')->where('id', '=', $tenantId)->first();
             if ($tenant === null) {
@@ -735,8 +949,14 @@ final class DoctorClaimService
      */
     private static function resolveSpecialtyDbValue(string $value): string
     {
+        return self::matchSpecialty($value) ?? 'gp';
+    }
+
+    /** Same, but null when the value isn't a specialty we know. */
+    private static function matchSpecialty(string $value): ?string
+    {
         $value = trim($value);
-        if ($value === '') return 'gp';
+        if ($value === '') return null;
 
         // Quick whitelist of all DB values currently in use.
         static $dbValues = [
@@ -753,6 +973,8 @@ final class DoctorClaimService
             'physio','psychologist','audiologist','speech','dietitian',
         ];
         if (in_array($value, $dbValues, true)) return $value;
+        // Specialties added later from /admin/specialties.
+        if (\App\Support\SpecialtyCatalog::get($value) !== null) return $value;
 
         // Try URL-slug → DB mapping (e.g. 'cardiologist' → 'cardio').
         // We can't include the marketing-site seo_slugs.php here, so do a
@@ -779,20 +1001,20 @@ final class DoctorClaimService
             'dentist'           => 'dental',
             'homeopathy'        => 'homeo',
         ];
-        return $slugToDb[$value] ?? 'gp';
+        return $slugToDb[$value] ?? null;
     }
 
     /**
      * If the doctor already has a portal account (same verified phone or email),
      * return their tenant + user ids so approval only adds the directory row.
      *
-     * @return array{tenant_id: int, user_id: int}|null
+     * @return array{tenant_id: int, user_id: int, was_owner: bool}|null
      */
     private static function findExistingDoctorAccount(PDO $db, array $req): ?array
     {
         foreach (self::phoneLookupVariants((string) ($req['phone'] ?? '')) as $variant) {
             $stmt = $db->prepare(
-                'SELECT id, clinic_id, role, phone FROM users
+                'SELECT id, clinic_id, role, phone, is_owner FROM users
                  WHERE phone = :p AND is_active = 1
                  ORDER BY is_owner DESC, id ASC
                  LIMIT 1'
@@ -807,7 +1029,7 @@ final class DoctorClaimService
         $email = trim((string) ($req['email'] ?? ''));
         if ($email !== '' && filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $stmt = $db->prepare(
-                'SELECT id, clinic_id, role, phone FROM users
+                'SELECT id, clinic_id, role, phone, is_owner FROM users
                  WHERE email = :e AND is_active = 1
                  ORDER BY is_owner DESC, id ASC
                  LIMIT 1'
@@ -826,7 +1048,7 @@ final class DoctorClaimService
             $tenantId = $tenant->fetchColumn();
             if ($tenantId) {
                 $owner = $db->prepare(
-                    'SELECT id, clinic_id, role, phone FROM users
+                    'SELECT id, clinic_id, role, phone, is_owner FROM users
                      WHERE clinic_id = :cid AND is_owner = 1 AND is_active = 1
                      LIMIT 1'
                 );
@@ -845,7 +1067,7 @@ final class DoctorClaimService
      * Ensure an existing portal user can log in as a doctor after approval.
      *
      * @param array<string, mixed> $row
-     * @return array{tenant_id: int, user_id: int}
+     * @return array{tenant_id: int, user_id: int, was_owner: bool}
      */
     private static function finalizeExistingAccount(PDO $db, array $row, array $req): array
     {
@@ -866,7 +1088,7 @@ final class DoctorClaimService
             ]);
         }
 
-        return ['tenant_id' => $tenantId, 'user_id' => $userId];
+        return ['tenant_id' => $tenantId, 'user_id' => $userId, 'was_owner' => (int) ($row['is_owner'] ?? 0) === 1];
     }
 
     /** @return list<string> */
@@ -978,6 +1200,10 @@ final class DoctorClaimService
             $db->query('SELECT 1 FROM directory_doctors LIMIT 1');
         } catch (\Throwable) {
             return 'Table directory_doctors does not exist on this database. Run fetch_doctor/migration.sql first.';
+        }
+        // Without it, putting the claimed name on the listing would break its URL.
+        if (!$db->query("SHOW COLUMNS FROM directory_doctors LIKE 'public_path'")->fetch()) {
+            return 'Database update not applied. Missing: directory_doctors.public_path. Run app/database/patches/2027_01_01_directory_public_path.sql in phpMyAdmin.';
         }
 
         return null;
