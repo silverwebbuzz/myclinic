@@ -70,7 +70,8 @@ final class MailService
             'newsletter' => $healthTips,
 
             'support',
-            'billing_question' => $support,
+            'billing_question',
+            'support_chat_request' => $support,
 
             default => $notify,
         };
@@ -166,6 +167,8 @@ final class MailService
             'health_tip_published' => 'Your post is live: ' . (string) ($payload['title'] ?? ''),
             'health_tip_changes' => 'Small changes needed: ' . (string) ($payload['title'] ?? ''),
             'health_tip_rejected' => 'About your post: ' . (string) ($payload['title'] ?? ''),
+            'support_chat_request' => 'Chat request: ' . (string) ($payload['user_name'] ?? 'a doctor')
+                . ' (' . (string) ($payload['clinic_name'] ?? 'a clinic') . ')',
             'wellness_admin_alert' => (string) ($payload['subject'] ?? 'Wellness Hub: needs your review'),
             'wellness_new_question' => 'New question on “' . (string) ($payload['title'] ?? '') . '”',
             'wellness_answered' => 'Your question was answered — ' . (string) ($payload['title'] ?? ''),
@@ -611,6 +614,17 @@ final class MailService
                     'sign_off' => "Thank you,\nThe eClinicPro Wellness Hub team",
                 ],
             },
+            'support_chat_request' => [
+                'greeting' => 'Hello,',
+                'paragraphs' => array_values(array_filter([
+                    (string) ($payload['user_name'] ?? 'A doctor') . ' from ' . (string) ($payload['clinic_name'] ?? 'a clinic')
+                        . ' is asking to chat with the eClinicPro team.',
+                    !empty($payload['message']) ? 'Their message: “' . (string) $payload['message'] . '”' : '',
+                    'Open the chat in the admin panel and click Join to reply. The doctor sees your replies in the chat window in their panel.',
+                ])),
+                'cta' => ['label' => 'Open the chat', 'url' => (string) ($payload['chat_url'] ?? $appUrl . '/admin/support-chats')],
+                'sign_off' => '— eClinicPro support chat',
+            ],
             'wellness_admin_alert' => [
                 'greeting' => 'Hello,',
                 'paragraphs' => array_values(array_map('strval', (array) ($payload['lines'] ?? []))),

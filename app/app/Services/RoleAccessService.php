@@ -171,7 +171,9 @@ final class RoleAccessService
             || $path === '/settings/profile'
             || $path === '/settings/password'
             || $path === '/settings/sessions'
-            || str_starts_with($path, '/settings/sessions/');
+            || str_starts_with($path, '/settings/sessions/')
+            // Chat button: every signed-in role can ask eClinic AI or the eClinicPro team.
+            || $path === '/api/v1/support-chat' || str_starts_with($path, '/api/v1/support-chat/');
     }
 
     /** @param list<string> $prefixes */

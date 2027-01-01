@@ -170,7 +170,7 @@
                     <p class="text-[10px] uppercase tracking-wide text-slate-400"><?= htmlspecialchars($panelRoleLabel ?? \App\Services\RoleAccessService::panelRoleLabel($user ?? [])) ?></p>
                 </div>
             </div>
-            <nav class="flex-1 overflow-y-auto px-3 py-4 text-sm">
+            <nav class="flex-1 overflow-y-auto px-3 pb-20 pt-4 text-sm">
                 <?php
                     $dashHref = $nav['dashboard']['href'] ?? '/dashboard';
                     $dashActive = $isActive($dashHref);
@@ -350,6 +350,7 @@
         </div>
     </div>
 
+    <?php if (!empty($user)) { require dirname(__DIR__) . '/components/support_chat.php'; } ?>
     <?php require dirname(__DIR__) . '/components/toast.php'; ?>
     <?php require dirname(__DIR__) . '/components/modal.php'; ?>
 
