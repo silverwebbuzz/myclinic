@@ -20,6 +20,7 @@
             <?php
             $msgLabel = [
                 'approved'       => ['ok', 'Request approved. Clinic + doctor user created.'],
+                'details_updated' => ['ok', 'Details updated on the public listing and in the doctor\'s account.'],
                 'rejected'       => ['ok', 'Request rejected.'],
                 'duplicate'      => ['ok', 'Marked as duplicate.'],
                 'approve_failed' => ['err', 'Approval failed. Open the claim to see the error details.'],
@@ -106,6 +107,22 @@
                 </div>
             <?php endif; ?>
         </div>
+
+        <?php if (!empty($outdated)): ?>
+            <section class="mt-8 rounded-xl border bg-white p-5">
+                <h2 class="font-semibold">Approved claims still showing old details (<?= count($outdated) ?>)</h2>
+                <p class="mt-1 text-sm text-slate-500">The public page is different from what the doctor submitted. Open each one, check it and update.</p>
+                <div class="mt-3 divide-y">
+                    <?php foreach ($outdated as $o): ?>
+                        <a href="/admin/claims/<?= (int) $o['id'] ?>" class="block py-3 text-sm hover:bg-slate-50">
+                            <div class="break-words"><span class="text-slate-500">Claim #<?= (int) $o['id'] ?>:</span>
+                                <span class="font-medium"><?= htmlspecialchars((string) $o['clinic_name']) ?></span> · <?= htmlspecialchars((string) $o['full_name']) ?></div>
+                            <div class="mt-0.5 break-words text-slate-500">Public page: <?= htmlspecialchars((string) $o['listing_name']) ?><?= !empty($o['listing_doctor']) ? ' · ' . htmlspecialchars((string) $o['listing_doctor']) : '' ?></div>
+                        </a>
+                    <?php endforeach; ?>
+                </div>
+            </section>
+        <?php endif; ?>
     </main>
 </body>
 </html>

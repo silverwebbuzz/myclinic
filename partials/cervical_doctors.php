@@ -111,6 +111,7 @@ function ecp_cervical_gynecologists(string $city, int $limit = 8): array
     try {
         // Not every database has these columns yet; the URL helper copes without.
         $slugCols = ecp_profile_slug_columns_ready($db) ? 'entity_type, listing_slug,' : '';
+        $slugCols .= ecp_directory_has_public_path($db) ? ' public_path,' : '';
         $stmt = $db->prepare(
             "SELECT id, place_id, name, doctor_name, specialty, {$slugCols}
                     city, state, area, address, gmaps_url, rating, reviews, types

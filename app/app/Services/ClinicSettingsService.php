@@ -50,6 +50,7 @@ final class ClinicSettingsService
 
         // Keep the public directory row in sync with Settings → General clinic name.
         // No-op when this clinic has no claimed listing yet.
+        DirectoryProfileUrlService::keepUrlIfChanging($clinicId, ['name' => $clinicName]);
         QueryBuilder::table('directory_doctors')
             ->where('claimed_tenant_id', '=', $clinicId)
             ->where('is_active', '=', 1)
@@ -404,6 +405,11 @@ final class ClinicSettingsService
             $update['languages'] = $clean === [] ? null : json_encode(array_values($clean));
         }
 
+        DirectoryProfileUrlService::keepUrlIfChanging($clinicId, [
+            'doctor_name' => $update['doctor_name'],
+            'city' => $update['city'],
+        ]);
+
         QueryBuilder::table('directory_doctors')
             ->where('claimed_tenant_id', '=', $clinicId)
             ->where('is_active', '=', 1)
@@ -427,6 +433,7 @@ final class ClinicSettingsService
             return;
         }
 
+        DirectoryProfileUrlService::keepUrlIfChanging($clinicId, ['doctor_name' => mb_substr(trim($name), 0, 160)]);
         QueryBuilder::table('directory_doctors')
             ->where('claimed_tenant_id', '=', $clinicId)
             ->where('is_active', '=', 1)

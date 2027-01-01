@@ -200,6 +200,7 @@ function ecp_search_doctors(array $filters): array {
     }
 
     $slugCols = ecp_profile_slug_columns_ready($db) ? 'dd.entity_type, dd.listing_slug,' : '';
+    $slugCols .= ecp_directory_has_public_path($db) ? ' dd.public_path,' : '';
     $selectCols = "dd.id, dd.name, dd.doctor_name,
                    (SELECT u.name
                       FROM users u

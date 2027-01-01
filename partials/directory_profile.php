@@ -5,9 +5,45 @@ require_once __DIR__ . '/db.php';
 require_once __DIR__ . '/helpers.php';
 require_once __DIR__ . '/seo_slugs.php';
 
+/**
+ * The fixed URL of a listing that was renamed after being claimed
+ * (directory_doctors.public_path), split into its parts; null when it has none
+ * and the URL is still built from the name.
+ *
+ * @return array{path: string, entity_type: string, slug: string}|null
+ */
+function ecp_directory_public_path(array $row): ?array
+{
+    $path = (string) ($row['public_path'] ?? '');
+    if ($path === '' || !preg_match('#^/[a-z0-9-]+/(clinic|doctor)/([a-z0-9-]+)$#', $path, $m)) {
+        return null;
+    }
+
+    return ['path' => $path, 'entity_type' => $m[1], 'slug' => $m[2]];
+}
+
+/** True once 2027_01_01_directory_public_path.sql has been run. */
+function ecp_directory_has_public_path(PDO $db): bool
+{
+    static $ready = null;
+    if ($ready === null) {
+        try {
+            $ready = (bool) $db->query("SHOW COLUMNS FROM directory_doctors LIKE 'public_path'")->fetch();
+        } catch (Throwable $e) {
+            $ready = false;
+        }
+    }
+
+    return $ready;
+}
+
 /** @return 'clinic'|'doctor' */
 function ecp_directory_entity_type(array $row): string
 {
+    $fixed = ecp_directory_public_path($row);
+    if ($fixed !== null) {
+        return $fixed['entity_type'];
+    }
     $stored = strtolower(trim((string) ($row['entity_type'] ?? '')));
     if ($stored === 'clinic' || $stored === 'doctor') {
         return $stored;
@@ -38,6 +74,10 @@ function ecp_directory_clinic_base_name(array $row): string
 
 function ecp_directory_listing_slug(array $row, ?string $entityType = null): string
 {
+    $fixed = ecp_directory_public_path($row);
+    if ($fixed !== null) {
+        return $fixed['slug'];
+    }
     $stored = strtolower(trim((string) ($row['listing_slug'] ?? '')));
     if ($stored !== '') {
         return $stored;
@@ -56,6 +96,10 @@ function ecp_directory_listing_slug(array $row, ?string $entityType = null): str
 
 function ecp_directory_profile_url(array $row): string
 {
+    $fixed = ecp_directory_public_path($row);
+    if ($fixed !== null) {
+        return $fixed['path'];
+    }
     $city = trim((string) ($row['city'] ?? ''));
     if ($city === '') {
         return '/find-a-doctor';
@@ -281,7 +325,8 @@ function ecp_profile_find_row(PDO $db, string $city, string $entityType, string 
         }
     }
     $stmt = $db->prepare(
-        'SELECT id, name, doctor_name, area, types' . ($hasEntityType ? ', entity_type' : '') . "
+        'SELECT id, name, doctor_name, area, types' . ($hasEntityType ? ', entity_type' : '')
+        . (ecp_directory_has_public_path($db) ? ', public_path' : '') . "
          FROM directory_doctors
          WHERE is_active = 1 AND status = 'OPERATIONAL' AND city = :city"
     );
@@ -299,6 +344,29 @@ function ecp_profile_find_row(PDO $db, string $city, string $entityType, string 
         return null;
     }
 
+    return ecp_profile_load_row($db, $matchId);
+}
+
+/** The live listing whose fixed URL is $path, or null. @return array<string, mixed>|null */
+function ecp_profile_find_by_path(PDO $db, string $path): ?array
+{
+    if (!ecp_directory_has_public_path($db)) {
+        return null;
+    }
+    $stmt = $db->prepare(
+        "SELECT id FROM directory_doctors
+         WHERE public_path = :path AND is_active = 1 AND status = 'OPERATIONAL'
+         LIMIT 1"
+    );
+    $stmt->execute(['path' => $path]);
+    $id = (int) $stmt->fetchColumn();
+
+    return $id > 0 ? ecp_profile_load_row($db, $id) : null;
+}
+
+/** One listing with the clinic + specialty columns the profile page needs. @return array<string, mixed>|null */
+function ecp_profile_load_row(PDO $db, int $id): ?array
+{
     $stmt = $db->prepare(
         "SELECT dd.*, t.slug AS tenant_slug, t.logo_path, t.phone AS tenant_phone, t.address AS tenant_address,
                 sc.working_hours AS tenant_hours,
@@ -310,7 +378,7 @@ function ecp_profile_find_row(PDO $db, string $city, string $entityType, string 
          WHERE dd.id = :id
          LIMIT 1"
     );
-    $stmt->execute(['id' => $matchId]);
+    $stmt->execute(['id' => $id]);
     $row = $stmt->fetch(PDO::FETCH_ASSOC);
 
     return $row ?: null;
@@ -328,6 +396,15 @@ function ecp_profile_find(string $citySlug, string $entityType, string $slug): ?
     $db = ecp_db();
     if (!$db) {
         return null;
+    }
+    // Renamed listings keep their original URL, even if the city was corrected since.
+    $row = preg_match('/^[a-z0-9-]+$/', $citySlug . $slug)
+        ? ecp_profile_find_by_path($db, '/' . $citySlug . '/' . $entityType . '/' . $slug)
+        : null;
+    if ($row !== null) {
+        $cityMeta = ['city' => (string) $row['city'], 'state' => $row['state'] ?? null];
+
+        return ecp_profile_build_payload($db, $row, $entityType, ecp_slug_for_city((string) $row['city']), $cityMeta);
     }
     $cityMeta = ecp_profile_city_meta($db, $citySlug);
     if ($cityMeta === null) {
@@ -845,8 +922,9 @@ function ecp_profile_build_payload(PDO $db, array $row, string $entityType, stri
         $directionsUrl = 'https://www.google.com/maps/dir/?api=1&destination=' . rawurlencode((string) $row['lat'] . ',' . (string) $row['lng']);
     }
 
+    $pathCol = ecp_directory_has_public_path($db) ? 'dd.public_path, ' : '';
     $relatedStmt = $db->prepare(
-        "SELECT dd.id, dd.name, dd.doctor_name, dd.city, dd.area, dd.rating, dd.reviews, dd.photo_reference, dd.types, dd.is_claimed
+        "SELECT {$pathCol}dd.id, dd.name, dd.doctor_name, dd.city, dd.area, dd.rating, dd.reviews, dd.photo_reference, dd.types, dd.is_claimed
          FROM directory_doctors dd
          WHERE dd.is_active = 1 AND dd.status = 'OPERATIONAL'
            AND dd.city = :city AND dd.specialty = :spec AND dd.id <> :id
@@ -916,7 +994,7 @@ function ecp_profile_build_payload(PDO $db, array $row, string $entityType, stri
     // scraped-directory heuristic — sibling directory_doctors rows in the same
     // city whose name matches this clinic's base name.
     if ($entityType === 'clinic' && $doctors === []) {
-        $docCols = 'dd.id, dd.name, dd.doctor_name, dd.specialty, dd.rating, dd.reviews, dd.photo_reference, dd.types, dd.city, dd.area';
+        $docCols = $pathCol . 'dd.id, dd.name, dd.doctor_name, dd.specialty, dd.rating, dd.reviews, dd.photo_reference, dd.types, dd.city, dd.area';
         $siblingIds = ecp_profile_stored_sibling_ids($row);
         if ($siblingIds === null) {
             // Not precomputed yet: the leading-wildcard LIKE reads every row in

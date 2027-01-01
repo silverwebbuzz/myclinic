@@ -85,6 +85,12 @@ final class DirectoryProfileUrlService
     /** @param array<string, mixed> $row */
     public static function profilePathFromRow(array $row): ?string
     {
+        // Renamed after being claimed: the original URL is kept.
+        $fixed = (string) ($row['public_path'] ?? '');
+        if (preg_match('#^/[a-z0-9-]+/(clinic|doctor)/[a-z0-9-]+$#', $fixed) === 1) {
+            return $fixed;
+        }
+
         $city = trim((string) ($row['city'] ?? ''));
         if ($city === '') {
             return null;
@@ -98,6 +104,56 @@ final class DirectoryProfileUrlService
         }
 
         return '/' . self::slug($city) . '/' . $entityType . '/' . $listingSlug;
+    }
+
+    /**
+     * Save a listing's current URL so a later change of name or city doesn't
+     * break links and QR codes already shared. Call it BEFORE the change, with
+     * the full directory_doctors row. No-op when already saved, or when
+     * 2027_01_01_directory_public_path.sql has not been run.
+     *
+     * @param array<string, mixed> $row
+     */
+    public static function keepCurrentUrl(array $row): void
+    {
+        if (!array_key_exists('public_path', $row) || !empty($row['public_path'])) {
+            return;
+        }
+        $path = self::profilePathFromRow($row);
+        if ($path === null || strlen($path) > 500) {
+            return;
+        }
+
+        $db = Database::connection();
+        $taken = $db->prepare('SELECT 1 FROM directory_doctors WHERE public_path = :path LIMIT 1');
+        $taken->execute(['path' => $path]);
+        if ($taken->fetchColumn()) {
+            return;
+        }
+        $db->prepare('UPDATE directory_doctors SET public_path = :path WHERE id = :id AND public_path IS NULL')
+            ->execute(['path' => $path, 'id' => (int) $row['id']]);
+    }
+
+    /**
+     * Same, for a clinic's own listing(s), only when one of the values the URL
+     * is built from (name, doctor_name, city) is really about to change.
+     *
+     * @param array<string, string|null> $newValues
+     */
+    public static function keepUrlIfChanging(int $clinicId, array $newValues): void
+    {
+        $rows = QueryBuilder::table('directory_doctors')
+            ->where('claimed_tenant_id', '=', $clinicId)
+            ->where('is_active', '=', 1)
+            ->get();
+        foreach ($rows as $row) {
+            foreach ($newValues as $column => $value) {
+                if (trim((string) ($row[$column] ?? '')) !== trim((string) $value)) {
+                    self::keepCurrentUrl($row);
+                    break;
+                }
+            }
+        }
     }
 
     /** @param array<string, mixed> $row */

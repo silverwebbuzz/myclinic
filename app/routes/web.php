@@ -624,6 +624,7 @@ return static function (RouteRegistrar $router): void {
         $admin->get('/claims', [\App\Controllers\DoctorClaimController::class, 'index']);
         $admin->get('/claims/{id}', [\App\Controllers\DoctorClaimController::class, 'show']);
         $admin->post('/claims/approve', [\App\Controllers\DoctorClaimController::class, 'approve']);
+        $admin->post('/claims/apply', [\App\Controllers\DoctorClaimController::class, 'apply']);
         $admin->post('/claims/reject', [\App\Controllers\DoctorClaimController::class, 'reject']);
         $admin->post('/claims/duplicate', [\App\Controllers\DoctorClaimController::class, 'markDuplicate']);
 

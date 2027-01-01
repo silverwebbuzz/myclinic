@@ -34,9 +34,9 @@
 
         <?php if (!empty($error)): ?>
             <div class="mt-4 rounded-lg border border-rose-300 bg-rose-50 px-4 py-3 text-sm text-rose-900">
-                <div class="font-semibold">Approval failed</div>
+                <div class="font-semibold">Could not save</div>
                 <p class="mt-2 font-mono text-xs leading-relaxed break-words whitespace-pre-wrap"><?= htmlspecialchars((string) $error) ?></p>
-                <p class="mt-3 text-xs text-rose-700">Copy this message when reporting the issue. After fixing the database or account conflict, try Approve again.</p>
+                <p class="mt-3 text-xs text-rose-700">Copy this message when reporting the issue. After fixing the problem, try again.</p>
             </div>
         <?php endif; ?>
 
@@ -155,6 +155,8 @@
                 <form method="post" class="mt-3 space-y-3">
                     <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string) $csrf) ?>">
                     <input type="hidden" name="claim_id" value="<?= (int) $claim['id'] ?>">
+                    <p class="text-sm text-slate-600">These details go live on the public page and in the doctor's account. They are filled from the claim; correct them if needed. The verified phone <?= htmlspecialchars((string) $claim['phone']) ?> is used too. The page link stays the same.</p>
+                    <?php require __DIR__ . '/_claim_details_form.php'; ?>
                     <textarea name="notes" rows="2" placeholder="Internal notes (optional, visible only to admins)"
                               class="ui-input"></textarea>
                     <div class="flex gap-2 flex-wrap">
@@ -162,11 +164,11 @@
                                 class="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700">
                             ✓ Approve &amp; create account
                         </button>
-                        <button type="submit" formaction="/admin/claims/duplicate"
+                        <button type="submit" formnovalidate formaction="/admin/claims/duplicate"
                                 class="rounded-lg border bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:border-slate-400">
                             Duplicate of another request
                         </button>
-                        <button type="submit" formaction="/admin/claims/reject"
+                        <button type="submit" formnovalidate formaction="/admin/claims/reject"
                                 class="rounded-lg border border-rose-300 bg-white px-4 py-2 text-sm font-semibold text-rose-700 hover:bg-rose-50">
                             ✕ Reject
                         </button>
@@ -193,6 +195,20 @@
                     </p>
                 <?php endif; ?>
             </div>
+            <?php if ($isClaim && $claim['status'] === 'approved' && $listing
+                && (int) ($claim['created_tenant_id'] ?? 0) > 0
+                && (int) ($listing['claimed_tenant_id'] ?? 0) === (int) $claim['created_tenant_id']): ?>
+                <div class="mt-6 rounded-xl border bg-white p-5">
+                    <h2 class="text-sm font-semibold uppercase tracking-wide text-slate-500">Update public details</h2>
+                    <form method="post" action="/admin/claims/apply" class="mt-3 space-y-3">
+                        <input type="hidden" name="_csrf" value="<?= htmlspecialchars((string) $csrf) ?>">
+                        <input type="hidden" name="claim_id" value="<?= (int) $claim['id'] ?>">
+                        <p class="text-sm text-slate-600">Filled from the claim. If the doctor changed something later in Settings, type that value instead. Saving updates the public page and the doctor's account; the phone and the page link stay the same.</p>
+                        <?php require __DIR__ . '/_claim_details_form.php'; ?>
+                        <button type="submit" class="rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700">Update listing and account</button>
+                    </form>
+                </div>
+            <?php endif; ?>
         <?php endif; ?>
     </main>
 </body>
